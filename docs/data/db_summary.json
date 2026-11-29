@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-11-22T20:57:49.756815+00:00",
+  "generatedAt": "2026-11-29T22:04:02.318562+00:00",
   "input_fingerprints": {
-    "search_index_sha256": "ad11fd3c61e100c1e8fed89a4872a38293a9a88e569bb93968cd227862dc7cf0",
-    "inputs_sha256": "1d776a5281746e0ba129dbb854c094a67c037cdbf9c4c717db320b8a528d090e",
+    "search_index_sha256": "7ddf6c97b2d4559a255f5a019c28824fcaf00aa33cf9856c8debd567f069d7af",
+    "inputs_sha256": "43af5f3354a0555c9259819efa636b35441722ded4af56226c3be3bea143d197",
     "files": {
-      "docs/data/search_index.json": "ad11fd3c61e100c1e8fed89a4872a38293a9a88e569bb93968cd227862dc7cf0",
+      "docs/data/search_index.json": "7ddf6c97b2d4559a255f5a019c28824fcaf00aa33cf9856c8debd567f069d7af",
       "docs/data/sentiment/10000461.json": "d7c7399d767b8928c51dbbbd05d924affcf1059be16c817d2ffba7d854bc7275",
       "docs/data/sentiment/10000476.json": "16f696043c4eca1ec7f0746e01ae2a141e0052fc52433921873c7cd9e1601924",
       "docs/data/sentiment/10000736.json": "80c0e45bd57bc3ce72c044dec23308b8f12b0cf5dce280ee12de9833e90dec18",
@@ -90,6 +90,7 @@
       "docs/data/sentiment/10029480.json": "8b34a6d03ad7f9d2deadbc5848855450ea60220e66f94096b28485805f76f9b2",
       "docs/data/sentiment/10029573.json": "5b3cb87ad5a369d1a67c02f49863f94ac719b2441a3fe6f9abf7302fe9ef2a7f",
       "docs/data/sentiment/10030016.json": "5e96a79dd077064855bd5b01f4b93ef1ec425a9da15e38e844ce310949cbc0d8",
+      "docs/data/sentiment/10030191.json": "fa226a9cc4530f33ee7f20dbbef6c608a56f472ff2f22fd26f0b4dcd0db7bf2c",
       "docs/data/sentiment/10030351.json": "999babcb5bd8dcce6b7000882e9e89cb2984789ce9a7c7b7f4fb7249faf9a448",
       "docs/data/sentiment/10030376.json": "b6f5842c0cea6bd3d87ad82551a11efe1f157448755e40dc32d5ff05cb4033e1",
       "docs/data/sentiment/10031234.json": "9f81605d1984db902c0206e8f8b921bbfc5ad2ebfe201b50d84dfb80a0ea98c6",
@@ -208,6 +209,7 @@
       "docs/data/sentiment/10071209.json": "bd5622c671cf899816ec9c3f8cedd3227ee88dd2e6ee956bab6ffd7177053cc8",
       "docs/data/sentiment/10071900.json": "567f327f510e04e0a1cf9eeeb16ffa7d71edac99cd8ec9eb3e08b65708625c34",
       "docs/data/sentiment/10072075.json": "26f0b7edebc28ee5ae72dff9bfe685f9389ccf11af061da47c6a39883ee4bb6b",
+      "docs/data/sentiment/10072112.json": "c59eaf07b44fe8275f2e77a7de760cf1390d115b5eefd9200f541d3c8fbe1fa4",
       "docs/data/sentiment/10072168.json": "8ee229e3c821f385a13478e38c4d692de0935ba02d9ec5c2c3e7007449a9cf39",
       "docs/data/sentiment/10072210.json": "6ec5227ff6c68f3a912c8cecae37f7fa04038b59092b97175c2a09dec02ddb6d",
       "docs/data/sentiment/10072221.json": "554122efd702656b52929c9527b486880790c18d092c9a09f698b0666803bc50",
@@ -333,6 +335,7 @@
       "docs/data/sentiment/20232067.json": "b16e9845ad7b256d2a5f5f64df4bc223594744341c777d8df242e134484f6192",
       "docs/data/sentiment/20232246.json": "e52e8f0327db2e7a112588494cfc646c21488a92fcb2f144506ef9e8325684b5",
       "docs/data/sentiment/20232301.json": "2d257da72b8726c2d1e90f896073424f2b3f77c512ca0a558ee2793d35938456",
+      "docs/data/sentiment/20233528.json": "991c889fdca318c2de6aa3f39f76e4c06045b440fadbdb13571ca34d510fa7a4",
       "docs/data/sentiment/20236946.json": "0db9e0c76f0adc65a13d508305d920a54133d66d1aa16fd59eb7e72c1323dbda",
       "docs/data/sentiment/20237726.json": "74311022dcdb66f910e083665b9cecfea24d889ddc752e709c31273719df910d",
       "docs/data/sentiment/20237747.json": "1d948b85169d16042d52911058d95bad573e3c9ebeae13623a851a0f9dc6a43c",
@@ -1582,7 +1585,7 @@
   },
   "sentiment_exclusions": {
     "legacy_video_quarter": 28,
-    "duplicate_actor_dataset": 327,
+    "duplicate_actor_dataset": 328,
     "ambiguous_or_unknown_name": 520,
     "unranked_actor": 10
   },
@@ -1595,20 +1598,20 @@
     "legacy_hawk": "video-quarter files excluded; recollection required"
   },
   "db_stats": {
-    "total_movies": 24750,
-    "total_dom_movies": 8207,
-    "total_for_movies": 16543,
-    "cumulative_audience": 3415188909,
+    "total_movies": 24755,
+    "total_dom_movies": 8209,
+    "total_for_movies": 16546,
+    "cumulative_audience": 3416235548,
     "actors": {
-      "total": 42909,
-      "domestic": 32465,
-      "foreign": 10444,
+      "total": 42917,
+      "domestic": 32475,
+      "foreign": 10442,
       "dom_male": 19206,
       "dom_female": 12050
     },
     "directors": {
       "domestic": 2605,
-      "foreign": 6340
+      "foreign": 6343
     }
   },
   "yearly_stats": {
@@ -1634,7 +1637,7 @@
       "dom_movies": 338,
       "for_movies": 1237,
       "dom_audi": 112201046,
-      "for_audi": 96667347
+      "for_audi": 96681260
     },
     "2023": {
       "dom_movies": 665,
@@ -1676,7 +1679,7 @@
       "dom_movies": 257,
       "for_movies": 947,
       "dom_audi": 105875861,
-      "for_audi": 99468923
+      "for_audi": 99490506
     },
     "2019": {
       "dom_movies": 697,
@@ -1685,10 +1688,10 @@
       "for_audi": 105970650
     },
     "2026": {
-      "dom_movies": 76,
-      "for_movies": 138,
-      "dom_audi": 48365394,
-      "for_audi": 46431419
+      "dom_movies": 78,
+      "for_movies": 141,
+      "dom_audi": 48941791,
+      "for_audi": 46833252
     },
     "2017": {
       "dom_movies": 495,
@@ -1730,7 +1733,7 @@
       "dom_movies": 82,
       "for_movies": 231,
       "dom_audi": 81542002,
-      "for_audi": 49487665
+      "for_audi": 49520578
     },
     "2007": {
       "dom_movies": 139,
@@ -539176,32 +539179,577 @@
       "date_basis_status": "legacy_general_comment_weeks"
     },
     {
+      "id": "20233528",
+      "name": "한재영",
+      "score": 587.8929240242692,
+      "negTotal": 160,
+      "posTotal": 252,
+      "negRatio": 38.83495145631068,
+      "maxSlope": 32.0,
+      "peakSignedSlope": 32.0,
+      "peakDate": "20250818",
+      "slopeUnit": "negative_count_change_per_elapsed_week",
+      "peakDateBasis": "bucket_start_not_exact_comment_date",
+      "rawTimeline": {
+        "2015-W04": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2018-W14": {
+          "positive": 0,
+          "negative": 2
+        },
+        "2017-W05": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2022-W29": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2021-W06": {
+          "positive": 3,
+          "negative": 1
+        },
+        "2020-W41": {
+          "positive": 23,
+          "negative": 15
+        },
+        "2021-W04": {
+          "positive": 3,
+          "negative": 0
+        },
+        "2022-W01": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2020-W52": {
+          "positive": 2,
+          "negative": 0
+        },
+        "2022-W38": {
+          "positive": 1,
+          "negative": 1
+        },
+        "2021-W05": {
+          "positive": 1,
+          "negative": 4
+        },
+        "2022-W12": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2020-W43": {
+          "positive": 10,
+          "negative": 3
+        },
+        "2021-W02": {
+          "positive": 4,
+          "negative": 0
+        },
+        "2022-W33": {
+          "positive": 3,
+          "negative": 1
+        },
+        "2020-W44": {
+          "positive": 4,
+          "negative": 4
+        },
+        "2022-W35": {
+          "positive": 2,
+          "negative": 1
+        },
+        "2024-W49": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2024-W10": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2020-W50": {
+          "positive": 1,
+          "negative": 2
+        },
+        "2020-W39": {
+          "positive": 29,
+          "negative": 13
+        },
+        "2026-W11": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2020-W40": {
+          "positive": 3,
+          "negative": 1
+        },
+        "2021-W07": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2022-W43": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2018-W09": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2025-W10": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2022-W06": {
+          "positive": 2,
+          "negative": 0
+        },
+        "2020-W28": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2024-W04": {
+          "positive": 1,
+          "negative": 1
+        },
+        "2019-W44": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2023-W01": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2024-W03": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2026-W01": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2020-W02": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2024-W09": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2019-W35": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2019-W26": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2026-W46": {
+          "positive": 2,
+          "negative": 0
+        },
+        "2020-W48": {
+          "positive": 4,
+          "negative": 3
+        },
+        "2020-W42": {
+          "positive": 6,
+          "negative": 9
+        },
+        "2021-W23": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2021-W20": {
+          "positive": 1,
+          "negative": 1
+        },
+        "2023-W47": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2021-W38": {
+          "positive": 1,
+          "negative": 1
+        },
+        "2024-W11": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2026-W42": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2021-W16": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2021-W08": {
+          "positive": 2,
+          "negative": 1
+        },
+        "2022-W14": {
+          "positive": 4,
+          "negative": 1
+        },
+        "2020-W49": {
+          "positive": 2,
+          "negative": 3
+        },
+        "2021-W15": {
+          "positive": 2,
+          "negative": 0
+        },
+        "2022-W04": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2023-W41": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2021-W13": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2022-W16": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2025-W52": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2023-W04": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2022-W25": {
+          "positive": 8,
+          "negative": 3
+        },
+        "2021-W37": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2020-W46": {
+          "positive": 3,
+          "negative": 3
+        },
+        "2020-W53": {
+          "positive": 3,
+          "negative": 0
+        },
+        "2025-W33": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2025-W30": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2023-W39": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2025-W05": {
+          "positive": 2,
+          "negative": 0
+        },
+        "2023-W33": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2020-W47": {
+          "positive": 2,
+          "negative": 3
+        },
+        "2021-W09": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2022-W48": {
+          "positive": 1,
+          "negative": 1
+        },
+        "2023-W05": {
+          "positive": 3,
+          "negative": 0
+        },
+        "2026-W06": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2024-W16": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2021-W30": {
+          "positive": 0,
+          "negative": 2
+        },
+        "2020-W45": {
+          "positive": 3,
+          "negative": 2
+        },
+        "2022-W19": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2021-W14": {
+          "positive": 1,
+          "negative": 1
+        },
+        "2021-W03": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2021-W51": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2023-W37": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2021-W45": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2023-W40": {
+          "positive": 2,
+          "negative": 0
+        },
+        "2024-W40": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2021-W12": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2022-W13": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2021-W44": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2023-W35": {
+          "positive": 1,
+          "negative": 1
+        },
+        "2021-W17": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2023-W29": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2021-W34": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2022-W10": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2024-W20": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2021-W18": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2025-W06": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2022-W11": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2025-W08": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2021-W25": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2022-W07": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2022-W26": {
+          "positive": 5,
+          "negative": 2
+        },
+        "2022-W27": {
+          "positive": 1,
+          "negative": 1
+        },
+        "2022-W30": {
+          "positive": 2,
+          "negative": 2
+        },
+        "2025-W43": {
+          "positive": 1,
+          "negative": 1
+        },
+        "2022-W41": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2025-W20": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2022-W44": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2023-W44": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2022-W34": {
+          "positive": 1,
+          "negative": 1
+        },
+        "2022-W45": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2024-W42": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2024-W36": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2022-W28": {
+          "positive": 1,
+          "negative": 1
+        },
+        "2023-W50": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2023-W38": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2022-W50": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2022-W46": {
+          "positive": 2,
+          "negative": 2
+        },
+        "2023-W21": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2024-W19": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2025-W07": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2023-W30": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2025-W18": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2023-W06": {
+          "positive": 2,
+          "negative": 0
+        },
+        "2023-W02": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2026-W07": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2023-W49": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2023-W03": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2022-W31": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2022-W32": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2025-W47": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2025-W35": {
+          "positive": 1,
+          "negative": 2
+        },
+        "2025-W34": {
+          "positive": 38,
+          "negative": 33
+        },
+        "2025-W36": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2025-W37": {
+          "positive": 1,
+          "negative": 0
+        }
+      },
+      "source_file": "20233528.json",
+      "date_basis_status": "declared"
+    },
+    {
       "id": "10072112",
       "name": "최광일",
       "score": 583.8777739556679,
-      "negTotal": 59,
-      "posTotal": 86,
-      "negRatio": 40.689655172413794,
-      "maxSlope": 10.0,
-      "peakSignedSlope": -10.0,
-      "peakDate": "20210301",
+      "negTotal": 109,
+      "posTotal": 270,
+      "negRatio": 28.759894459102902,
+      "maxSlope": 14.0,
+      "peakSignedSlope": -14.0,
+      "peakDate": "20210726",
       "slopeUnit": "negative_count_change_per_elapsed_week",
       "peakDateBasis": "bucket_start_not_exact_comment_date",
       "rawTimeline": {
         "2020-W47": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2021-W40": {
-          "positive": 1,
+          "positive": 2,
           "negative": 0
         },
         "2021-W04": {
           "positive": 0,
           "negative": 1
         },
+        "2021-W40": {
+          "positive": 3,
+          "negative": 0
+        },
         "2021-W06": {
-          "positive": 10,
+          "positive": 11,
           "negative": 5
         },
         "2020-W19": {
@@ -539212,13 +539760,57 @@
           "positive": 0,
           "negative": 1
         },
+        "2021-W07": {
+          "positive": 4,
+          "negative": 3
+        },
         "2019-W36": {
-          "positive": 0,
+          "positive": 1,
+          "negative": 0
+        },
+        "2021-W29": {
+          "positive": 47,
+          "negative": 14
+        },
+        "2021-W35": {
+          "positive": 4,
+          "negative": 0
+        },
+        "2021-W37": {
+          "positive": 4,
+          "negative": 0
+        },
+        "2021-W36": {
+          "positive": 8,
+          "negative": 0
+        },
+        "2021-W34": {
+          "positive": 1,
           "negative": 1
         },
-        "2021-W01": {
-          "positive": 0,
+        "2021-W39": {
+          "positive": 1,
+          "negative": 2
+        },
+        "2021-W38": {
+          "positive": 2,
           "negative": 1
+        },
+        "2021-W30": {
+          "positive": 3,
+          "negative": 0
+        },
+        "2021-W33": {
+          "positive": 2,
+          "negative": 0
+        },
+        "2021-W32": {
+          "positive": 3,
+          "negative": 0
+        },
+        "2025-W11": {
+          "positive": 1,
+          "negative": 0
         },
         "2021-W45": {
           "positive": 1,
@@ -539230,11 +539822,7 @@
         },
         "2021-W08": {
           "positive": 5,
-          "negative": 11
-        },
-        "2021-W07": {
-          "positive": 4,
-          "negative": 2
+          "negative": 12
         },
         "2023-W06": {
           "positive": 1,
@@ -539245,14 +539833,14 @@
           "negative": 1
         },
         "2026-W18": {
-          "positive": 0,
-          "negative": 1
+          "positive": 7,
+          "negative": 2
         },
         "2021-W17": {
           "positive": 1,
           "negative": 1
         },
-        "2025-W08": {
+        "2023-W45": {
           "positive": 0,
           "negative": 1
         },
@@ -539260,13 +539848,9 @@
           "positive": 1,
           "negative": 2
         },
-        "2023-W45": {
+        "2025-W08": {
           "positive": 0,
           "negative": 1
-        },
-        "2021-W29": {
-          "positive": 1,
-          "negative": 0
         },
         "2023-W10": {
           "positive": 0,
@@ -539277,8 +539861,8 @@
           "negative": 1
         },
         "2025-W33": {
-          "positive": 0,
-          "negative": 1
+          "positive": 3,
+          "negative": 3
         },
         "2021-W14": {
           "positive": 0,
@@ -539288,13 +539872,25 @@
           "positive": 0,
           "negative": 1
         },
+        "2022-W41": {
+          "positive": 55,
+          "negative": 16
+        },
+        "2022-W42": {
+          "positive": 7,
+          "negative": 2
+        },
+        "2026-W36": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2022-W44": {
+          "positive": 1,
+          "negative": 0
+        },
         "2022-W40": {
           "positive": 16,
           "negative": 9
-        },
-        "2022-W41": {
-          "positive": 30,
-          "negative": 7
         },
         "2023-W20": {
           "positive": 0,
@@ -539304,33 +539900,190 @@
           "positive": 0,
           "negative": 1
         },
-        "2024-W06": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2022-W42": {
-          "positive": 4,
+        "2025-W31": {
+          "positive": 5,
           "negative": 2
         },
-        "2022-W44": {
+        "2025-W32": {
+          "positive": 22,
+          "negative": 10
+        },
+        "2023-W41": {
+          "positive": 1,
+          "negative": 1
+        },
+        "2023-W37": {
           "positive": 1,
           "negative": 0
         },
-        "2026-W25": {
-          "positive": 2,
+        "2024-W01": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2026-W07": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2026-W32": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2024-W15": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2026-W24": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2024-W13": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2024-W18": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2023-W34": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2025-W42": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2026-W11": {
+          "positive": 3,
+          "negative": 0
+        },
+        "2026-W09": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2026-W05": {
+          "positive": 1,
           "negative": 0
         },
         "2026-W26": {
-          "positive": 0,
+          "positive": 2,
+          "negative": 0
+        },
+        "2026-W47": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2026-W33": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2024-W21": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2026-W30": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2026-W16": {
+          "positive": 3,
+          "negative": 0
+        },
+        "2023-W48": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2025-W35": {
+          "positive": 1,
+          "negative": 1
+        },
+        "2026-W10": {
+          "positive": 1,
           "negative": 2
         },
+        "2026-W06": {
+          "positive": 1,
+          "negative": 2
+        },
+        "2026-W21": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2024-W25": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2025-W37": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2025-W43": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2025-W34": {
+          "positive": 1,
+          "negative": 1
+        },
         "2026-W17": {
+          "positive": 2,
+          "negative": 0
+        },
+        "2024-W08": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2026-W12": {
+          "positive": 2,
+          "negative": 0
+        },
+        "2024-W26": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2026-W40": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2024-W24": {
+          "positive": 1,
+          "negative": 1
+        },
+        "2026-W19": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2026-W13": {
+          "positive": 1,
+          "negative": 0
+        }
+      },
+      "source_file": "10072112.json",
+      "date_basis_status": "declared"
+    },
+    {
+      "id": "10030191",
+      "name": "배용근",
+      "score": 582.9277709843717,
+      "negTotal": 7,
+      "posTotal": 7,
+      "negRatio": 50.0,
+      "maxSlope": 5.0,
+      "peakSignedSlope": 5.0,
+      "peakDate": "20261123",
+      "slopeUnit": "negative_count_change_per_elapsed_week",
+      "peakDateBasis": "bucket_start_not_exact_comment_date",
+      "rawTimeline": {
+        "2026-W48": {
+          "positive": 7,
+          "negative": 6
+        },
+        "2026-W47": {
           "positive": 0,
           "negative": 1
         }
       },
-      "source_file": "최광일.json",
-      "date_basis_status": "legacy_general_comment_weeks"
+      "source_file": "10030191.json",
+      "date_basis_status": "declared"
     },
     {
       "id": "20153778",
@@ -730046,7 +730799,7 @@
   ],
   "global_max_slope": 175.0,
   "sentiment_global_stats": {
-    "avg_pos": 687,
+    "avg_pos": 685,
     "avg_neg": 297,
     "avg_neg_ratio": 30.2,
     "ratio_str": "69.8 : 30.2"
