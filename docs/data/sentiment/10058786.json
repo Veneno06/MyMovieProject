@@ -1,0 +1,64 @@
+{
+  "actor_name": "임종윤",
+  "actor_id": "10058786",
+  "schema_version": 2,
+  "date_basis": "comment_published_at",
+  "time_unit": "iso_week",
+  "last_updated": "2026-12-06 02:26:47",
+  "timeline": {
+    "2018-W51": {
+      "positive": 3,
+      "negative": 21
+    },
+    "2018-W52": {
+      "positive": 0,
+      "negative": 2
+    },
+    "2018-W50": {
+      "positive": 0,
+      "negative": 3
+    },
+    "2020-W11": {
+      "positive": 0,
+      "negative": 1
+    },
+    "2019-W03": {
+      "positive": 0,
+      "negative": 1
+    },
+    "2019-W01": {
+      "positive": 0,
+      "negative": 1
+    },
+    "2025-W06": {
+      "positive": 2,
+      "negative": 6
+    }
+  },
+  "sources": [
+    {
+      "videoId": "tV0f6-S7VgI",
+      "title": "🚀배터리 3사 최초 동반 적자... 이 리스크 조심하세요 | Market Signal (20250207)",
+      "channel": "이데일리TV",
+      "publishedAt": "2025-02-06T23:45:09Z",
+      "pos_count": 2,
+      "neg_count": 6
+    },
+    {
+      "videoId": "5WT_9RC7AMY",
+      "title": "[짚어봅시다] 카풀 정식 서비스 ‘잠정 연기’…카카오 카풀-택시 접점 찾을까?",
+      "channel": "SBS Biz 뉴스",
+      "publishedAt": "2018-12-14T10:43:15Z",
+      "pos_count": 3,
+      "neg_count": 27
+    },
+    {
+      "videoId": "L5sOYe7g5Ns",
+      "title": "2018년 12월 13일(목) 비즈플러스 다시보기 -카카오 카풀 출범 내년으로 연기…택시업계, 투쟁 지속 방침",
+      "channel": "SBS Biz 뉴스",
+      "publishedAt": "2018-12-13T12:05:21Z",
+      "pos_count": 0,
+      "neg_count": 2
+    }
+  ]
+}
