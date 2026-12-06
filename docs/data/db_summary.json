@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-11-29T22:04:02.318562+00:00",
+  "generatedAt": "2026-12-06T22:17:23.134415+00:00",
   "input_fingerprints": {
-    "search_index_sha256": "7ddf6c97b2d4559a255f5a019c28824fcaf00aa33cf9856c8debd567f069d7af",
-    "inputs_sha256": "43af5f3354a0555c9259819efa636b35441722ded4af56226c3be3bea143d197",
+    "search_index_sha256": "8e44f0455a6b33439ccc128d83459761a03aae138ac47b590b7048efd2f96312",
+    "inputs_sha256": "ebceb678143c970baac639a52de35689940a96bc1dec6c026caf105c8ab99df0",
     "files": {
-      "docs/data/search_index.json": "7ddf6c97b2d4559a255f5a019c28824fcaf00aa33cf9856c8debd567f069d7af",
+      "docs/data/search_index.json": "8e44f0455a6b33439ccc128d83459761a03aae138ac47b590b7048efd2f96312",
       "docs/data/sentiment/10000461.json": "d7c7399d767b8928c51dbbbd05d924affcf1059be16c817d2ffba7d854bc7275",
       "docs/data/sentiment/10000476.json": "16f696043c4eca1ec7f0746e01ae2a141e0052fc52433921873c7cd9e1601924",
       "docs/data/sentiment/10000736.json": "80c0e45bd57bc3ce72c044dec23308b8f12b0cf5dce280ee12de9833e90dec18",
@@ -88,6 +88,7 @@
       "docs/data/sentiment/10029329.json": "99c400e0c113e4af9114c06057de8ff88818855a11e06919f36ab5762d2e9418",
       "docs/data/sentiment/10029474.json": "0af4853242a6aadfc607ed9b8635f3f7ab659f1ff7ad946d55b7d6db5bd5ebba",
       "docs/data/sentiment/10029480.json": "8b34a6d03ad7f9d2deadbc5848855450ea60220e66f94096b28485805f76f9b2",
+      "docs/data/sentiment/10029481.json": "730e6cef54f72c9dd9c0639562b932387d2b45a0fdaeb68634b56862b6ca21b8",
       "docs/data/sentiment/10029573.json": "5b3cb87ad5a369d1a67c02f49863f94ac719b2441a3fe6f9abf7302fe9ef2a7f",
       "docs/data/sentiment/10030016.json": "5e96a79dd077064855bd5b01f4b93ef1ec425a9da15e38e844ce310949cbc0d8",
       "docs/data/sentiment/10030191.json": "fa226a9cc4530f33ee7f20dbbef6c608a56f472ff2f22fd26f0b4dcd0db7bf2c",
@@ -167,6 +168,7 @@
       "docs/data/sentiment/10058502.json": "972eca8e5568bfa4a836673b3dfd319cd74afcbae956e9a9065aa6d8ccab80ba",
       "docs/data/sentiment/10058646.json": "da44bb577888df102649f49c062d776a2af545e9df07657f492a5b05ed651349",
       "docs/data/sentiment/10058708.json": "946eff420300c555b7bedca6537590199d27180bf2c038601b56e3d58c0ad4f4",
+      "docs/data/sentiment/10058786.json": "0217b9dfd3ac30434b63b4265a1d28825e2452aadfd3bfbfaf6171d9aa8dbdd1",
       "docs/data/sentiment/10058849.json": "353d522e8c6aaa225c2045bea25976c7ac36d82a3140de20dd6d89346285b177",
       "docs/data/sentiment/10058890.json": "d0a4f3c40f053787b998af59a47e2bf08eef17f5b21116b2ed9156bea2d6f24c",
       "docs/data/sentiment/10060043.json": "d3c5a88eeb06a05aadb28829e29c058625c3d71ea55d4fd98dccafd568e5438b",
@@ -390,6 +392,7 @@
       "docs/data/sentiment/20341319.json": "3eddefa72dd1acd51d4f106e57f50c95634bed7c2afefcc65faf00aa31be89f9",
       "docs/data/sentiment/20341835.json": "a648eb3fd101ae6c36b7cf972456c291a75fba7eb283e83a4aeef61f38abfd71",
       "docs/data/sentiment/20342277.json": "988a249f2f5d48faeb4647035312c54d7d25c90b4c37dd034dd447be1fbd5450",
+      "docs/data/sentiment/20343077.json": "c0c2f33c0787d336bfb8c798b5ba13d73b9931c2e826daaf5438aad6219a1fe9",
       "docs/data/sentiment/20343274.json": "4e6260449da1202d877dc6a26fc746a0478113018a1512c8198bca2ec8f113cd",
       "docs/data/sentiment/20343278.json": "1271daaf5e54a6fbeccceaf7cc29712268966b88c9859d3b472158f0333649bd",
       "docs/data/sentiment/20343496.json": "ead712ea0882173540415dc5f7bdfcaf66016ea6251cb43a78dd361a31fa17ea",
@@ -410,6 +413,7 @@
       "docs/data/sentiment/20354732.json": "ca1a3b0437afa49d5244a1197f7b732557f7a8043f08fc7cc660707d26525786",
       "docs/data/sentiment/20357134.json": "3bab338b1383fc62c586172f8ece5e09a6135d5bb60dbd6a880a9bbfcf006584",
       "docs/data/sentiment/20357152.json": "dbcd50370898388dd779aef845501497e5890cad4f911677a7070720b5c397eb",
+      "docs/data/sentiment/20357413.json": "c09884b2551234e9c629d93c2a413be5de9249471daa480f82c7a080809420b2",
       "docs/data/sentiment/20357414.json": "c4b9e5ccb3e8a672ff0cb0ab378c90765c2864b974a4a2dba44790bc9158d0e1",
       "docs/data/sentiment/20365382.json": "acc50e19ca71399385a25834e3405a6ac22b4772d4d6a3d49a5d05559dbfc3ca",
       "docs/data/sentiment/20366677.json": "0a21cbf45e8749035dbc13283d9c548eab69c700827265d0408709a18176c15c",
@@ -419,6 +423,7 @@
       "docs/data/sentiment/20383017.json": "2c37334f15b85880df89022e8a557ac5844e6f9f298814c470e97061daccd213",
       "docs/data/sentiment/20384490.json": "abb238afbd31b99dd750a332e2813335a4ce23db222ca61659c51119e5d5c79d",
       "docs/data/sentiment/20392192.json": "6e1a5e59c594fcaf46b1b153cf76244e0502b0d0771ef767e539e5b06830032e",
+      "docs/data/sentiment/20392692.json": "4b6aa8c9302224589bc593930e15ee9d0381498a88c8b1fcc855b06bd8f0adc2",
       "docs/data/sentiment/hawk_analysis_권태원_20143709.json": "3f6457b2789a1efbe2ce98e785b3683b661cfdaa4e6b05b77cbb023ae025c30c",
       "docs/data/sentiment/hawk_analysis_김기태_20196246.json": "113e7ab0dd2423fcfbc9292cc6b818ea3ea3bde08e4986e0b4457607a51eb1a2",
       "docs/data/sentiment/hawk_analysis_김원해_20189746.json": "8755704cff8ed9f1943a5fdb6a2326682691d73cf4fe389afd438435510d7fa9",
@@ -1585,7 +1590,7 @@
   },
   "sentiment_exclusions": {
     "legacy_video_quarter": 28,
-    "duplicate_actor_dataset": 328,
+    "duplicate_actor_dataset": 329,
     "ambiguous_or_unknown_name": 520,
     "unranked_actor": 10
   },
@@ -1598,19 +1603,19 @@
     "legacy_hawk": "video-quarter files excluded; recollection required"
   },
   "db_stats": {
-    "total_movies": 24755,
-    "total_dom_movies": 8209,
-    "total_for_movies": 16546,
-    "cumulative_audience": 3416235548,
+    "total_movies": 24760,
+    "total_dom_movies": 8211,
+    "total_for_movies": 16549,
+    "cumulative_audience": 3417143420,
     "actors": {
-      "total": 42917,
-      "domestic": 32475,
-      "foreign": 10442,
+      "total": 42920,
+      "domestic": 32483,
+      "foreign": 10437,
       "dom_male": 19206,
       "dom_female": 12050
     },
     "directors": {
-      "domestic": 2605,
+      "domestic": 2606,
       "foreign": 6343
     }
   },
@@ -1637,7 +1642,7 @@
       "dom_movies": 338,
       "for_movies": 1237,
       "dom_audi": 112201046,
-      "for_audi": 96681260
+      "for_audi": 96697521
     },
     "2023": {
       "dom_movies": 665,
@@ -1679,7 +1684,7 @@
       "dom_movies": 257,
       "for_movies": 947,
       "dom_audi": 105875861,
-      "for_audi": 99490506
+      "for_audi": 99499521
     },
     "2019": {
       "dom_movies": 697,
@@ -1688,10 +1693,10 @@
       "for_audi": 105970650
     },
     "2026": {
-      "dom_movies": 78,
-      "for_movies": 141,
-      "dom_audi": 48941791,
-      "for_audi": 46833252
+      "dom_movies": 80,
+      "for_movies": 144,
+      "dom_audi": 49381890,
+      "for_audi": 47256560
     },
     "2017": {
       "dom_movies": 495,
@@ -1703,7 +1708,7 @@
       "dom_movies": 818,
       "for_movies": 1042,
       "dom_audi": 17536232,
-      "for_audi": 42988757
+      "for_audi": 42996362
     },
     "2008": {
       "dom_movies": 157,
@@ -1733,7 +1738,7 @@
       "dom_movies": 82,
       "for_movies": 231,
       "dom_audi": 81542002,
-      "for_audi": 49520578
+      "for_audi": 49532162
     },
     "2007": {
       "dom_movies": 139,
@@ -464905,6 +464910,39 @@
       "date_basis_status": "declared"
     },
     {
+      "id": "10029481",
+      "name": "박혁민",
+      "score": 810.8435942983856,
+      "negTotal": 62,
+      "posTotal": 34,
+      "negRatio": 64.58333333333333,
+      "maxSlope": 56.0,
+      "peakSignedSlope": 56.0,
+      "peakDate": "20261109",
+      "slopeUnit": "negative_count_change_per_elapsed_week",
+      "peakDateBasis": "bucket_start_not_exact_comment_date",
+      "rawTimeline": {
+        "2026-W46": {
+          "positive": 34,
+          "negative": 57
+        },
+        "2026-W45": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2026-W47": {
+          "positive": 0,
+          "negative": 3
+        },
+        "2026-W48": {
+          "positive": 0,
+          "negative": 1
+        }
+      },
+      "source_file": "10029481.json",
+      "date_basis_status": "declared"
+    },
+    {
       "id": "20334136",
       "name": "이중옥",
       "score": 807.5995272574688,
@@ -530002,6 +530040,47 @@
       "date_basis_status": "declared"
     },
     {
+      "id": "20392692",
+      "name": "우아름",
+      "score": 626.7587258268352,
+      "negTotal": 7,
+      "posTotal": 23,
+      "negRatio": 23.333333333333332,
+      "maxSlope": 2.0,
+      "peakSignedSlope": -2.0,
+      "peakDate": "20250421",
+      "slopeUnit": "negative_count_change_per_elapsed_week",
+      "peakDateBasis": "bucket_start_not_exact_comment_date",
+      "rawTimeline": {
+        "2025-W19": {
+          "positive": 1,
+          "negative": 2
+        },
+        "2025-W16": {
+          "positive": 14,
+          "negative": 3
+        },
+        "2025-W26": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2025-W18": {
+          "positive": 2,
+          "negative": 0
+        },
+        "2025-W17": {
+          "positive": 5,
+          "negative": 1
+        },
+        "2025-W21": {
+          "positive": 1,
+          "negative": 0
+        }
+      },
+      "source_file": "20392692.json",
+      "date_basis_status": "declared"
+    },
+    {
       "id": "10002487",
       "name": "권은수",
       "score": 625.7100252294795,
@@ -540235,99 +540314,273 @@
       "date_basis_status": "legacy_general_comment_weeks"
     },
     {
-      "id": "20343077",
-      "name": "김철윤",
-      "score": 578.8854302918804,
-      "negTotal": 43,
-      "posTotal": 121,
-      "negRatio": 26.21951219512195,
-      "maxSlope": 4.0,
-      "peakSignedSlope": -4.0,
-      "peakDate": "20250623",
+      "id": "20357413",
+      "name": "전아희",
+      "score": 579.9530411200549,
+      "negTotal": 13,
+      "posTotal": 11,
+      "negRatio": 54.166666666666664,
+      "maxSlope": 9.0,
+      "peakSignedSlope": -9.0,
+      "peakDate": "20261130",
       "slopeUnit": "negative_count_change_per_elapsed_week",
       "peakDateBasis": "bucket_start_not_exact_comment_date",
       "rawTimeline": {
+        "2026-W48": {
+          "positive": 10,
+          "negative": 11
+        },
+        "2026-W49": {
+          "positive": 1,
+          "negative": 2
+        }
+      },
+      "source_file": "20357413.json",
+      "date_basis_status": "declared"
+    },
+    {
+      "id": "10058786",
+      "name": "임종윤",
+      "score": 579.2327469316803,
+      "negTotal": 35,
+      "posTotal": 5,
+      "negRatio": 87.5,
+      "maxSlope": 19.0,
+      "peakSignedSlope": -19.0,
+      "peakDate": "20181224",
+      "slopeUnit": "negative_count_change_per_elapsed_week",
+      "peakDateBasis": "bucket_start_not_exact_comment_date",
+      "rawTimeline": {
+        "2018-W51": {
+          "positive": 3,
+          "negative": 21
+        },
+        "2018-W52": {
+          "positive": 0,
+          "negative": 2
+        },
+        "2018-W50": {
+          "positive": 0,
+          "negative": 3
+        },
+        "2020-W11": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2019-W03": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2019-W01": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2025-W06": {
+          "positive": 2,
+          "negative": 6
+        }
+      },
+      "source_file": "10058786.json",
+      "date_basis_status": "declared"
+    },
+    {
+      "id": "20343077",
+      "name": "김철윤",
+      "score": 578.8854302918804,
+      "negTotal": 80,
+      "posTotal": 293,
+      "negRatio": 21.447721179624665,
+      "maxSlope": 13.0,
+      "peakSignedSlope": -13.0,
+      "peakDate": "20251013",
+      "slopeUnit": "negative_count_change_per_elapsed_week",
+      "peakDateBasis": "bucket_start_not_exact_comment_date",
+      "rawTimeline": {
+        "2024-W06": {
+          "positive": 2,
+          "negative": 0
+        },
+        "2022-W01": {
+          "positive": 15,
+          "negative": 0
+        },
+        "2021-W51": {
+          "positive": 16,
+          "negative": 1
+        },
+        "2022-W35": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2025-W38": {
+          "positive": 3,
+          "negative": 0
+        },
+        "2024-W52": {
+          "positive": 2,
+          "negative": 0
+        },
+        "2023-W32": {
+          "positive": 2,
+          "negative": 0
+        },
+        "2022-W43": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2024-W39": {
+          "positive": 2,
+          "negative": 0
+        },
+        "2023-W44": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2022-W22": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2024-W38": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2023-W40": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2022-W30": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2021-W52": {
+          "positive": 2,
+          "negative": 0
+        },
+        "2024-W40": {
+          "positive": 2,
+          "negative": 0
+        },
+        "2022-W20": {
+          "positive": 2,
+          "negative": 0
+        },
+        "2022-W11": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2023-W45": {
+          "positive": 4,
+          "negative": 1
+        },
+        "2025-W02": {
+          "positive": 4,
+          "negative": 0
+        },
+        "2024-W48": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2022-W12": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2022-W05": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2023-W09": {
+          "positive": 2,
+          "negative": 0
+        },
+        "2024-W42": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2022-W21": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2025-W10": {
+          "positive": 1,
+          "negative": 0
+        },
         "2024-W12": {
           "positive": 4,
+          "negative": 2
+        },
+        "2022-W52": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2025-W37": {
+          "positive": 1,
+          "negative": 1
+        },
+        "2024-W09": {
+          "positive": 2,
+          "negative": 1
+        },
+        "2022-W24": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2024-W33": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2022-W06": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2024-W45": {
+          "positive": 1,
           "negative": 1
         },
         "2024-W13": {
           "positive": 0,
           "negative": 1
         },
-        "2023-W45": {
-          "positive": 3,
-          "negative": 1
+        "2025-W01": {
+          "positive": 9,
+          "negative": 2
         },
         "2024-W10": {
           "positive": 10,
-          "negative": 1
-        },
-        "2022-W01": {
-          "positive": 11,
           "negative": 1
         },
         "2022-W41": {
           "positive": 2,
           "negative": 0
         },
-        "2024-W11": {
-          "positive": 6,
+        "2023-W33": {
+          "positive": 1,
           "negative": 0
         },
         "2022-W15": {
-          "positive": 2,
+          "positive": 1,
+          "negative": 0
+        },
+        "2024-W11": {
+          "positive": 6,
           "negative": 0
         },
         "2022-W42": {
           "positive": 2,
           "negative": 0
         },
-        "2024-W51": {
-          "positive": 1,
-          "negative": 0
-        },
         "2023-W49": {
           "positive": 1,
           "negative": 0
         },
-        "2025-W01": {
-          "positive": 5,
-          "negative": 1
+        "2025-W40": {
+          "positive": 50,
+          "negative": 22
         },
-        "2025-W02": {
-          "positive": 3,
-          "negative": 0
-        },
-        "2025-W38": {
+        "2025-W26": {
           "positive": 1,
           "negative": 0
         },
-        "2024-W28": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2023-W33": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2024-W21": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2025-W16": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2025-W03": {
-          "positive": 2,
-          "negative": 1
-        },
-        "2023-W32": {
-          "positive": 2,
-          "negative": 0
-        },
-        "2023-W09": {
+        "2025-W27": {
           "positive": 1,
           "negative": 0
         },
@@ -540335,47 +540588,47 @@
           "positive": 0,
           "negative": 1
         },
-        "2024-W52": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2024-W09": {
-          "positive": 0,
-          "negative": 1
-        },
-        "2022-W03": {
-          "positive": 0,
-          "negative": 1
-        },
-        "2023-W52": {
+        "2023-W47": {
           "positive": 1,
           "negative": 0
         },
         "2025-W30": {
-          "positive": 2,
+          "positive": 1,
+          "negative": 0
+        },
+        "2024-W51": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2025-W16": {
+          "positive": 1,
           "negative": 0
         },
         "2024-W50": {
           "positive": 2,
           "negative": 0
         },
-        "2023-W47": {
+        "2024-W28": {
           "positive": 1,
           "negative": 0
+        },
+        "2025-W03": {
+          "positive": 2,
+          "negative": 1
         },
         "2026-W19": {
           "positive": 1,
           "negative": 0
         },
-        "2025-W43": {
+        "2025-W28": {
           "positive": 0,
-          "negative": 1
+          "negative": 2
         },
-        "2024-W06": {
+        "2024-W21": {
           "positive": 1,
           "negative": 0
         },
-        "2022-W26": {
+        "2024-W04": {
           "positive": 1,
           "negative": 0
         },
@@ -540383,99 +540636,171 @@
           "positive": 6,
           "negative": 3
         },
-        "2025-W40": {
-          "positive": 18,
-          "negative": 6
-        },
-        "2025-W26": {
+        "2022-W26": {
           "positive": 1,
           "negative": 0
         },
-        "2025-W27": {
-          "positive": 3,
-          "negative": 0
-        },
-        "2022-W17": {
+        "2024-W44": {
           "positive": 1,
           "negative": 0
         },
-        "2024-W38": {
+        "2025-W33": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2023-W52": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2024-W46": {
           "positive": 0,
+          "negative": 2
+        },
+        "2024-W47": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2024-W16": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2023-W22": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2022-W03": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2025-W43": {
+          "positive": 2,
           "negative": 1
         },
         "2025-W29": {
           "positive": 0,
           "negative": 1
         },
-        "2024-W46": {
-          "positive": 0,
-          "negative": 1
-        },
-        "2022-W09": {
-          "positive": 0,
-          "negative": 1
-        },
-        "2023-W46": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2025-W28": {
-          "positive": 0,
-          "negative": 1
-        },
-        "2024-W25": {
-          "positive": 2,
-          "negative": 0
-        },
-        "2024-W49": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2025-W06": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2024-W27": {
-          "positive": 1,
-          "negative": 0
+        "2023-W24": {
+          "positive": 5,
+          "negative": 5
         },
         "2025-W41": {
-          "positive": 6,
-          "negative": 3
+          "positive": 54,
+          "negative": 13
         },
-        "2025-W42": {
+        "2023-W27": {
+          "positive": 1,
+          "negative": 1
+        },
+        "2023-W29": {
+          "positive": 1,
+          "negative": 2
+        },
+        "2023-W26": {
           "positive": 1,
           "negative": 0
         },
-        "2025-W52": {
+        "2024-W07": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2023-W31": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2023-W28": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2023-W25": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2024-W26": {
+          "positive": 4,
+          "negative": 0
+        },
+        "2025-W08": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2025-W20": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2024-W31": {
           "positive": 2,
           "negative": 0
         },
-        "2026-W05": {
-          "positive": 0,
-          "negative": 1
-        },
-        "2025-W24": {
-          "positive": 4,
-          "negative": 7
-        },
-        "2025-W36": {
+        "2025-W21": {
           "positive": 1,
           "negative": 0
         },
-        "2026-W09": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2026-W12": {
+        "2025-W18": {
           "positive": 0,
           "negative": 1
         },
-        "2025-W25": {
-          "positive": 0,
-          "negative": 4
+        "2026-W24": {
+          "positive": 1,
+          "negative": 0
         },
-        "2025-W49": {
+        "2025-W23": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2026-W30": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2025-W19": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2024-W25": {
+          "positive": 1,
+          "negative": 1
+        },
+        "2024-W30": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2025-W42": {
+          "positive": 13,
+          "negative": 0
+        },
+        "2025-W48": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2025-W45": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2025-W44": {
+          "positive": 2,
+          "negative": 1
+        },
+        "2026-W49": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2026-W35": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2026-W32": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2026-W01": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2026-W26": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2026-W46": {
           "positive": 1,
           "negative": 0
         },
@@ -540483,13 +540808,25 @@
           "positive": 0,
           "negative": 1
         },
-        "2026-W07": {
+        "2026-W48": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2025-W52": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2026-W05": {
           "positive": 0,
           "negative": 1
+        },
+        "2026-W38": {
+          "positive": 1,
+          "negative": 0
         }
       },
-      "source_file": "김철윤.json",
-      "date_basis_status": "legacy_general_comment_weeks"
+      "source_file": "20343077.json",
+      "date_basis_status": "declared"
     },
     {
       "id": "20179766",
@@ -730799,8 +731136,8 @@
   ],
   "global_max_slope": 175.0,
   "sentiment_global_stats": {
-    "avg_pos": 685,
-    "avg_neg": 297,
+    "avg_pos": 682,
+    "avg_neg": 295,
     "avg_neg_ratio": 30.2,
     "ratio_str": "69.8 : 30.2"
   }
