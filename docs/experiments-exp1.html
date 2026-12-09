@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title data-i18n-key="starPowerTimeSeries">스타 파워 시계열 – K-Movie A Archive</title>
   <link rel="stylesheet" href="assets/style.css">
-  <link rel="stylesheet" href="assets/exp1.css?v=20261113-metric-r1">
+  <link rel="stylesheet" href="assets/exp1.css?v=20261209-allcredits">
   <script src="assets/translator.js" defer></script>
-  <script src="assets/exp1-page.js?v=20261113-metric-r1" defer></script>
+  <script src="assets/exp1-page.js?v=20261209-allcredits" defer></script>
 </head>
 <body>
 <div class="wrap exp1">
@@ -24,10 +24,11 @@
     <header class="study-title">
       <span class="kicker">실험 1</span>
       <h1 data-i18n-key="starPowerTimeSeries">스타 파워 시계열</h1>
-      <p id="study-description">개봉일별 스타 파워(SP)가 하락에서 상승으로, 또는 상승에서 하락으로 바뀐 작품을 확인합니다.</p>
+      <p id="study-description">배우별로 인접한 모든 측정일의 시장 점유율 변화와 과거 동료의 재출연을 확인합니다.</p>
       <div class="metric-options" role="group" aria-label="분석 지표 선택">
-        <button id="metric-sp" type="button" class="btn" aria-pressed="true" disabled>개봉일별 스타 파워(SP)</button>
+        <button id="metric-sp" type="button" class="btn" aria-pressed="false" disabled>개봉일별 스타 파워(SP)</button>
         <button id="metric-market" type="button" class="btn" aria-pressed="false" disabled>W_market</button>
+        <button id="metric-simple" type="button" class="btn" aria-pressed="true" disabled>W_market simple</button>
       </div>
       <p id="metric-help" class="help">선택한 지표로 그래프와 모든 분석 결과를 계산합니다.</p>
     </header>
@@ -38,7 +39,7 @@
       </details>
       <a href="#cohort">전체 집계 보기</a>
     </div>
-    <section class="controls" aria-label="변곡점 기준 설정">
+    <section id="criteria" class="controls" aria-label="변곡점 기준 설정" hidden>
       <h2>변곡점 기준</h2>
       <form id="threshold-form" class="search-tools">
         <label for="threshold-mode">판정 방식
@@ -69,6 +70,7 @@
             <option value="all">전체 국내 영화 출연 배우</option>
             <option value="rise">하락 → 상승 후보</option>
             <option value="fall">상승 → 하락 후보</option>
+            <option value="flat" hidden>동일 구간이 있는 배우</option>
             <option value="list">임시 후보 목록</option>
           </select>
         </label>
@@ -84,7 +86,7 @@
     <noscript>배우 검색과 분석 결과를 보려면 자바스크립트를 켜 주세요.</noscript>
     <div id="actor-panel" hidden></div>
     <section id="cohort" class="section" hidden aria-labelledby="cohort-title">
-      <h2 id="cohort-title">전체 배우의 재출연 비율</h2>
+      <h2 id="cohort-title">분석 대상 전체의 재출연 확인 비중</h2>
       <p class="help">한 명 이상의 과거 동료와 재출연했는지 집계합니다. 위에서 선택한 배우나 임시 후보 목록은 이 표에 영향을 주지 않습니다.</p>
       <div id="cohort-body"></div>
     </section>
