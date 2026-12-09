@@ -13,7 +13,7 @@
   const CONFIG = Object.freeze({
     cutoffDate: null, // null이면 오늘(UTC)까지 자료에 있는 마지막 국내 개봉일
     domesticNations: Object.freeze(['한국', '대한민국']),
-    metric: 'sp',          // 'sp' 또는 원시 시장 점유율 'market'
+    metric: 'simple',      // 전체 인접 구간이 기본. 'sp', 'market'은 기존 경계 분석
     lambda: 12,            // 과거 이력의 평활화 계수
     displayScale: 10000,
     scoreMode: 'paper',    // 초안의 기본식
@@ -22,8 +22,7 @@
     daysPerYear: 365.25,
     thresholdMode: 'otsu', // 상승 반전과 하락 반전에서 각각 경계를 추정
     percentile: 0.95,     // 수동 백분위 모드에서 방향별로 적용
-    absoluteThreshold: null, // 수동 직접 입력 모드의 0 이상 기준(선택 지표/년)
-    topFraction: 0.25     // 계산 가능한 동료의 상위 25%
+    absoluteThreshold: null // 수동 직접 입력 모드의 0 이상 기준(선택 지표/년)
   });
   const MODES = ['paper', 'no_history', 'market_only', 'reciprocal_rank'];
   const FORMULA = Object.freeze({
@@ -43,7 +42,7 @@
       return {estimate, weight};
     },
     score(marketWeight, roleWeight, historyWeight, c) {
-      if (c.metric === 'market') return marketWeight;
+      if (c.metric !== 'sp') return marketWeight;
       return c.displayScale * marketWeight * roleWeight * historyWeight;
     },
     // 초안 식 (5). A→B에서는 동료 B의 과거 점수를 비교합니다.
@@ -56,7 +55,7 @@
   });
   function methodsFor(c) {
     // Keep the user-facing methods and formula choices beside the editable equations.
-    const isMarket = c.metric === 'market';
+    const isMarket = c.metric !== 'sp';
     const symbol = isMarket ? 'W_market' : 'SP';
     const metric = {id:c.metric,label:symbol,symbol,unit:symbol,rateUnit:symbol+'/년',dailyUnit:symbol+'/일'};
     const role = c.scoreMode === 'market_only' ? '1' : c.scoreMode === 'reciprocal_rank' ? '1 / k' :
@@ -80,9 +79,9 @@
       threshold:thresholdText[c.thresholdMode] + ' 선택 결과는 이 자료의 반전 크기를 기술합니다. 사건의 인과효과나 미래 예측력을 보장하지 않습니다.',
       stability:'측정일이 세 번 이상인 배우의 ID를 문자열 순으로 정렬해 다섯 묶음에 차례로 배정합니다. 각 배우의 모든 구간은 같은 묶음에 속합니다. 매번 한 묶음을 제외하고 나머지 네 묶음에서 방향별 자동 경계(오츠 기준)를 다시 구합니다. 제외한 묶음에서 같은 방향의 반전에 이 경계를 적용합니다. 비율은 경계를 적용할 수 있던 제외 구간 중 선택된 비율입니다. 통계적 유의성이나 예측 정확도를 측정하는 검정은 아닙니다.',
       synergy:'S(A→B) = 100 × (A와 함께한 B의 과거 평균 ' + symbol + ' / A 없이 출연한 B의 과거 평균 ' + symbol + ' − 1). 기준일 전 작품만 쓰며, 두 집합이 모두 있고 분모가 양수인 안정 ID 동료만 계산합니다.',
-      pool:'계산 가능한 동료 M명을 내림차순 정렬해 상위 올림(' + c.topFraction + ' × M)명과 경계 동률을 포함한 뒤, 시너지가 양수인 동료만 남깁니다. 이 명단을 기준일과 이후 모든 개봉일의 비교에 고정합니다.',
+      pool:'개봉일과 배우 ID가 확인된 기준일 이전 국내 공동출연 기록의 동료 전원을 비교합니다. 관객수 결측 작품의 동료도 포함합니다. 시너지 지수는 별도 참고 수치이며 양수·0·음수와 계산 불가 모두 명단에 남깁니다. 기준일 당일 처음 만난 동료는 포함하지 않고 같은 명단으로 기준일과 후속 개봉일을 비교합니다.',
       next:'기준일과 그 뒤 국내 작품의 개봉일마다 같은 날의 모든 작품에서 재등장을 찾습니다. 모집단 비율은 기준일과 그 직후 첫 개봉일을 각각 한 번씩 집계합니다. 다음 작품에 ' + symbol + '가 없어도 건너뛰지 않습니다. 안정 ID가 없는 개봉 기록은 특정 배우의 필모그래피에 연결할 수 없습니다.',
-      rate:'특정 시점의 재등장은 한 명 이상 일치해야 합니다. 계산 가능한 풀이 없거나 고시너지 동료의 부재를 확인하기에 출연 정보가 부족하면 분모에서 제외합니다. 배우별로 한 번이라도 일치하면 재등장, 전부 확정 불일치면 미재등장, 나머지는 판정불가입니다.',
+      rate:'주 비율은 재출연 확인 수 / 분석 대상 전체 수입니다. 비교할 과거 동료가 없거나 출연진 식별 자료가 부족한 구간도 전체 분모에 남기고 판정 불가로 표시합니다. 배우는 한 구간이라도 일치하면 확인, 일치 없이 판정 가능한 구간이 있으면 그 관측 구간에서 미확인, 모든 구간이 판정 불가이면 판정 불가입니다. 일부 구간 판정 불가 배우 수를 별도로 표시하며 미확인은 전체 경력에서 재출연이 없다는 뜻이 아닙니다. 확인 / 판정 가능 비율은 보조 수치입니다.',
       event:'기존 조사 대장에서 배우 ID가 일치하고 출처 링크가 있는 공개 월만 표시합니다. 직전 측정일부터 뒤 측정일까지 월 단위로 비교합니다. 시작·끝과 같은 달에는 실제 공개일이 관측 구간 밖일 수도 있습니다. 활동 중단의 근거 상태는 별도로 표시합니다. 시간상 겹침은 원인·캐스팅 의도의 증거가 아닙니다.',
       scope:'국내 국적 표시 영화에 연결된 배우 ID를 모집단으로 씁니다. 인물의 국적은 확인할 수 없으며, ID가 없는 배역은 작품별로만 표시하고 배우 인원에 합치지 않습니다.',
       snapshot:'집계 종료일은 ' + c.cutoffDate + '입니다. 누적 관객과 연간 분모는 이번에 불러온 자료의 사후 집계이며 미관측 작품·관객은 보정하지 않습니다. 최신 연도는 부분연도입니다.'
@@ -104,7 +103,7 @@
   }
   function configOf(rows, options) {
     const c = Object.assign({}, CONFIG, options);
-    if (!['sp','market'].includes(c.metric)) throw new Error('Invalid metric');
+    if (!['sp','market','simple'].includes(c.metric)) throw new Error('Invalid metric');
     if (options?.thresholdMode == null) {
       // A caller of the previous API could set a manual cutoff or a quantile directly.
       if (options?.absoluteThreshold != null) c.thresholdMode = 'absolute';
@@ -125,11 +124,11 @@
       c.cutoffDate = iso(c.cutoffDate);
       if (!c.cutoffDate) throw new Error('Invalid cutoffDate');
     }
-    for (const k of ['lambda','displayScale','roleExponent','historyExponent','daysPerYear','percentile','topFraction']) {
+    for (const k of ['lambda','displayScale','roleExponent','historyExponent','daysPerYear','percentile']) {
       c[k] = Number(c[k]);
       if (!Number.isFinite(c[k]) || (['roleExponent','historyExponent'].includes(k) ? c[k]<0 : c[k]<=0)) throw new Error('Invalid ' + k);
     }
-    if (c.percentile > 1 || c.topFraction > 1 || !MODES.includes(c.scoreMode)) throw new Error('Invalid percentile, topFraction or scoreMode');
+    if (c.percentile > 1 || !MODES.includes(c.scoreMode)) throw new Error('Invalid percentile or scoreMode');
     if (c.absoluteThreshold != null) {
       if (trim(c.absoluteThreshold) === '') throw new Error('Invalid absoluteThreshold');
       c.absoluteThreshold = Number(c.absoluteThreshold);
@@ -221,12 +220,6 @@
     }
     return {selected:describe(selected),reversals:describe(reversals)};
   }
-  function selectHigh(pool, fraction) {
-    if (!pool.length) return {high: [], boundary: null};
-    const sorted = pool.slice().sort((a,b) => b.value-a.value || byId(a,b));
-    const boundary = sorted[Math.ceil(sorted.length * fraction) - 1].value;
-    return {high: sorted.filter(p => p.value > 0 && p.value >= boundary), boundary};
-  }
   const cleanSources = xs => (Array.isArray(xs) ? xs : []).filter(s=>/^https?:\/\//i.test(trim(s && s.url))).map(s=>({title:trim(s.title)||trim(s.url),url:trim(s.url)}));
   function eventMap(registry) {
     const out = new Map();
@@ -244,6 +237,7 @@
   function build(index, registry, options={}) {
     if (!Array.isArray(index)) throw new TypeError('Expected an array of film records');
     const c = configOf(index, options), nations = new Set(c.domesticNations), methods = methodsFor(c);
+    const simple = c.metric === 'simple';
     const eventsByActor = eventMap(registry);
     const coverage = {indexFilms:index.length,domesticFilms:0,afterCutoffFilms:0,inWindowFilms:0,datedFilms:0,undatedFilms:0,
       scoredFilms:0,unscoredDatedFilms:0,emptyCastFilms:0,partialCastFilms:0,noStableCastFilms:0,
@@ -277,6 +271,7 @@
         if (id || name) credits.push({id,name,key,rank:j+1});
         if (id && !actors.has(id)) actors.set(id,{id,name:name||id,records:[],days:[],scored:[],undated:[],windows:[],points:[]});
         else if (id && actors.get(id).name===id && name) actors.get(id).name=name;
+        if (id && !actors.get(id).gender && trim(a.gender)) actors.get(id).gender=trim(a.gender);
       }
       m.cast=cast; m.credits=credits; delete m.rawCast;
       if (!cast.length) coverage.emptyCastFilms++;
@@ -322,7 +317,7 @@
         for (const a of credits) {
           let score={};
           if (q!=null) {
-            if (c.metric === 'market') {
+            if (c.metric !== 'sp') {
               // The compatibility field .sp carries the active metric throughout the model.
               score={marketWeight:q,roleWeight:1,baseSp:q,historyWeight:1,sp:FORMULA.score(q,1,1,c)};
             } else {
@@ -361,16 +356,23 @@
       }
       a.dateCount=sdays.length;
       if(sdays.length) scoredActors++;
-      if(sdays.length>=3) eligibleActors++;
+      if(sdays.length >= (simple ? 2 : 3)) eligibleActors++;
       a.maxChange=null;
       for(let i=1;i<sdays.length;i++) {
         const from=sdays[i-1], to=sdays[i], change=to.sp-from.sp, days=to.epoch-from.epoch;
+        if (simple) {
+          const turn = change > 0 ? 'rise' : change < 0 ? 'fall' : 'flat';
+          const window = {date:from.date, prevDate:from.date, nextDate:to.date, detectedDate:to.date,
+            sp:from.sp, nextSp:to.sp, endIndex:to.index, days, change, turn, skippedDates:to.index-from.index-1};
+          triples.push({a,d:from,window});
+        }
         // Strict comparison preserves the earliest pair on exact ties, including all zeroes.
         if(a.maxChange===null || Math.abs(change)>Math.abs(a.maxChange.change)) {
           a.maxChange={fromDate:from.date,toDate:to.date,fromValue:from.sp,toValue:to.sp,
             change,days,perDay:change/days,skippedDates:to.index-from.index-1};
         }
       }
+      if (simple) continue;
       for(let i=1;i+1<sdays.length;i++) {
         const p=sdays[i-1], d=sdays[i], n=sdays[i+1];
         const beforeSlope=FORMULA.slope(p,d,c),afterSlope=FORMULA.slope(d,n,c),change=afterSlope-beforeSlope;
@@ -388,19 +390,28 @@
       }
     }
     coverage.unscoredActors=actors.size-scoredActors;
-    const thresholds = fitThresholds(values, c);
-    const stability = c.thresholdMode === 'otsu' ? foldStability(actors) : null;
+    const thresholds = simple ? null : fitThresholds(values, c);
+    const stability = !simple && c.thresholdMode === 'otsu' ? foldStability(actors) : null;
     // The original scalar cutoff only describes a symmetric manual threshold.
     const cutoff = c.thresholdMode === 'absolute' ? c.absoluteThreshold : null;
-    const counters=()=>({hits:0,evaluable:0,unknown:0,total:0,misses:0});
-    const comparisonCounts=()=>({pivot:{points:counters(),actors:counters()},next:{points:counters(),actors:counters()}});
+    const counters=()=>({hits:0,evaluable:0,unknown:0,total:0,misses:0,partial:0});
+    const targets = simple ? ['pivot','end','next'] : ['pivot','next'];
+    const comparisonCounts=()=>Object.fromEntries(targets.map(t=>[t,{points:counters(),actors:counters()}]));
     const comparisons=comparisonCounts();
     const byDirection={rise:{actors:0,points:0,comparisons:comparisonCounts()},fall:{actors:0,points:0,comparisons:comparisonCounts()}};
+    if (simple) byDirection.flat = {actors:0, points:0, comparisons:comparisonCounts()};
     const addCount=(cnt,status)=>{cnt.total++;if(status==='unknown')cnt.unknown++;else{cnt.evaluable++;if(status==='hit')cnt.hits++;else cnt.misses++;}};
+    function addActorCount(cnt, labels) {
+      const hasKnown=labels.some(label=>label!=='unknown');
+      addCount(cnt,labels.includes('hit')?'hit':hasKnown?'miss':'unknown');
+      // Missing intervals remain explicit; they do not erase an observed non-match.
+      if(hasKnown && labels.includes('unknown'))cnt.partial++;
+    }
     function pools(a,d) {
       const aMovies=new Set(), pastCo=new Set();
-      // Observed co-actors without any joint scored film are not computable.
-      for(const r of a.scored) {
+      // Reunion membership uses dated credits, independently of score availability.
+      for(const r of a.records) {
+        if(!r.date)continue;
         if (r.date>=d.date) break;
         aMovies.add(r.id);
         for(const b of r.cast) if(b.id && b.id!==a.id) pastCo.add(b.id);
@@ -413,12 +424,33 @@
           if(r.date>=d.date)break;
           if(aMovies.has(r.id)){withSum+=r.sp;withCount++;}else{withoutSum+=r.sp;withoutCount++;}
         }
-        if(!withCount || !withoutCount || !(withoutSum>0))continue;
-        const withMean=withSum/withCount,withoutMean=withoutSum/withoutCount;
-        pool.push({id:b.id,name:b.name,value:FORMULA.synergy(withMean,withoutMean),withCount,withoutCount,withMean,withoutMean});
+        const withMean=withCount?withSum/withCount:null,withoutMean=withoutCount?withoutSum/withoutCount:null;
+        let reason=!withCount?'no_joint_score':!withoutCount?'no_without_score':!(withoutMean>0)?'nonpositive_without':'';
+        const value=reason?null:FORMULA.synergy(withMean,withoutMean);
+        if(!reason && !Number.isFinite(value))reason='invalid_index';
+        pool.push({id:b.id,name:b.name,value:reason?null:value,reason,withCount,withoutCount,withMean,withoutMean});
       }
-      const selected=selectHigh(pool,c.topFraction);
-      return {poolSize:pool.length,high:selected.high,boundary:selected.boundary,highCount:selected.high.length};
+      return pool;
+    }
+    function eligibleCompanions(a) {
+      const firstJoint = new Map();
+      for (const r of a.records) if(r.date) for (const b of r.cast) {
+        if (b.id && b.id!==a.id && !firstJoint.has(b.id)) firstJoint.set(b.id,r.date);
+      }
+      const timeline = [];
+      for (const [id,jointDate] of firstJoint) {
+        timeline.push({id,date:jointDate});
+      }
+      timeline.sort(byDate);
+      const available = new Map();
+      let index = 0;
+      return date=>{
+        while (index<timeline.length && timeline[index].date<date) {
+          const b=timeline[index++];
+          available.set(b.id,b);
+        }
+        return available;
+      };
     }
     function compare(a,day,pool) {
       const r={date:day?day.date:null,films:day?day.films:[],status:'unknown',reason:'no_target',matches:[],incompleteCast:false};
@@ -429,53 +461,61 @@
         for(const k of m.cast) if(k.id && k.id!==a.id){ids.add(k.id);companions++;}
         if(!companions || m.missingIds)r.incompleteCast=true;
       }
-      if(!pool.poolSize){r.reason='no_pool';return r;}
-      r.matches=pool.high.filter(h=>ids.has(h.id));
+      if(!pool.size){r.reason='no_pool';return r;}
+      r.matches=[...ids].filter(id=>pool.has(id)).map(id=>pool.get(id));
       if(r.matches.length){r.status='hit';r.reason='match';}
-      else if(!pool.highCount){r.status='miss';r.reason='no_positive';}
       else if(r.incompleteCast){r.reason='incomplete_cast';}
       else {r.status='miss';r.reason='no_match';}
       return r;
     }
-    let markedActors=0,pointCount=0;const candidates={rise:[],fall:[]};
+    let markedActors=0,pointCount=0;const candidates={rise:[],fall:[],flat:[]};
+    let previousActor, companionsAt;
     for(const {a,d,window} of triples) {
       const {turn,change} = window;
-      if (turn === 'other' || thresholds[turn] === null) continue;
-      if (turn === 'rise' ? change < thresholds.rise : change > thresholds.fall) continue;
-      window.selected = true;
-      const pool=pools(a,d),nextDay=a.days[d.index+1]||null;
+      if (!simple) {
+        if (turn === 'other' || thresholds[turn] === null) continue;
+        if (turn === 'rise' ? change < thresholds.rise : change > thresholds.fall) continue;
+        window.selected = true;
+      }
+      if (a!==previousActor) {
+        previousActor=a;
+        companionsAt=eligibleCompanions(a);
+      }
+      const pool=companionsAt(d.date),nextDay=a.days[d.index+1]||null;
       const ev=(eventsByActor.get(a.id)||[]).filter(x=>x.month>=window.prevDate.slice(0,7) && x.month<=window.nextDate.slice(0,7));
       const point={...window,
-        pivot:compare(a,d,pool),next:compare(a,nextDay,pool),events:ev,...pool};
+        pivot:compare(a,d,pool).status,next:compare(a,nextDay,pool).status,events:ev};
+      if (simple) point.end=compare(a,a.days[window.endIndex],pool).status;
       if(ev.length)coverage.eventOverlapPoints++;
       a.points.push(point);pointCount++;
       const group=byDirection[turn];group.points++;
-      for(const k of ['pivot','next']) {
-        addCount(comparisons[k].points,point[k].status);
-        addCount(group.comparisons[k].points,point[k].status);
+      for(const k of targets) {
+        addCount(comparisons[k].points,point[k]);
+        addCount(group.comparisons[k].points,point[k]);
       }
     }
     const roster=[];
     function actorBase(a) {
-      return {id:a.id,name:a.name,filmCount:a.records.length,scoredCount:a.scored.length,dateCount:a.dateCount,
+      return {id:a.id,name:a.name,gender:a.gender||'',filmCount:a.records.length,scoredCount:a.scored.length,dateCount:a.dateCount,
         datedCount:a.days.length,pointCount:a.points.length,firstRise:a.firstRise||null,firstFall:a.firstFall||null};
     }
     for(const a of actors.values()){
       if(a.points.length) {
         markedActors++;
-        for(const k of ['pivot','next']) {
-          const labels=a.points.map(p=>p[k].status);
-          addCount(comparisons[k].actors,labels.includes('hit')?'hit':labels.includes('unknown')?'unknown':'miss');
+        for(const k of targets) {
+          const labels=a.points.map(p=>p[k]);
+          addActorCount(comparisons[k].actors,labels);
         }
-        for(const k of ['rise','fall']){
+        for(const k of Object.keys(byDirection)){
           const p=a.points.find(p=>p.turn===k);
           if(p) {
             const group=byDirection[k];group.actors++;
-            for(const target of ['pivot','next']){
-              const labels=a.points.filter(pt=>pt.turn===k).map(pt=>pt[target].status);
-              addCount(group.comparisons[target].actors,labels.includes('hit')?'hit':labels.includes('unknown')?'unknown':'miss');
+            for(const target of targets){
+              const labels=a.points.filter(pt=>pt.turn===k).map(pt=>pt[target]);
+              addActorCount(group.comparisons[target].actors,labels);
             }
-            a[k==='rise'?'firstRise':'firstFall']=p.date;
+            if (k==='rise') a.firstRise=p.date;
+            if (k==='fall') a.firstFall=p.date;
             candidates[k].push({id:a.id,name:a.name,date:p.date,change:p.change,detectedDate:p.detectedDate});
           }
         }
@@ -486,7 +526,7 @@
     roster.sort((a,b)=>a.name.localeCompare(b.name,'ko')||byId(a,b));
     coverage.latestStableScoreDate=coverage.lastStableScoreDate;
     const summary={actors:actors.size,scoredActors,eligibleActors,markedActors,points:pointCount,triples:triples.length,
-      cutoff,thresholds,turnCounts,signedCounts,stability,gapDiagnostics:summarizeGaps(triples),comparisons,byDirection,coverage,candidates,
+      cutoff,thresholds,turnCounts,signedCounts,stability,gapDiagnostics:simple ? null : summarizeGaps(triples),comparisons,byDirection,coverage,candidates,
       annual:Object.values(annual).sort((a,b)=>a.year.localeCompare(b.year)),firstDate:ordered.length?ordered[0].date:null,
       lastDate:ordered.length?ordered[ordered.length-1].date:null};
     function actor(id) {
@@ -496,19 +536,28 @@
       // film array (and the first comparison itself) in the worker payload.
       const dayIndex = new Map(a.days.map(day => [day.date, day.index]));
       const points = a.points.map(point => {
+        const index = dayIndex.get(point.date);
+        const companions = pools(a,a.days[index]).sort((x,y)=>{
+          const xKnown=Number.isFinite(x.value),yKnown=Number.isFinite(y.value);
+          return Number(yKnown)-Number(xKnown) || (xKnown?y.value-x.value:0) || byId(x,y);
+        });
+        const pool = new Map(companions.map(b=>[b.id,b]));
+        const pivot = compare(a,a.days[index],pool);
+        const next = compare(a,a.days[index+1],pool);
         const later = [];
-        const firstIndex = dayIndex.get(point.date) + 1;
+        const firstIndex = index + 1;
         if (firstIndex < a.days.length) {
-          later.push(point.next);
+          later.push(next);
           for (let i = firstIndex + 1; i < a.days.length; i++) {
-            later.push(compare(a, a.days[i], point));
+            later.push(compare(a, a.days[i], pool));
           }
         }
-        return {...point, later};
+        return {...point, pivot, next, companions, later,
+          ...(simple?{end:compare(a,a.days[point.endIndex],pool)}:{})};
       });
       return {...actorBase(a), maxChange:a.maxChange, days:a.days, undated:a.undated, windows:a.windows, points, events:eventsByActor.get(a.id)||[]};
     }
     return {roster,unlinkedCredits,summary,actor,methods};
   }
-  return Object.freeze({CONFIG,FORMULA,build,nearestRank,otsuBoundary,selectHigh});
+  return Object.freeze({CONFIG,FORMULA,build,nearestRank,otsuBoundary});
 });
