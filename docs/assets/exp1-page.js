@@ -6,12 +6,12 @@
   const signed = (v, config=appliedConfig) => {
     if (!finite(v)) return '—';
     if (v === 0) return '0';
-    const label = Math.abs(v) < 0.001 ? v.toExponential(3) : number(v,config?.metric === 'market' ? 8 : 3);
+    const label = Math.abs(v) < 0.001 ? v.toExponential(3) : number(v,config?.metric && config.metric !== 'sp' ? 8 : 3);
     return (v > 0 ? '+' : '') + label;
   };
   const axisNumber = v => v > 0 && (v < 0.001 || v >= 100000) ? v.toExponential(2) : number(v,6);
   const cutoffNumber = v => v > 0 && v < 0.001 ? v.toExponential(3) : number(v,8);
-  const fmtSP = v => finite(v) ? (v !== 0 && Math.abs(v) < 1e-8 ? v.toExponential(5) : number(v,appliedConfig?.metric === 'market' ? 8 : 6)) : '산출 불가';
+  const fmtSP = v => finite(v) ? (v !== 0 && Math.abs(v) < 1e-8 ? v.toExponential(5) : number(v,appliedConfig?.metric && appliedConfig.metric !== 'sp' ? 8 : 6)) : '산출 불가';
   const exact = v => finite(v) ? String(v) : '산출 불가';
   const normalize = s => String(s ?? '').normalize('NFKC').toLocaleLowerCase().replace(/\s+/g,'');
   const count = n => number(n,0);
@@ -35,8 +35,9 @@
       h('tbody',{},rows.map(cells=>h('tr',{},cells.map(x=>h('td',{},x)))))));
   }
   const typedDate = d => /^\d{4}-\d{2}-\d{2}$/.test(d||'') ? Date.parse(d+'T00:00:00Z') : NaN;
-  const classOf = delta => delta>0 ? 'up' : 'down';
-  const direction = delta => delta>0 ? '하락 → 상승' : '상승 → 하락';
+  const simple = () => appliedConfig?.metric === 'simple';
+  const classOf = delta => delta===0 ? '' : delta>0 ? 'up' : 'down';
+  const direction = delta => simple() ? (delta>0?'상승':delta<0?'하락':'동일') : delta>0 ? '하락 → 상승' : '상승 → 하락';
   const status = (str) => { $('load-status').textContent=str; $('load-status').hidden=!str; };
   const storeKey='exp1-temporary-candidates-v1';
   let shortlist=new Set();
@@ -46,17 +47,27 @@
   let isExample=false,selectedId=null,current=null,sequence=0,desiredDate='',openResults=false,resultPage=0,actorRows=[],disposeChart=()=>{};
   let appliedConfig=null, previousResult=null, calculationRequest=null;
   let calculating=false, resultsWereOpen=false;
-  const metricSymbol = (config=appliedConfig) => config?.metric === 'market' ? 'W_market' : 'SP';
+  const metricSymbol = (config=appliedConfig) => config?.metric && config.metric !== 'sp' ? 'W_market' : 'SP';
   const rateUnit = (config=appliedConfig) => metricSymbol(config)+'/년';
-  const chartTitle = () => appliedConfig?.metric === 'market' ? '개봉일별 W_market' : '개봉일별 스타 파워';
+  const chartTitle = () => appliedConfig?.metric && appliedConfig.metric !== 'sp' ? '개봉일별 W_market' : '개봉일별 스타 파워';
   function syncMetricControls(){
-    const market=appliedConfig?.metric === 'market';
+    const market=appliedConfig.metric !== 'sp';
     $('metric-sp').setAttribute('aria-pressed',String(!market));
-    $('metric-market').setAttribute('aria-pressed',String(market));
+    $('metric-market').setAttribute('aria-pressed',String(appliedConfig.metric === 'market'));
+    $('metric-simple').setAttribute('aria-pressed',String(simple()));
+    $('criteria').hidden=simple();
+    $('cohort-title').textContent=simple()?'분석 대상 전체의 재출연 확인 비중':'선정된 배우·전환점의 재출연 확인 비중 (보조 분석)';
+    const scope=$('actor-mode');
+    scope.querySelector('[value=rise]').textContent=simple()?'상승 구간이 있는 배우':'하락 → 상승 후보';
+    scope.querySelector('[value=fall]').textContent=simple()?'하락 구간이 있는 배우':'상승 → 하락 후보';
+    scope.querySelector('[value=flat]').hidden=!simple();
+    if (!simple() && scope.value==='flat') scope.value='all';
     $('study-description').textContent='개봉일별 '+(market?'W_market':'스타 파워(SP)')+'가 하락에서 상승으로, 또는 상승에서 하락으로 바뀐 작품을 확인.';
-    $('metric-help').textContent=market
+    if (simple()) $('study-description').textContent='배우별로 인접한 모든 측정일의 시장 점유율 변화와 과거 동료의 재출연을 확인합니다.';
+    const metricNote=market
       ? 'W_market = 작품 누적관객 ÷ 해당 개봉연도 적격 국내 영화의 누적관객 합. 원래 비율로 표시하며 출연 순서·과거 이력 가중치와 10,000배는 적용하지 않습니다.'
       : 'SP = 10,000 × W_market × W_role × W_history. 지표를 바꾸면 모든 결과를 다시 계산하고 변곡점 기준은 자동으로 돌아갑니다.';
+    $('metric-help').textContent=metricNote+(simple()?' 모든 분석 가능 배우의 인접 측정 구간을 포함합니다.':' 현재 모드는 경계로 선정한 전환점의 보조 분석입니다. 전체 인접 구간은 W_market simple에서 확인하세요.');
   }
   function maximumChangeSection(change,selectDate){
     const box=h('section',{class:'section max-change','aria-label':'배우별 최대 변화 구간'},h('h3',{},'배우별 최대 변화 구간'));
@@ -70,7 +81,7 @@
     box.append(h('p',{class:'point-summary'},'변화량 Δ = ',h('strong',{title:exact(change.change)},signed(change.change)),
       ' '+metricSymbol()+' · 개봉 간격 '+count(change.days)+'일 · Δ ÷ 일수 = ',
       h('strong',{title:exact(change.perDay)},signed(change.perDay)),' '+metricSymbol()+'/일'),
-      p('Δ = t₁의 값 − t₀의 값입니다. 아래 D는 두 기울기의 차이로, 이 구간의 변화량 Δ와는 다릅니다.'));
+      p(simple()?'Δ = 뒤 측정값 − 앞 측정값입니다.':'Δ = t₁의 값 − t₀의 값입니다. 아래 D는 두 기울기의 차이로, 이 구간의 변화량 Δ와는 다릅니다.'));
     if(change.skippedDates)box.append(p('사이에 있는 결측 개봉일 '+count(change.skippedDates)+'개는 계산에서 제외했고 실제 날짜 간격은 유지했습니다.'));
     return box;
   }
@@ -88,7 +99,7 @@
   function findRows(){
     const q=normalize($('actor-query').value), mode=$('actor-mode').value;
     const matches=x=>!q||normalize(x.name).includes(q)||normalize(x.id).includes(q);
-    if(mode==='rise'||mode==='fall'){
+    if(['rise','fall','flat'].includes(mode)){
       return (summary?.candidates?.[mode]||[]).filter(matches).map(c=>({record:byId.get(String(c.id)),date:c.date,change:c.change})).filter(x=>x.record);
     }
     const list=mode==='list' ? [...shortlist].map(id=>byId.get(id)).filter(Boolean) : roster;
@@ -103,14 +114,14 @@
     resultPage=Math.max(0,Math.min(resultPage,pages-1));
     const start=resultPage*pageSize, end=Math.min(start+pageSize,actorRows.length);
     const unit=mode==='all'?'건':'명';
-    const note=mode==='rise'||mode==='fall' ? ' · 배우별 해당 방향의 첫 전환일 순' : mode==='list'?' · 이 탭에서만 보관':'';
+    const note=['rise','fall','flat'].includes(mode) ? (simple()?' · 첫 해당 구간의 앞 개봉일 순':' · 배우별 해당 방향의 첫 전환일 순') : mode==='list'?' · 이 탭에서만 보관':'';
     $('results-count').textContent=actorRows.length?'검색 결과 '+count(actorRows.length)+unit+' · '+count(start+1)+'–'+count(end)+note:
       (mode==='list'&&!shortlist.size?'아직 임시 후보가 없습니다. 배우를 연 뒤 ‘임시 후보에 추가’를 누르세요.':'조건에 맞는 배우 또는 출연 기록이 없습니다.');
     box.replaceChildren();pager.replaceChildren();
     actorRows.slice(start,end).forEach(item=>{
       const a=item.record;
       const sub=item.unlinked ? 'ID 미기재 · '+(a.title||'제목 미상')+' · '+(a.date||'개봉일 미상') :
-        'ID '+a.id+' · '+ (item.date?item.date+' · '+signed(item.change):'국내 '+count(a.filmCount)+'편 · '+metricSymbol()+' '+count(a.scoredCount)+'편');
+        'ID '+a.id+' · 성별 '+(a.gender||'미기재')+' · '+ (item.date?item.date+' · '+signed(item.change):'국내 '+count(a.filmCount)+'편 · '+metricSymbol()+' '+count(a.scoredCount)+'편');
       box.append(btn('',()=>{item.unlinked?showUnlinked(a):choose(a.id,item.date);},{
         class:'btn result','aria-current':!item.unlinked&&String(a.id)===selectedId?'true':null
       }));
@@ -172,27 +183,38 @@
     });
     return box;
   }
+  function pairDetails(points,selectDate) {
+    const box=detail('모든 인접 측정일의 변화량 ('+count(points.length)+'개)');
+    box.addEventListener('toggle',()=>{
+      if (!box.open || box.childElementCount>1) return;
+      if (!points.length) {box.append(p('측정 가능한 서로 다른 개봉일이 2개 이상 필요합니다.'));return;}
+      box.append(table(['앞 개봉일','뒤 개봉일','앞 W_market','뒤 W_market','Δ (뒤−앞)','방향','간격(일)','사이 결측일 수'],
+        points.map(w=>[btn(w.date,()=>selectDate(w.date),{class:'text-btn'}),w.nextDate,fmtSP(w.sp),fmtSP(w.nextSp),
+          signed(w.change),direction(w.change),count(w.days),count(w.skippedDates)]),'모든 인접 구간'));
+    });
+    return box;
+  }
   function renderActor(a){
     disposeChart();disposeChart=()=>{};status('');
     const panel=$('actor-panel');panel.hidden=false;
     panel.replaceChildren(h('div',{class:'panel-title'},h('div',{},h('h2',{},a.name||'이름 미기재'),
-      p((isExample?'기본 예시 · ':'')+'배우 ID '+a.id+' · 국내 영화 '+count(a.filmCount)+'편 · '+metricSymbol()+' 산출 '+count(a.scoredCount)+'편 · 선정 전환점 '+count(a.pointCount)+'곳','meta')), makeListButton(a)));
+      p((isExample?'기본 예시 · ':'')+'배우 ID '+a.id+' · 성별 '+(a.gender||'미기재')+' · 국내 영화 '+count(a.filmCount)+'편 · '+metricSymbol()+' 산출 '+count(a.scoredCount)+'편 · '+(simple()?'인접 구간 '+count(a.pointCount)+'개':'선정 전환점 '+count(a.pointCount)+'곳'),'meta')), makeListButton(a)));
     const days=a.days||[], pts=a.points||[], dated=days.filter(d=>finite(typedDate(d.date))), valid=dated.filter(d=>finite(d.sp));
     const idx=Math.max(0,pts.findIndex(x=>x.date===desiredDate));
     let selectedPoint=pts[idx]||null;
     const figure=h('figure',{class:'chart-box'});
     figure.append(h('div',{class:'subhead'},h('h3',{},chartTitle()),h('div',{class:'chart-key'},
       h('span',{class:'legend-sp'},'측정 '+metricSymbol()),h('span',{class:'legend-missing'},metricSymbol()+' 결측'),
-      h('span',{class:'legend-rise'},'하락→상승'),h('span',{class:'legend-fall'},'상승→하락'))));
+      simple()?null:h('span',{class:'legend-rise'},'하락→상승'),simple()?null:h('span',{class:'legend-fall'},'상승→하락'))));
     panel.append(figure);
-    const changeArea=h('section',{class:'section','aria-label':'선정 전환점과 재출연'}), eventArea=h('section',{class:'section','aria-label':'사건 자료와 관측 시점'});
+    const changeArea=h('section',{class:'section','aria-label':simple()?'인접 구간과 재출연':'선정 전환점과 재출연'}), eventArea=h('section',{class:'section','aria-label':'사건 자료와 관측 시점'});
     const setPoint=(d,movePlot=false)=>{
       const found=pts.find(x=>x.date===d);if(!found)return;
       desiredDate=d;selectedPoint=found;renderPoint(a,found,changeArea,date=>{setPoint(date,true);});renderEventArea(a,found,eventArea);
       if(movePlot)chart?.select(d);
     };
     let chart=null;
-    if(dated.length){chart=mountChart(figure,dated,pts,selectedPoint?.date,d=>{if(d!==selectedPoint?.date)setPoint(d);}); disposeChart=chart.dispose;}
+    if(dated.length){chart=mountChart(figure,dated,simple()?[]:pts,selectedPoint?.date,d=>{if(d!==selectedPoint?.date)setPoint(d);}); disposeChart=chart.dispose;}
     else figure.append(p('개봉일이 확인된 작품이 없습니다. 아래 출연 기록에서 작품명을 확인할 수 있습니다.','empty'));
     const filmDetails=detail('작품별 점수와 출연 기록 ('+count(a.filmCount)+'편)');
     filmDetails.className='observations';
@@ -207,10 +229,11 @@
       }
       filmDetails.append(rows.length?table(['개봉일','작품','작품 '+metricSymbol(),'날짜 평균 '+metricSymbol()],rows,'배우의 작품별 점수'):p('등록된 작품이 없습니다.'));
     });
-    const windows = windowDetails(a.windows || [], date => {chart?.select(date);setPoint(date);});
+    const selectDate = date => {chart?.select(date);setPoint(date);};
+    const windows = simple() ? pairDetails(pts,selectDate) : windowDetails(a.windows || [],selectDate);
     panel.append(maximumChangeSection(a.maxChange,date=>{chart?.select(date);setPoint(date);}),filmDetails,windows,changeArea,eventArea);
     if(selectedPoint)setPoint(selectedPoint.date);else{
-      changeArea.replaceChildren(h('h3',{},'선정 전환점과 재출연'),p(valid.length<3?'점수가 있는 서로 다른 개봉일이 세 번 미만이어서 두 기울기를 비교할 수 없습니다.':'이 배우에게 전체 기준을 충족하는 기울기 변화가 없습니다.'));
+      changeArea.replaceChildren(h('h3',{},simple()?'인접 구간과 재출연':'선정 전환점과 재출연'),p(simple()?'비교할 수 있는 서로 다른 개봉일이 두 번 이상 필요합니다.':valid.length<3?'점수가 있는 서로 다른 개봉일이 세 번 미만이어서 두 기울기를 비교할 수 없습니다.':'이 배우에게 전체 기준을 충족하는 기울기 변화가 없습니다.'));
       renderEventArea(a,null,eventArea);
     }
   }
@@ -224,7 +247,7 @@
     let selected=all.findIndex(d=>d.date===initial);
     if(selected<0)selected=observed[0]??0;
     let shown=selected,positions=[],w=0,raf=0,observer,marker;
-    const plot=h('div',{class:'plot'}),svg=s('svg',{tabindex:'0',role:'group','aria-label':chartTitle()+' 그래프. 좌우 방향키로 개봉일을 살펴보고 Enter로 선정 전환점을 선택합니다.'});
+    const plot=h('div',{class:'plot'}),svg=s('svg',{tabindex:'0',role:'group','aria-label':chartTitle()+' 그래프. 좌우 방향키로 개봉일을 살펴보고 Enter로 상세 기록을 선택합니다.'});
     const output=h('div',{class:'chart-focus',role:'status','aria-live':'polite','aria-atomic':'true'});
     const caption=[];
     if(observed.length)caption.push(metricSymbol()+'는 같은 날 개봉한 작품 중 값을 산출할 수 있는 작품의 평균입니다.');
@@ -316,11 +339,11 @@
     if('ResizeObserver' in window){observer=new ResizeObserver(resize);observer.observe(plot);}else window.addEventListener('resize',resize);
     return {select,dispose:()=>{observer?.disconnect();window.removeEventListener('resize',resize);cancelAnimationFrame(raf);}};
   }
-  const resultText={match:'재출연 확인',no_match:'재출연 없음',no_positive:'양의 시너지 동료 없음',no_pool:'계산 가능한 과거 동료 없음',no_target:'후속 개봉작 미관측',incomplete_cast:'출연진 식별 자료 부족'};
+  const resultText={match:'재출연 확인',no_match:'관측 기록에서 재출연 미확인',no_pool:'기준일 이전에 확인된 동료 없음',no_target:'후속 개봉작 미관측',incomplete_cast:'출연진 식별 자료 부족'};
   function comparison(c,a){
     if(!c)return [p('판정 자료 없음')];
     const names=(c.matches||[]).map(m=>m.name||m.id).join(', ');
-    const res=h('span',{class:'outcome '+(c.status==='hit'?'hit':'')},c.status==='hit'?'재출연 확인':c.status==='miss'?'재출연 없음':'판정 불가');
+    const res=h('span',{class:'outcome '+(c.status==='hit'?'hit':'')},c.status==='hit'?'재출연 확인':c.status==='miss'?'관측 기록에서 미확인':'판정 불가');
     const films=(c.films||[]).map(f=>{
       const partners=(f.cast||[]).filter(x=>!x.id||String(x.id)!==String(a.id));
       const seen=new Set((c.matches||[]).map(m=>String(m.id)));
@@ -332,7 +355,7 @@
       names?h('div',{class:'meta'},names):c.reason&&c.reason!=='no_match'?h('div',{class:'meta'},resultText[c.reason]||'판정 자료 부족'):null)];
   }
   function renderPoint(a,point,area,switchTo){
-    const sel=h('select',{class:'point-tabs','aria-label':'살펴볼 선정 전환점',onchange:e=>switchTo(e.target.value)},a.points.map(p=>h('option',{value:p.date},p.date+' · '+direction(p.change))));
+    const sel=h('select',{class:'point-tabs','aria-label':simple()?'살펴볼 인접 구간':'살펴볼 선정 전환점',onchange:e=>switchTo(e.target.value)},a.points.map(p=>h('option',{value:p.date},p.date+(simple()?' ~ '+p.nextDate:'')+' · '+direction(p.change))));
     sel.value=point.date;
     const follow=(point.later?.length?point.later:[point.next]).filter(Boolean), futureTable=h('div',{});
     const datePicker=h('select',{'aria-label':'비교할 후속 개봉일'});
@@ -340,23 +363,29 @@
     function paintFollow(index){
       const observed=follow[index]||point.next,which=index===0?'바로 다음 개봉일':(index+1)+'번째 후속 개봉일';
       futureTable.replaceChildren(table(['관측 시점','개봉일','작품과 공동출연진','과거 출연 동료'],[
-        ['선정 전환점',...comparison(point.pivot,a)],[which,...comparison(observed,a)]
-      ],'전환일과 선택한 후속 개봉일의 재출연'));
+        [simple()?'앞 개봉일 (기준일)':'선정 전환점',...comparison(point.pivot,a)],
+        ...(simple() && observed.date!==point.nextDate ? [['뒤 측정 개봉일',...comparison(follow.find(d=>d.date===point.nextDate),a)]] : []),
+        [which+(simple() && observed.date===point.nextDate?' · 뒤 측정 개봉일':''),...comparison(observed,a)]
+      ],'기준일과 선택한 후속 개봉일의 재출연'));
     }
     datePicker.addEventListener('change',()=>paintFollow(Number(datePicker.value)));paintFollow(0);
-    area.replaceChildren(h('div',{},h('div',{class:'subhead'},h('h3',{},'선정 전환점과 재출연'),sel),
+    area.replaceChildren(h('div',{},h('div',{class:'subhead'},h('h3',{},simple()?'인접 구간과 재출연':'선정 전환점과 재출연'),sel),
+      simple()?p(point.date+' ('+fmtSP(point.sp)+') → '+point.nextDate+' ('+fmtSP(point.nextSp)+') · '+direction(point.change)+' · Δ '+signed(point.change)+' · '+count(point.days)+'일 · 사이 결측 개봉일 '+count(point.skippedDates)+'개','point-summary'):[
       h('p',{class:'point-summary'},h('strong',{class:classOf(point.change)},direction(point.change)+' · D = '+signed(point.change)),' '+rateUnit()+' · 앞 기울기 '+signed(point.beforeSlope)+' → 뒤 기울기 '+signed(point.afterSlope)),
       p('앞 '+count(point.beforeDays)+'일간 Δ'+metricSymbol()+' '+signed(point.beforeSPChange)+' · 뒤 '+count(point.afterDays)+'일간 Δ'+metricSymbol()+' '+signed(point.afterSPChange)+'.','point-info'),
       p('세 측정일: '+point.prevDate+' ('+metricSymbol()+' '+fmtSP(point.prevSp)+') → '+point.date+' ('+metricSymbol()+' '+fmtSP(point.sp)+', 전환일) → '+point.detectedDate+' ('+metricSymbol()+' '+fmtSP(point.nextSp)+', 변화 확인일).','point-info'),
-      (point.skippedBefore||point.skippedAfter)?p('세 측정일 사이에 '+metricSymbol()+'를 산출할 수 없는 개봉일이 '+count((point.skippedBefore||0)+(point.skippedAfter||0))+'회 있어 기울기 계산에서는 건너뛰었습니다.'):null,
+      (point.skippedBefore||point.skippedAfter)?p('세 측정일 사이에 '+metricSymbol()+'를 산출할 수 없는 개봉일이 '+count((point.skippedBefore||0)+(point.skippedAfter||0))+'회 있어 기울기 계산에서는 건너뛰었습니다.'):null],
       follow.length>1?h('label',{class:'follow-choice'},'후속 개봉일 ',datePicker):null,futureTable,
-      p('모든 후속 개봉일은 전환일 전날까지의 같은 시너지 동료 집합과 비교합니다. 전체 집계에는 '+metricSymbol()+' 산출 여부와 관계없이 바로 다음 개봉일만 사용합니다.')));
-    const pool=detail('전환일 이전 동료: 계산 가능 '+count(point.poolSize)+'명 · 시너지 '+count(point.highCount)+'명');
-    const high=point.high||[];
+      p('모든 후속 개봉일은 기준일 이전 공동출연이 확인된 동료 전체와 비교합니다. 시너지 지수 계산 불가 동료도 포함하며, 기준일 당일 처음 만난 동료는 이 명단에 넣지 않습니다. '+(simple()?'전체 표는 앞·뒤 측정 개봉일과 결측을 포함한 바로 다음 개봉일을 구분합니다.':'후속 전체 집계에는 점수 산출 여부와 관계없이 바로 다음 개봉일만 사용합니다.'))));
+    const companions=point.companions;
+    const computable=companions.filter(m=>finite(m.value)).length;
+    const pool=detail('기준일 이전 공동출연 동료 전체 ('+count(companions.length)+'명 · 지수 계산 가능 '+count(computable)+'명)');
     pool.addEventListener('toggle',()=>{
       if(!pool.open||pool.childElementCount>1)return;
-      pool.append(p('중심 배우 A와 함께 출연했을 때 동료 B의 평균 '+metricSymbol()+'가 A 없이 출연했을 때보다 얼마나 달랐는지 비교합니다. 함께 / 따로는 전환일 이전 B의 작품 수입니다.'),
-        high.length?table(['동료 B','배우 ID','시너지 A→B (%)','함께 / 따로 (편)'],high.map(m=>[m.name||'이름 미기재',m.id,signed(m.value),count(m.withCount)+' / '+count(m.withoutCount)]),'과거 출연 동료'):p(point.poolSize?'양의 시너지 조건에 해당하는 동료가 없습니다.':'이전 출연 기록으로 시너지를 계산할 수 있는 동료가 없습니다.'));
+      const reasons={no_joint_score:'함께 출연한 측정 가능 작품 없음',no_without_score:'따로 출연한 측정 가능 작품 없음',nonpositive_without:'따로 출연한 평균이 양수가 아님',invalid_index:'수식 결과가 유효하지 않음'};
+      pool.append(p('중심 배우 A와 함께 출연했을 때 동료 B의 평균 '+metricSymbol()+'가 A 없이 출연했을 때보다 얼마나 달랐는지 비교합니다. 함께 / 따로는 기준일 이전 B의 작품 수입니다.'),
+        p('지수의 양수·0·음수나 계산 가능 여부로 명단을 선별하지 않습니다. 계산 불가는 0이 아니며 재출연 비교에는 포함됩니다. 점수순 정렬은 표시 순서이고 인과적 효과를 뜻하지 않습니다.'),
+        companions.length?table(['동료 B','배우 ID','시너지 지수 A→B (%)','측정 작품 함께 / 따로 (편)','계산 상태'],companions.map(m=>[m.name||'이름 미기재',m.id,finite(m.value)?signed(m.value):'계산 불가',count(m.withCount)+' / '+count(m.withoutCount),finite(m.value)?'계산 가능':reasons[m.reason]||'계산 불가']),'과거 출연 동료'):p('기준일 이전에 개봉일과 배우 ID로 확인된 공동출연 동료가 없습니다.'));
     });
     area.append(pool);
   }
@@ -388,32 +417,55 @@
       else area.append(p('이 구간과 월이 겹치는 사건 기록은 대장에서 확인되지 않았습니다. 사건이 없었다는 뜻은 아닙니다.','point-info'));
       const other=all.filter(e=>!linked.some(x=>x.month===e.month&&x.label===e.label));
       if(other.length)area.append(detail('구간 밖 이 배우의 기존 기록 '+count(other.length)+'건',other.map(eventCard)));
-    }else if(all.length)area.append(p('대장에 수록된 배우 기록입니다. 비교할 선정 전환점은 없습니다.'),...all.map(eventCard));
+    }else if(all.length)area.append(p('대장에 수록된 배우 기록입니다. 비교할 구간이 없습니다.'),...all.map(eventCard));
     else area.append(p('이 배우는 기존 조사 대장에서 확인되지 않았습니다. 사건의 유무는 알 수 없습니다.'));
     if(all.length)area.append(p('공개 월의 겹침은 사건이 '+metricSymbol()+' 변화를 일으켰다는 증거가 아닙니다. 의혹·보도는 확정 판결과 구별해야 합니다.'));
   }
   function rate(c){return c.evaluable?h('strong',{},number(100*c.hits/c.evaluable,1)+'%'):'산출 불가';}
   function rateTable(comps,name){
-    const rows=[];
-    for(const [unit,unitLabel] of [['actors','배우'],['points','선정 전환점']]){
-      for(const [target,targetLabel] of [['pivot','선정 전환점 개봉일'],['next','바로 다음 개봉일']]){
+    const rows=[],conditional=[];
+    for(const [unit,unitLabel] of [['actors','배우'],['points',simple()?'인접 구간':'선정 전환점']]){
+      const targets = simple() ? [['pivot','앞 측정 개봉일 (기준일)'],['end','뒤 측정 개봉일'],['next','바로 다음 개봉일 (결측 포함)']] :
+        [['pivot','선정 전환점 개봉일'],['next','바로 다음 개봉일']];
+      for(const [target,targetLabel] of targets){
         const c=comps[target][unit];
-        rows.push([unitLabel,targetLabel,rate(c),count(c.hits)+' / '+count(c.evaluable),count(c.unknown),count(c.total)]);
+        rows.push([unitLabel,targetLabel,h('strong',{},share(c.hits,c.total)),count(c.hits),count(c.misses),count(c.unknown),count(c.total)]);
+        conditional.push([unitLabel,targetLabel,rate(c),count(c.hits)+' / '+count(c.evaluable),unit==='actors'?count(c.partial):'—']);
       }
     }
-    return table(['집계 단위','작품 시점','재출연율','확인 / 판정 가능','판정 불가','전체'],rows,name);
+    return h('div',{},table(['집계 단위','작품 시점','전체 대비 확인 비중','확인','관측 구간 미확인','판정 불가','전체'],rows,name),
+      detail('판정 가능한 자료만의 보조 비율 · 일부 구간 판정 불가 배우',
+        table(['집계 단위','작품 시점','확인 / 판정 가능 비율','확인 / 판정 가능','일부 구간 판정 불가 배우'],conditional,name+' 보조 비율'),
+        p('일부 구간 판정 불가 배우는 확인 또는 관측 구간 미확인에 포함된 배우 중 판정 불가 구간도 있는 사람입니다. 별도 집단이 아니므로 전체에 더하지 않습니다.')));
+  }
+  function renderSimpleSummary(methods) {
+    const s=summary, e=s.comparisons, m=methods.text;
+    const directions=[['rise','상승'],['fall','하락'],['flat','동일']];
+    const body=$('cohort-body');
+    body.replaceChildren(p('국내 영화 출연 배우 '+count(s.actors)+'명 중 측정 가능 '+count(s.scoredActors)+'명, 서로 다른 측정일 2개 이상 '+count(s.eligibleActors)+'명, 인접 구간 '+count(s.points)+'개입니다.','point-summary'),
+      table(['변화 방향','구간 수','전체 구간 중 비율','배우 수'],directions.map(([key,label])=>{
+        const group=s.byDirection[key];
+        return [label,count(group.points),share(group.points,s.points),count(group.actors)];
+      }),'인접 구간 변화 방향'),
+      rateTable(e,'배우별·인접 구간별 재출연율'),
+      p(m.rate),
+      p('배우 행의 전체 분모는 분석 가능한 '+count(s.eligibleActors)+'명, 구간 행은 '+count(s.points)+'개입니다. 확인·관측 구간 미확인·판정 불가의 합이 전체입니다. 상승·하락이 모두 있는 배우는 방향별 표에 중복되므로 배우 수를 더하지 않습니다.'));
+    const byDirection=detail('변화 방향별 재출연율');
+    for (const [key,label] of directions) byDirection.append(h('h4',{},label),rateTable(s.byDirection[key].comparisons,label+' 구간 재출연율'));
+    body.append(byDirection);
+    $('formula-preview').textContent='· Δ = 뒤 W_market − 앞 W_market';
+    $('method-body').replaceChildren(p(m.base),p(m.dateMean),p(m.scope),p(m.snapshot),
+      p('서로 다른 측정일이 n개인 배우는 n−1개 구간을 제공합니다. Δ의 부호로 상승·하락·동일을 나눕니다. 각 구간의 앞 개봉일 이전 작품만으로 비교 동료를 정합니다. Δ는 증가율(%)이 아닌 점유율의 차이이며, 100을 곱하면 퍼센트포인트 차이입니다.'),
+      p(m.synergy),p(m.pool),p(m.rate),p('바로 다음 개봉일은 점수가 없는 작품도 포함합니다. 구간의 뒤 측정일은 점수가 있어야 합니다.'),p(m.event));
   }
   function renderSummary(methods){
     const c=summary.coverage||{},e=summary.comparisons;
     $('cohort').hidden=false;
+    if (simple()) {renderSimpleSummary(methods);return;}
     const scope=p('국내 영화 출연 배우 '+count(summary.actors)+'명 중 '+metricSymbol()+' 산출 '+count(summary.scoredActors)+'명, '+metricSymbol()+' 값이 있는 서로 다른 개봉일이 3개 이상인 배우 '+count(summary.eligibleActors)+'명, 선정된 배우 '+count(summary.markedActors)+'명입니다. 이들에게서 선정 전환점 '+count(summary.points)+'곳을 찾았습니다.','point-summary');
     const body=$('cohort-body');
-    body.replaceChildren(scope,rateTable(e,'전체 배우와 선정 전환점의 시점별 재출연율'),
-      p('재출연율 = 확인 ÷ 판정 가능. 배우 단위에서는 한 번이라도 재출연하면 확인, 모든 선정 전환점에서 불일치하면 없음, 나머지는 판정 불가입니다. 선정 전환점 단위에서는 각 날짜를 한 번씩 셉니다.'));
-    if(summary.actors&&e){
-      const allRatio=t=>count(e[t].actors.hits)+' / '+count(summary.actors)+'명 ('+number(100*e[t].actors.hits/summary.actors,2)+'%)';
-      body.append(p('검색 대상 전체에서 재출연이 확인된 배우의 비중: 선정 전환점 개봉일 '+allRatio('pivot')+', 다음 개봉일 '+allRatio('next')+'. 선정 전환점이 없는 배우와 판정 불가도 포함한 분모입니다.'));
-    }
+    body.replaceChildren(scope,rateTable(e,'선정 배우와 전환점의 시점별 재출연 확인 비중'),
+      p(methods.text.rate),p('이 보조 분석의 분모는 선정된 배우 '+count(summary.markedActors)+'명과 전환점 '+count(summary.points)+'개입니다. 전체 분석 가능 배우의 모든 인접 구간은 W_market simple에서 확인하세요.'));
     if(summary.byDirection){
       const d=detail('전환 방향별 재출연율');
       for(const [key,label] of [['rise','하락 → 상승'],['fall','상승 → 하락']]){
@@ -435,7 +487,7 @@
       p('자동 경계의 목적함수는 w₀w₁(μ₁−μ₀)²입니다. w는 두 집단의 지점 비율, μ는 평균입니다. 전체 분산이 고정되어 있어 이 식의 최대화는 두 집단 안에서의 제곱편차 합 최소화와 같습니다. 배우별 유효 개봉일이 n개이면 D는 max(n−2, 0)개이며, 각 D에 같은 가중치를 줍니다.'),
       h('p',{class:'help'},'자동 경계는 두 집단 사이의 분산을 최대화하는 기준입니다. 원래 영상 명암 분할을 위해 제안된 방법을 전환 크기에 적용했습니다. 방법 출처: ',h('a',{href:'https://doi.org/10.1109/TSMC.1979.4310076',target:'_blank',rel:'noopener noreferrer'},'Otsu (1979), 원문')),
 
-      part('과거 고시너지와 재출연',['synergy','pool','next','rate']),
+      part('과거 동료 시너지와 재출연',['synergy','pool','next','rate']),
       part('기존 조사 대장과 해석',['event']),
       p('하락 → 상승은 과거 동료와의 재출연을, 상승 → 하락은 기록된 사건의 시점을 대조할 수 있는 후보입니다. 전환 방향만으로 원인을 판정할 수 없습니다. 개봉일은 촬영·캐스팅 결정일이 아니며, '+metricSymbol()+'는 평판이나 사건의 영향을 직접 측정한 값이 아닙니다.'),
       h('p',{class:'help'},h('a',{href:'data/search_index.json'},'현재 영화·출연 자료'),' · ',
@@ -476,6 +528,7 @@
       p('다섯 경계의 차이는 어떤 배우가 포함됐을 때 선정 기준이 달라지는지 보여줍니다. 선정률은 제외해 둔 각 그룹에서 얻은 건수를 합산한 값입니다.'));
   }
   function showCriterionResult() {
+    if (simple()) return;
     const n = summary.turnCounts;
     const signs = summary.signedCounts;
     $('threshold-status').textContent = criterionLabel(appliedConfig) + ' · 후보 ' + count(summary.markedActors)
@@ -531,7 +584,7 @@
   function setCalculating(busy) {
     calculating = busy;
     for (const id of ['threshold-mode', 'threshold-value', 'threshold-apply', 'threshold-reset',
-                     'actor-query', 'actor-mode', 'results-toggle', 'metric-sp', 'metric-market']) {
+                     'actor-query', 'actor-mode', 'results-toggle', 'metric-sp', 'metric-market', 'metric-simple']) {
       $(id).disabled = busy;
     }
     $('threshold-form').setAttribute('aria-busy', String(busy));
@@ -570,11 +623,12 @@
     resultsWereOpen=openResults;
     calculationRequest=++sequence;
     setCalculating(true);status('');
-    $('threshold-status').textContent='선택한 지표로 전체 결과를 다시 계산하고 있습니다…';
+    status('선택한 지표로 전체 결과를 다시 계산하고 있습니다…');
     worker.postMessage({type:'calculate',request:calculationRequest,options:{metric,thresholdMode:'otsu',percentile:appliedConfig.percentile,absoluteThreshold:null}});
   }
   function bindControls() {
     $('metric-sp').addEventListener('click',()=>switchMetric('sp'));
+    $('metric-simple').addEventListener('click',()=>switchMetric('simple'));
     $('metric-market').addEventListener('click',()=>switchMetric('market'));
     $('threshold-form').addEventListener('submit', event => {
       event.preventDefault();
@@ -594,7 +648,7 @@
   }
   function start(){
     if(typeof Worker!=='function'){status('이 브라우저는 분석 계산에 필요한 웹 워커를 지원하지 않습니다. 최신 브라우저에서 열어 주세요.');return;}
-    try {worker=new Worker(new URL('assets/exp1-worker.js?v=20261113-metric-r1',document.baseURI));} catch(_){fail('계산을 시작하지 못했습니다. 웹사이트 주소에서 다시 열어 주세요.',true);return;}
+    try {worker=new Worker(new URL('assets/exp1-worker.js?v=20261209-allcredits',document.baseURI));} catch(_){fail('계산을 시작하지 못했습니다. 웹사이트 주소에서 다시 열어 주세요.',true);return;}
     bindControls();
     worker.addEventListener('error',()=>{
       setCalculating(true);
@@ -625,7 +679,7 @@
       if(data.type!=='ready')return;
       const recalculated = data.request != null;
       if (recalculated && data.request !== calculationRequest) return;
-      if (recalculated) previousResult = {config: appliedConfig, summary};
+      if (recalculated) previousResult = simple() ? null : {config: appliedConfig, summary};
       const keepId = selectedId;
       roster=data.roster;unlinked=data.unlinkedCredits||[];summary=data.summary;
       appliedConfig=data.methods.config;
