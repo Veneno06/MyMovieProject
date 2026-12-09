@@ -8,6 +8,11 @@ on:
         description: '조회할 과거 일수 (예: 365 = 1년)'
         required: true
         default: '365'
+      domestic_split:
+        description: '한국 다양성·상업 일별 순위도 추가 조회 (날짜당 총 3회, 재시도 제외)'
+        required: false
+        type: boolean
+        default: false
       start_date:
         description: '시작 날짜 (YYYYMMDD, 비워두면 어제)'
         required: false
@@ -41,6 +46,10 @@ jobs:
 
       - name: Run BoxOffice Backfill
         env:
+          EVENT_NAME: ${{ github.event_name }}
+          START_DT: ${{ inputs.start_date }}
+          DAYS: ${{ inputs.days }}
+          DOMESTIC_SPLIT: ${{ inputs.domestic_split }}
           KOFIC_API_KEY: ${{ secrets.KOFIC_API_KEY }}
           KOFIC_API_KEY_2: ${{ secrets.KOFIC_API_KEY_2 }}
           KOFIC_API_KEY_3: ${{ secrets.KOFIC_API_KEY_3 }}
@@ -49,21 +58,13 @@ jobs:
           KOFIC_API_KEY_6: ${{ secrets.KOFIC_API_KEY_6 }}
           KOFIC_API_KEY_7: ${{ secrets.KOFIC_API_KEY_7 }}
         run: |
-          # [자동/수동 분기 처리]
-          if [ "${{ github.event_name }}" == "schedule" ]; then
-            # 자동 실행일 경우: 최근 7일치만 가볍게 조회 (API 절약)
-            echo "Running scheduled update (last 7 days)..."
+          if [[ "$EVENT_NAME" == "schedule" ]]; then
             python scripts/backfill_boxoffice.py --days 7
           else
-            # 수동 실행일 경우: 입력된 값 사용
-            START_DT="${{ inputs.start_date }}"
-            DAYS="${{ inputs.days }}"
-            
-            if [ -z "$START_DT" ]; then
-              python scripts/backfill_boxoffice.py --days "$DAYS"
-            else
-              python scripts/backfill_boxoffice.py --start-date "$START_DT" --days "$DAYS"
-            fi
+            args=(--days "$DAYS")
+            if [[ -n "$START_DT" ]]; then args+=(--start-date "$START_DT"); fi
+            if [[ "$DOMESTIC_SPLIT" == "true" ]]; then args+=(--domestic-split); fi
+            python scripts/backfill_boxoffice.py "${args[@]}"
           fi
 
       # [추가됨] 영화 파일의 최신 관객수를 배우 프로필에도 반영
