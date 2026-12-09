@@ -21,14 +21,14 @@ function sendReady(request) {
 self.onmessage = async ({data}) => {
   try {
     if (data.type === 'init') {
-      importScripts('exp1-model.js?v=20261113-metric-r1');
+      importScripts('exp1-model.js?v=20261209-allcredits');
       [index, registry] = await Promise.all([
         readJSON('search_index.json'),
         readJSON('research/recovery_followup_registry.json').catch(() => null)
       ]);
       registryAvailable = Array.isArray(registry?.events);
       if (!registryAvailable) registry = {events: []};
-      self.postMessage({type: 'progress', message: '전체 배우의 지표와 변곡점을 계산중…'});
+      self.postMessage({type: 'progress', message: '전체 배우의 지표와 인접 구간을 계산중…'});
       model = self.Exp1Model.build(index, registry);
       sendReady(data.request);
     } else if (data.type === 'calculate') {
