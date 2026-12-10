@@ -1,8 +1,8 @@
 {
   "audience_semantics": "maximum positive cumulative snapshot; not historical as-of audience",
   "cast_policy": "single richest ordered source; lexical path tie-break; no union",
-  "file_count": 28060,
-  "movie_count": 24771,
+  "file_count": 28062,
+  "movie_count": 24773,
   "duplicate_movie_count": 3289,
   "invalid_sources": [],
   "years": {
@@ -783,13 +783,13 @@
       ]
     },
     "2026": {
-      "movies": 222,
-      "before_positive": 220,
-      "after_positive": 220,
+      "movies": 224,
+      "before_positive": 222,
+      "after_positive": 222,
       "recovered_movie_ids": [],
-      "korean_movies": 78,
-      "korean_before_positive": 77,
-      "korean_after_positive": 77,
+      "korean_movies": 79,
+      "korean_before_positive": 78,
+      "korean_after_positive": 78,
       "korean_recovered_movie_ids": []
     },
     "unknown": {
@@ -557200,18 +557200,7 @@
         "showTypes": "2023/20236295.json",
         "typeNm": "2023/20236295.json"
       },
-      "conflicts": {
-        "audiAcc": [
-          {
-            "source": "2023/20236295.json",
-            "value": 2010321
-          },
-          {
-            "source": "2024/20236295.json",
-            "value": 1993107
-          }
-        ]
-      }
+      "conflicts": {}
     },
     "20236296": {
       "sources": [
@@ -617167,6 +617156,31 @@
       },
       "conflicts": {}
     },
+    "20268126": {
+      "sources": [
+        "2026/20268126.json"
+      ],
+      "fields": {
+        "actors": "2026/20268126.json",
+        "audiAcc": "2026/20268126.json",
+        "audits": "2026/20268126.json",
+        "companys": "2026/20268126.json",
+        "directors": "2026/20268126.json",
+        "genres": "2026/20268126.json",
+        "movieCd": "2026/20268126.json",
+        "movieNm": "2026/20268126.json",
+        "movieNmEn": "2026/20268126.json",
+        "nations": "2026/20268126.json",
+        "openDt": "2026/20268126.json",
+        "prdtStatNm": "2026/20268126.json",
+        "prdtYear": "2026/20268126.json",
+        "showTm": "2026/20268126.json",
+        "showTypes": "2026/20268126.json",
+        "staffs": "2026/20268126.json",
+        "typeNm": "2026/20268126.json"
+      },
+      "conflicts": {}
+    },
     "20268154": {
       "sources": [
         "2026/20268154.json"
@@ -617238,6 +617252,29 @@
         "showTm": "2026/20268441.json",
         "showTypes": "2026/20268441.json",
         "typeNm": "2026/20268441.json"
+      },
+      "conflicts": {}
+    },
+    "20268451": {
+      "sources": [
+        "2026/20268451.json"
+      ],
+      "fields": {
+        "audiAcc": "2026/20268451.json",
+        "audits": "2026/20268451.json",
+        "companys": "2026/20268451.json",
+        "directors": "2026/20268451.json",
+        "genres": "2026/20268451.json",
+        "movieCd": "2026/20268451.json",
+        "movieNm": "2026/20268451.json",
+        "movieNmEn": "2026/20268451.json",
+        "nations": "2026/20268451.json",
+        "openDt": "2026/20268451.json",
+        "prdtStatNm": "2026/20268451.json",
+        "prdtYear": "2026/20268451.json",
+        "showTm": "2026/20268451.json",
+        "showTypes": "2026/20268451.json",
+        "typeNm": "2026/20268451.json"
       },
       "conflicts": {}
     },
