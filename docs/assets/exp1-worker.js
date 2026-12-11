@@ -14,20 +14,17 @@ async function readJSON(name) {
 function sendReady(request) {
   self.postMessage({
     type: 'ready', request, roster: model.roster, summary: model.summary,
-    methods: model.methods, unlinkedCredits: model.unlinkedCredits || [], registryAvailable
+    methods: model.methods, unlinkedCredits: model.unlinkedCredits || [], registryAvailable,
+    patterns: model.patterns().summarize('all')
   });
 }
 
 self.onmessage = async ({data}) => {
   try {
     if (data.type === 'init') {
-      importScripts('exp1-model.js?v=20261209-allcredits');
-      [index, registry] = await Promise.all([
-        readJSON('search_index.json'),
-        readJSON('research/recovery_followup_registry.json').catch(() => null)
-      ]);
-      registryAvailable = Array.isArray(registry?.events);
-      if (!registryAvailable) registry = {events: []};
+      importScripts('exp1-patterns.js?v=20261211-patterns','exp1-model.js?v=20261211-patterns');
+      index = await readJSON('search_index.json');
+      registry = {events: []};
       self.postMessage({type: 'progress', message: '전체 배우의 지표와 인접 구간을 계산중…'});
       model = self.Exp1Model.build(index, registry);
       sendReady(data.request);
@@ -43,7 +40,15 @@ self.onmessage = async ({data}) => {
       model = nextModel;
       sendReady(data.request);
     } else if (data.type === 'actor' && model) {
-      self.postMessage({type: 'actor', request: data.request, actor: model.actor(String(data.id))});
+      const actor = model.actor(String(data.id));
+      self.postMessage({type: 'actor', request: data.request,
+        actor: actor ? {...actor,pattern:model.patterns().actor(String(data.id))} : null});
+    } else if (data.type === 'patternScope' && model) {
+      self.postMessage({type:'patternScope',request:data.request,patterns:model.patterns().summarize(data.scope)});
+    } else if (data.type === 'export' && model) {
+      self.postMessage({type:'export',request:data.request,
+        filename:'exp1-'+model.methods.config.metric+'-'+data.kind+'-'+(data.id||data.scope||'all')+'.csv',
+        csv:model.patterns().exportData(data.kind,data.scope,String(data.id||''))});
     }
   } catch (err) {
     self.postMessage({type: 'error', operation: data.type, request: data.request,
