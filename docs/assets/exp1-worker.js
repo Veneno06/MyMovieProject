@@ -15,14 +15,15 @@ function sendReady(request) {
   self.postMessage({
     type: 'ready', request, roster: model.roster, summary: model.summary,
     methods: model.methods, unlinkedCredits: model.unlinkedCredits || [], registryAvailable,
-    patterns: model.patterns().summarize('all')
+    patterns: model.patterns().summarize('all'),
+    overview: model.methods.config.metric==='simple' ? model.patterns().overview() : null
   });
 }
 
 self.onmessage = async ({data}) => {
   try {
     if (data.type === 'init') {
-      importScripts('exp1-patterns.js?v=20261211-patterns','exp1-model.js?v=20261211-patterns');
+      importScripts('exp1-patterns.js?v=20261211-overview','exp1-model.js?v=20261211-patterns');
       index = await readJSON('search_index.json');
       registry = {events: []};
       self.postMessage({type: 'progress', message: '전체 배우의 지표와 인접 구간을 계산중…'});
@@ -45,6 +46,8 @@ self.onmessage = async ({data}) => {
         actor: actor ? {...actor,pattern:model.patterns().actor(String(data.id))} : null});
     } else if (data.type === 'patternScope' && model) {
       self.postMessage({type:'patternScope',request:data.request,patterns:model.patterns().summarize(data.scope)});
+    } else if (data.type === 'overviewActor' && model && model.methods.config.metric==='simple') {
+      self.postMessage({type:'overviewActor',request:data.request,actor:model.patterns().overviewActor(String(data.id))});
     } else if (data.type === 'export' && model) {
       self.postMessage({type:'export',request:data.request,
         filename:'exp1-'+model.methods.config.metric+'-'+data.kind+'-'+(data.id||data.scope||'all')+'.csv',
