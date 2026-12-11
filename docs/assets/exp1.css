@@ -106,3 +106,12 @@
 .exp1 .max-change {padding:12px 14px;border:1px solid var(--bd);border-radius:8px;}
 .exp1 .max-change h3 {margin:0 0 8px;}
 .exp1 .max-change .scroller table {min-width:300px;}
+
+/* Whole-cohort pattern summary, using the existing page palette. */
+.exp1 .pattern-bars{margin:20px 0;padding:16px;border:1px solid #dce3ed;border-radius:8px;}
+.exp1 .pattern-bars figcaption{font-weight:600;margin-bottom:14px;}
+.exp1 .pattern-bar-row{display:grid;grid-template-columns:minmax(150px,230px) minmax(60px,1fr) 100px;gap:12px;align-items:center;margin:10px 0;font-size:13px;}
+.exp1 .pattern-bar-track{background:#edf2fa;height:16px;border-radius:3px;overflow:hidden;}
+.exp1 .pattern-bar-fill{display:block;height:100%;background:#2563ab;}
+.exp1 #patterns select{max-width:100%;}
+@media(max-width:600px){.exp1 .pattern-bar-row{grid-template-columns:1fr 90px;gap:5px}.exp1 .pattern-bar-row>span:first-child{grid-column:1/-1}}
