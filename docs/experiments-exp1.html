@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title data-i18n-key="starPowerTimeSeries">스타 파워 시계열 – K-Movie A Archive</title>
   <link rel="stylesheet" href="assets/style.css">
-  <link rel="stylesheet" href="assets/exp1.css?v=20261211-patterns">
+  <link rel="stylesheet" href="assets/exp1.css?v=20261211-overview">
   <script src="assets/translator.js" defer></script>
   <script src="assets/exp1-patterns-page.js?v=20261211-patterns" defer></script>
-  <script src="assets/exp1-page.js?v=20261211-patterns" defer></script>
+  <script src="assets/exp1-overview.js?v=20261211-overview" defer></script>
+  <script src="assets/exp1-page.js?v=20261211-overview" defer></script>
 </head>
 <body>
 <div class="wrap exp1">
@@ -40,6 +41,7 @@
       </details>
       <a href="#cohort">전체 집계 보기</a>
       <a href="#patterns">방향 전환·공동출연 패턴</a>
+      <a id="overview-link" href="#market-overview" hidden>전체 배우 상승·하락 요약</a>
     </div>
     <section id="criteria" class="controls" aria-label="변곡점 기준 설정" hidden>
       <h2>변곡점 기준</h2>
@@ -93,6 +95,7 @@
       <div id="cohort-body"></div>
     </section>
     <section id="patterns" class="section" hidden aria-labelledby="patterns-title"></section>
+    <section id="market-overview" class="section" hidden aria-labelledby="market-overview-title"></section>
   </main>
 </div>
 </body>
