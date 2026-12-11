@@ -48,6 +48,8 @@
   let appliedConfig=null, previousResult=null, calculationRequest=null;
   let calculating=false, resultsWereOpen=false, patternRequest=0, exportRequest=0, patternScroll=false;
   const patterns=window.Exp1PatternsPage;
+  const overview=window.Exp1Overview;
+  let overviewRequest=0;
   const metricSymbol = (config=appliedConfig) => config?.metric && config.metric !== 'sp' ? 'W_market' : 'SP';
   const rateUnit = (config=appliedConfig) => metricSymbol(config)+'/년';
   const chartTitle = () => appliedConfig?.metric && appliedConfig.metric !== 'sp' ? '개봉일별 W_market' : '개봉일별 스타 파워';
@@ -57,6 +59,7 @@
     $('metric-market').setAttribute('aria-pressed',String(appliedConfig.metric === 'market'));
     $('metric-simple').setAttribute('aria-pressed',String(simple()));
     $('criteria').hidden=simple();
+    $('overview-link').hidden=!simple();
     $('cohort-title').textContent=simple()?'분석 대상 전체의 재출연 확인 비중':'선정된 배우·전환점의 재출연 확인 비중 (보조 분석)';
     const scope=$('actor-mode');
     scope.querySelector('[value=rise]').textContent=simple()?'상승 구간이 있는 배우':'하락 → 상승 후보';
@@ -562,6 +565,9 @@
     $('actor-panel').hidden = busy || !current;
     $('cohort').hidden = busy || !summary;
     $('patterns').hidden = busy || !summary;
+    $('market-overview').hidden = busy || !summary || !simple();
+    $('overview-link').hidden = busy || !summary || !simple();
+    if(busy)overviewRequest++;
     if(busy)patternRequest++;
     $('actor-results').hidden = busy || !openResults;
     $('threshold-value').disabled = busy || $('threshold-mode').value === 'otsu';
@@ -621,12 +627,17 @@
   }
   function start(){
     if(typeof Worker!=='function'){status('이 브라우저는 분석 계산에 필요한 웹 워커를 지원하지 않습니다. 최신 브라우저에서 열어 주세요.');return;}
-    try {worker=new Worker(new URL('assets/exp1-worker.js?v=20261211-patterns',document.baseURI));} catch(_){fail('계산을 시작하지 못했습니다. 웹사이트 주소에서 다시 열어 주세요.',true);return;}
+    try {worker=new Worker(new URL('assets/exp1-worker.js?v=20261211-overview',document.baseURI));} catch(_){fail('계산을 시작하지 못했습니다. 웹사이트 주소에서 다시 열어 주세요.',true);return;}
     bindControls();
     patterns.configure({
       choose:(id,date)=>{patternScroll=true;choose(id,date);},
       scope:scope=>{if(!calculating)worker.postMessage({type:'patternScope',request:++patternRequest,scope});},
       export:(kind,scope,id)=>{if(!calculating)worker.postMessage({type:'export',request:++exportRequest,kind,scope,id});}
+    });
+    overview.configure({
+      actor:id=>{if(!calculating&&simple())worker.postMessage({type:'overviewActor',request:++overviewRequest,id});},
+      choose:(id,date)=>{patternScroll=true;choose(id,date);},
+      export:(kind,scope)=>{if(!calculating&&simple())worker.postMessage({type:'export',request:++exportRequest,kind,scope});}
     });
     worker.addEventListener('error',()=>{
       setCalculating(true);
@@ -634,6 +645,9 @@
       fail('분석 계산을 시작하지 못했습니다. 연결 상태를 확인한 뒤 다시 시도해 주세요.',true);
     });
     worker.addEventListener('message',({data})=>{
+      if(data.type==='overviewActor'){
+        if(!calculating&&simple()&&data.request===overviewRequest)overview.actor(data.actor);return;
+      }
       if(data.type==='patternScope'){
         if(!calculating&&data.request===patternRequest)patterns.whole(data.patterns);return;
       }
@@ -642,7 +656,7 @@
         const link=h('a',{href:url,download:data.filename});document.body.append(link);link.click();link.remove();
         setTimeout(()=>URL.revokeObjectURL(url),60000);return;
       }
-      if(data.type==='error'&&['patternScope','export'].includes(data.operation)){
+      if(data.type==='error'&&['patternScope','export','overviewActor'].includes(data.operation)){
         status('추가 분석 또는 CSV를 만들지 못했습니다. 다시 시도해 주세요.');return;
       }
       if(data.type==='progress'){status(data.message);return;}
@@ -678,6 +692,7 @@
       current=null;
       setCalculating(false);
       syncListLabel();syncMetricControls();renderSummary(data.methods);patterns.whole(data.patterns);
+      overview.render(data.overview,summary);
       $('threshold-mode').value=appliedConfig.thresholdMode;
       updateCriterionInput();
       showCriterionResult();
