@@ -557,7 +557,17 @@
       });
       return {...actorBase(a), maxChange:a.maxChange, days:a.days, undated:a.undated, windows:a.windows, points, events:eventsByActor.get(a.id)||[]};
     }
-    return {roster,unlinkedCredits,summary,actor,methods};
+    let patternModel;
+    function patterns() {
+      if (!patternModel) {
+        const api = typeof Exp1Patterns !== 'undefined' ? Exp1Patterns :
+          (typeof require === 'function' ? require('./exp1-patterns.js') : null);
+        if (!api) throw new Error('공동출연 분석 파일을 불러오지 못했습니다.');
+        patternModel = api.build(actors,c,FORMULA);
+      }
+      return patternModel;
+    }
+    return {roster,unlinkedCredits,summary,actor,methods,patterns};
   }
   return Object.freeze({CONFIG,FORMULA,build,nearestRank,otsuBoundary});
 });
