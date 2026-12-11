@@ -46,7 +46,8 @@
   let worker,roster=[],byId=new Map(),unlinked=[],summary=null,registryAvailable=false;
   let isExample=false,selectedId=null,current=null,sequence=0,desiredDate='',openResults=false,resultPage=0,actorRows=[],disposeChart=()=>{};
   let appliedConfig=null, previousResult=null, calculationRequest=null;
-  let calculating=false, resultsWereOpen=false;
+  let calculating=false, resultsWereOpen=false, patternRequest=0, exportRequest=0, patternScroll=false;
+  const patterns=window.Exp1PatternsPage;
   const metricSymbol = (config=appliedConfig) => config?.metric && config.metric !== 'sp' ? 'W_market' : 'SP';
   const rateUnit = (config=appliedConfig) => metricSymbol(config)+'/년';
   const chartTitle = () => appliedConfig?.metric && appliedConfig.metric !== 'sp' ? '개봉일별 W_market' : '개봉일별 스타 파워';
@@ -197,6 +198,7 @@
   function renderActor(a){
     disposeChart();disposeChart=()=>{};status('');
     const panel=$('actor-panel');panel.hidden=false;
+    if(patternScroll){requestAnimationFrame(()=>panel.scrollIntoView({behavior:'smooth',block:'start'}));patternScroll=false;}
     panel.replaceChildren(h('div',{class:'panel-title'},h('div',{},h('h2',{},a.name||'이름 미기재'),
       p((isExample?'기본 예시 · ':'')+'배우 ID '+a.id+' · 성별 '+(a.gender||'미기재')+' · 국내 영화 '+count(a.filmCount)+'편 · '+metricSymbol()+' 산출 '+count(a.scoredCount)+'편 · '+(simple()?'인접 구간 '+count(a.pointCount)+'개':'선정 전환점 '+count(a.pointCount)+'곳'),'meta')), makeListButton(a)));
     const days=a.days||[], pts=a.points||[], dated=days.filter(d=>finite(typedDate(d.date))), valid=dated.filter(d=>finite(d.sp));
@@ -205,16 +207,18 @@
     const figure=h('figure',{class:'chart-box'});
     figure.append(h('div',{class:'subhead'},h('h3',{},chartTitle()),h('div',{class:'chart-key'},
       h('span',{class:'legend-sp'},'측정 '+metricSymbol()),h('span',{class:'legend-missing'},metricSymbol()+' 결측'),
-      simple()?null:h('span',{class:'legend-rise'},'하락→상승'),simple()?null:h('span',{class:'legend-fall'},'상승→하락'))));
+      h('span',{class:'legend-rise'},'하락→상승'),h('span',{class:'legend-fall'},'상승→하락'))));
     panel.append(figure);
-    const changeArea=h('section',{class:'section','aria-label':simple()?'인접 구간과 재출연':'선정 전환점과 재출연'}), eventArea=h('section',{class:'section','aria-label':'사건 자료와 관측 시점'});
+    const changeArea=h('section',{class:'section','aria-label':simple()?'인접 구간과 재출연':'선정 전환점과 재출연'}), patternArea=h('section',{class:'section','aria-label':'선택 구간의 공동출연 패턴'});
     const setPoint=(d,movePlot=false)=>{
-      const found=pts.find(x=>x.date===d);if(!found)return;
-      desiredDate=d;selectedPoint=found;renderPoint(a,found,changeArea,date=>{setPoint(date,true);});renderEventArea(a,found,eventArea);
+      patterns.interval(patternArea,a,d);
+      const found=pts.find(x=>x.date===d);if(!found){if(movePlot)chart?.select(d);return;}
+      desiredDate=d;selectedPoint=found;renderPoint(a,found,changeArea,date=>{setPoint(date,true);});
       if(movePlot)chart?.select(d);
     };
     let chart=null;
-    if(dated.length){chart=mountChart(figure,dated,simple()?[]:pts,selectedPoint?.date,d=>{if(d!==selectedPoint?.date)setPoint(d);}); disposeChart=chart.dispose;}
+    const allTurns=(a.pattern?.rows||[]).filter(r=>['trough','peak'].includes(r.shape)).map(r=>({date:r.fromDate,change:r.D,shape:r.shape}));
+    if(dated.length){chart=mountChart(figure,dated,simple()?allTurns:pts,desiredDate||selectedPoint?.date,d=>{setPoint(d);}); disposeChart=chart.dispose;}
     else figure.append(p('개봉일이 확인된 작품이 없습니다. 아래 출연 기록에서 작품명을 확인할 수 있습니다.','empty'));
     const filmDetails=detail('작품별 점수와 출연 기록 ('+count(a.filmCount)+'편)');
     filmDetails.className='observations';
@@ -231,10 +235,11 @@
     });
     const selectDate = date => {chart?.select(date);setPoint(date);};
     const windows = simple() ? pairDetails(pts,selectDate) : windowDetails(a.windows || [],selectDate);
-    panel.append(maximumChangeSection(a.maxChange,date=>{chart?.select(date);setPoint(date);}),filmDetails,windows,changeArea,eventArea);
-    if(selectedPoint)setPoint(selectedPoint.date);else{
+    panel.append(patterns.turns(a,selectDate),patternArea,maximumChangeSection(a.maxChange,date=>{chart?.select(date);setPoint(date);}),filmDetails,windows,changeArea);
+    if(desiredDate)patterns.interval(patternArea,a,desiredDate);
+    if(selectedPoint)setPoint(desiredDate||selectedPoint.date);else{
       changeArea.replaceChildren(h('h3',{},simple()?'인접 구간과 재출연':'선정 전환점과 재출연'),p(simple()?'비교할 수 있는 서로 다른 개봉일이 두 번 이상 필요합니다.':valid.length<3?'점수가 있는 서로 다른 개봉일이 세 번 미만이어서 두 기울기를 비교할 수 없습니다.':'이 배우에게 전체 기준을 충족하는 기울기 변화가 없습니다.'));
-      renderEventArea(a,null,eventArea);
+      patterns.interval(patternArea,a,desiredDate||a.pattern?.rows[0]?.fromDate);
     }
   }
   function mountChart(figure,all,points,initial,onPick) {
@@ -265,7 +270,7 @@
       const films=d.films||[];
       const coverage=d.partial?' ('+count(films.length)+'편 중 '+count(d.scoredCount)+'편 산출)':'';
       output.replaceChildren(h('strong',{},d.date),' · ',score,coverage,' · '+films.map(f=>f.title||'제목 미상').join(' / '));
-      if(flagged.has(d.date)){const f=flagged.get(d.date);output.append(' · ',h('span',{class:'tag '+classOf(f.change)},direction(f.change)));}
+      if(flagged.has(d.date)){const f=flagged.get(d.date);output.append(' · ',h('span',{class:'tag '+classOf(f.change)},f.shape ? (f.shape==='trough'?'하락 → 상승':'상승 → 하락') : direction(f.change)));}
     }
     function select(date){const idx=all.findIndex(x=>x.date===date);if(idx>=0){selected=idx;display(idx);}}
     function draw() {
@@ -389,38 +394,6 @@
     });
     area.append(pool);
   }
-  function safeSource(source) {
-    try {
-      const u=new URL(String(source?.url||''));
-      if(!['https:','http:'].includes(u.protocol)||!u.hostname||u.username||u.password)return null;
-      return {url:u.href,title:String(source.title||u.hostname)};
-    }catch(_){return null;}
-  }
-  function uniqueSources(items){
-    const seen=new Set();return (items||[]).map(safeSource).filter(x=>{if(!x||seen.has(x.url))return false;seen.add(x.url);return true;});
-  }
-  function eventCard(e) {
-    const evidence=uniqueSources(e.sources),pause=uniqueSources(e.pauseEvidence);
-    const mapped={documented:'활동 공백 근거 수록',unresolved:'활동 공백 근거 미확인',not_supported:'활동 공백을 지지하는 근거 미확인'};
-    const sources=uniqueSources([...evidence,...pause]).map(x=>h('li',{},h('a',{href:x.url,target:'_blank',rel:'noopener noreferrer'},x.title)));
-    return h('div',{class:'event'},h('p',{},h('strong',{},(e.month||'월 미상')+' · '+(e.label||'공개 기록'))),
-      p((evidence.length?'조사 대장에 출처 수록':'공개 출처 링크 미확인')+' · '+(mapped[e.pauseStatus]||'활동 공백 판정 미확인'),'meta'),
-      e.reviewNote?p(e.reviewNote,'meta'):null,sources.length?h('ul',{class:'source-list'},sources):null);
-  }
-  function renderEventArea(a,point,area){
-    area.replaceChildren(h('h3',{},'곡선과 대조할 사건 자료'));
-    if(!registryAvailable){area.append(p('기존 조사 대장을 불러오지 못해 이 배우의 공개 기록을 대조할 수 없습니다.'));return;}
-    const all=a.events||[],linked=point?.events||[];
-    if(point){
-      area.append(p('확인 구간: '+point.prevDate+' – '+point.detectedDate+' · 사건은 기존 조사 대장의 공개 월을 기준으로 비교합니다.'));
-      if(linked.length)area.append(...linked.map(eventCard));
-      else area.append(p('이 구간과 월이 겹치는 사건 기록은 대장에서 확인되지 않았습니다. 사건이 없었다는 뜻은 아닙니다.','point-info'));
-      const other=all.filter(e=>!linked.some(x=>x.month===e.month&&x.label===e.label));
-      if(other.length)area.append(detail('구간 밖 이 배우의 기존 기록 '+count(other.length)+'건',other.map(eventCard)));
-    }else if(all.length)area.append(p('대장에 수록된 배우 기록입니다. 비교할 구간이 없습니다.'),...all.map(eventCard));
-    else area.append(p('이 배우는 기존 조사 대장에서 확인되지 않았습니다. 사건의 유무는 알 수 없습니다.'));
-    if(all.length)area.append(p('공개 월의 겹침은 사건이 '+metricSymbol()+' 변화를 일으켰다는 증거가 아닙니다. 의혹·보도는 확정 판결과 구별해야 합니다.'));
-  }
   function rate(c){return c.evaluable?h('strong',{},number(100*c.hits/c.evaluable,1)+'%'):'산출 불가';}
   function rateTable(comps,name){
     const rows=[],conditional=[];
@@ -456,7 +429,7 @@
     $('formula-preview').textContent='· Δ = 뒤 W_market − 앞 W_market';
     $('method-body').replaceChildren(p(m.base),p(m.dateMean),p(m.scope),p(m.snapshot),
       p('서로 다른 측정일이 n개인 배우는 n−1개 구간을 제공합니다. Δ의 부호로 상승·하락·동일을 나눕니다. 각 구간의 앞 개봉일 이전 작품만으로 비교 동료를 정합니다. Δ는 증가율(%)이 아닌 점유율의 차이이며, 100을 곱하면 퍼센트포인트 차이입니다.'),
-      p(m.synergy),p(m.pool),p(m.rate),p('바로 다음 개봉일은 점수가 없는 작품도 포함합니다. 구간의 뒤 측정일은 점수가 있어야 합니다.'),p(m.event));
+      p(m.synergy),p(m.pool),p(m.rate),p('바로 다음 개봉일은 점수가 없는 작품도 포함합니다. 구간의 뒤 측정일은 점수가 있어야 합니다.'));
   }
   function renderSummary(methods){
     const c=summary.coverage||{},e=summary.comparisons;
@@ -488,10 +461,8 @@
       h('p',{class:'help'},'자동 경계는 두 집단 사이의 분산을 최대화하는 기준입니다. 원래 영상 명암 분할을 위해 제안된 방법을 전환 크기에 적용했습니다. 방법 출처: ',h('a',{href:'https://doi.org/10.1109/TSMC.1979.4310076',target:'_blank',rel:'noopener noreferrer'},'Otsu (1979), 원문')),
 
       part('과거 동료 시너지와 재출연',['synergy','pool','next','rate']),
-      part('기존 조사 대장과 해석',['event']),
-      p('하락 → 상승은 과거 동료와의 재출연을, 상승 → 하락은 기록된 사건의 시점을 대조할 수 있는 후보입니다. 전환 방향만으로 원인을 판정할 수 없습니다. 개봉일은 촬영·캐스팅 결정일이 아니며, '+metricSymbol()+'는 평판이나 사건의 영향을 직접 측정한 값이 아닙니다.'),
-      h('p',{class:'help'},h('a',{href:'data/search_index.json'},'현재 영화·출연 자료'),' · ',
-        h('a',{href:'data/research/recovery_followup_registry.json'},'기존 사건 조사 대장')));
+      p('전환 방향만으로 원인을 판정할 수 없습니다. 개봉일은 촬영·캐스팅 결정일이 아니며, 이번 분석은 과거 공동출연과 관측 성과의 관계를 기술합니다.'),
+      h('p',{class:'help'},h('a',{href:'data/search_index.json'},'현재 영화·출연 자료')));
   }
   function fail(message,retryAll){
     status('');const box=$('load-status');box.hidden=false;
@@ -590,6 +561,8 @@
     $('threshold-form').setAttribute('aria-busy', String(busy));
     $('actor-panel').hidden = busy || !current;
     $('cohort').hidden = busy || !summary;
+    $('patterns').hidden = busy || !summary;
+    if(busy)patternRequest++;
     $('actor-results').hidden = busy || !openResults;
     $('threshold-value').disabled = busy || $('threshold-mode').value === 'otsu';
     if (busy) {
@@ -648,14 +621,30 @@
   }
   function start(){
     if(typeof Worker!=='function'){status('이 브라우저는 분석 계산에 필요한 웹 워커를 지원하지 않습니다. 최신 브라우저에서 열어 주세요.');return;}
-    try {worker=new Worker(new URL('assets/exp1-worker.js?v=20261209-allcredits',document.baseURI));} catch(_){fail('계산을 시작하지 못했습니다. 웹사이트 주소에서 다시 열어 주세요.',true);return;}
+    try {worker=new Worker(new URL('assets/exp1-worker.js?v=20261211-patterns',document.baseURI));} catch(_){fail('계산을 시작하지 못했습니다. 웹사이트 주소에서 다시 열어 주세요.',true);return;}
     bindControls();
+    patterns.configure({
+      choose:(id,date)=>{patternScroll=true;choose(id,date);},
+      scope:scope=>{if(!calculating)worker.postMessage({type:'patternScope',request:++patternRequest,scope});},
+      export:(kind,scope,id)=>{if(!calculating)worker.postMessage({type:'export',request:++exportRequest,kind,scope,id});}
+    });
     worker.addEventListener('error',()=>{
       setCalculating(true);
       $('threshold-status').textContent='계산이 중단되었습니다. 다시 시도를 눌러 주세요.';
       fail('분석 계산을 시작하지 못했습니다. 연결 상태를 확인한 뒤 다시 시도해 주세요.',true);
     });
     worker.addEventListener('message',({data})=>{
+      if(data.type==='patternScope'){
+        if(!calculating&&data.request===patternRequest)patterns.whole(data.patterns);return;
+      }
+      if(data.type==='export'){
+        const url=URL.createObjectURL(new Blob([data.csv],{type:'text/csv;charset=utf-8'}));
+        const link=h('a',{href:url,download:data.filename});document.body.append(link);link.click();link.remove();
+        setTimeout(()=>URL.revokeObjectURL(url),60000);return;
+      }
+      if(data.type==='error'&&['patternScope','export'].includes(data.operation)){
+        status('추가 분석 또는 CSV를 만들지 못했습니다. 다시 시도해 주세요.');return;
+      }
       if(data.type==='progress'){status(data.message);return;}
       if(data.type==='error'){
         if(data.request!=null&&data.request!==sequence)return;
@@ -688,7 +677,7 @@
       calculationRequest=null;
       current=null;
       setCalculating(false);
-      syncListLabel();syncMetricControls();renderSummary(data.methods);
+      syncListLabel();syncMetricControls();renderSummary(data.methods);patterns.whole(data.patterns);
       $('threshold-mode').value=appliedConfig.thresholdMode;
       updateCriterionInput();
       showCriterionResult();
