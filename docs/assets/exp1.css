@@ -115,3 +115,21 @@
 .exp1 .pattern-bar-fill{display:block;height:100%;background:#2563ab;}
 .exp1 #patterns select{max-width:100%;}
 @media(max-width:600px){.exp1 .pattern-bar-row{grid-template-columns:1fr 90px;gap:5px}.exp1 .pattern-bar-row>span:first-child{grid-column:1/-1}}
+
+/* W_market simple bottom summary: styles are limited to the new section. */
+.exp1 #market-overview{margin-top:44px;padding-top:28px;border-top:3px solid #2563ab;}
+.exp1 #market-overview h3{margin-top:28px;}
+.exp1 #market-overview td{vertical-align:top;}
+.exp1 #market-overview input[type=search]{width:min(100%,320px);margin:8px 0 12px;}
+.exp1 .overview-bars{margin:20px 0;padding:18px;border:1px solid #dce3ed;border-radius:8px;background:#fff;}
+.exp1 .overview-bars figcaption{font-weight:600;margin-bottom:16px;}
+.exp1 .overview-bar-row{display:grid;grid-template-columns:minmax(150px,240px) minmax(80px,1fr) 145px;gap:14px;align-items:center;margin:14px 0;font-size:13px;}
+.exp1 .overview-track,.exp1 .overview-signed-track{display:block;position:relative;height:19px;background:#edf2fa;border-radius:3px;}
+.exp1 .overview-fill,.exp1 .overview-signed-fill{display:block;height:100%;background:#2563ab;border-radius:3px;}
+.exp1 .overview-signed-fill{position:absolute;top:0;}
+.exp1 .overview-zero{position:absolute;left:50%;top:-4px;height:27px;width:1px;background:#475569;z-index:1;}
+.exp1 .overview-bars .up{background:#087f78;}
+.exp1 .overview-bars .down{background:#b45325;}
+.exp1 .overview-bars .both{background:#6d5bb7;}
+.exp1 .overview-bars .unknown,.exp1 .overview-bars .no_hit,.exp1 .overview-bars .flat{background:#7c8b9c;}
+@media(max-width:650px){.exp1 .overview-bar-row{grid-template-columns:minmax(80px,1fr) 125px;gap:6px}.exp1 .overview-bar-row>span:first-child{grid-column:1/-1}.exp1 .overview-bars{padding:12px;}}
