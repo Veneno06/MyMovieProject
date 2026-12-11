@@ -106,13 +106,23 @@
         }
         const list=[...unique.values()],hits=list.filter(p=>p.pastJoint>0);
         const status=!past.size?'unknown':hits.length?'hit':incomplete?'unknown':'miss';
-        return {list,hits,status,incomplete,scoredFilms:scoredFilms.map(f=>({id:f.id,title:f.title})),excludedFilms:day.films.length-scoredFilms.length};
+        for(const b of list){
+          const h=past.get(b.id);
+          b.indexReason=finite(b.toA)?null:!b.withA?'no_joint_score':!b.withoutA?'no_without_score':
+            !(totalA.sum-(h?.sumA||0)>0)?'nonpositive_baseline':'invalid_index';
+        }
+        return {list,hits,status,reason:!past.size?'no_history':status==='unknown'?'incomplete_cast':status,
+          incomplete,scoredFilms:scoredFilms.map(f=>({id:f.id,title:f.title})),excludedFilms:day.films.length-scoredFilms.length};
       }
       for(let i=0;i+1<measured.length;i++){
         const from=measured[i],to=measured[i+1],prev=measured[i-1]||null;
         while(cursor<a.days.length&&a.days[cursor].date<from.date)addDay(a.days[cursor++]);
         const target=partners(to,from.date),change=to.sp-from.sp,beforeChange=prev?from.sp-prev.sp:null;
         const values=target.hits.map(p=>p.toA).filter(finite),syn=mean(values);
+        const missingKinds=[...new Set(target.hits.map(p=>p.indexReason).filter(Boolean))];
+        const indexMissingReason=finite(syn)?null:!target.hits.length?
+          (target.reason==='no_history'?'no_history':target.reason==='incomplete_cast'?'incomplete_cast':'no_reunion'):
+          missingKinds.length===1?missingKinds[0]:'mixed_history';
         const group=target.status==='unknown'?'unknown':target.status==='miss'?'none':syn===null?'unscored':syn>0?'positive':syn<0?'negative':'zero';
         const row={id:a.id,name:a.name,fromDate:from.date,toDate:to.date,prevDate:prev?.date||null,
           fromValue:from.sp,toValue:to.sp,prevValue:prev?.sp??null,change,days:to.epoch-from.epoch,
@@ -121,7 +131,8 @@
           skippedDates:to.index-from.index-1,status:target.status,group,
           coactors:target.list.length,reunionCount:target.hits.length,indexCount:values.length,meanToA:syn,
           partialIndex:values.length<target.hits.length,incompleteCast:target.incomplete,excludedTargetFilms:target.excludedFilms,
-          medianPastJoint:median(target.hits.map(p=>p.pastJoint))};
+          medianPastJoint:median(target.hits.map(p=>p.pastJoint)),
+          statusReason:target.reason,indexMissingReason};
         for(const p of target.hits)reunited.add(p.id);
         if(details){const front=partners(from,from.date);row.front=front;row.target=target;}
         else frequencies(row,target.list);
@@ -174,7 +185,70 @@
       const a=actors.get(id);lastActor=id;
       lastDetails=a?{summary:actorInfo.get(id)||null,rows:scan(a,true).rows}:null;return lastDetails;
     }
+    const missingLabels={
+      no_history:'기준일 이전 공동출연 이력 없음',
+      incomplete_cast:'재출연 미확인·출연진 식별 자료 부족',
+      no_reunion:'현재 동료와 기준일 이전 공동출연 미관측',
+      no_joint_score:'함께 출연한 과거 작품의 유효 점수 없음',
+      no_without_score:'동료 없이 출연한 과거 작품의 유효 점수 없음',
+      nonpositive_baseline:'비교 집합 평균이 양수가 아님',
+      invalid_index:'계산 결과가 유한하지 않음',
+      mixed_history:'동료마다 계산 불가 이유가 다름'
+    };
+    let overviewCache;
+    function overview(){
+      if(overviewCache)return overviewCache;
+      const byActor=new Map();
+      for(const r of observations){if(!byActor.has(r.id))byActor.set(r.id,[]);byActor.get(r.id).push(r);}
+      const rows=[];
+      for(const a of actorInfo.values()){
+        const rs=byActor.get(a.id)||[],hit=rs.filter(r=>r.status==='hit');
+        const direction=key=>{
+          const points=rs.filter(r=>key==='up'?r.change>0:key==='down'?r.change<0:r.change===0);
+          const valid=points.filter(r=>finite(r.meanToA));
+          return {points:points.length,valid:valid.length,missing:points.length-valid.length,
+            meanIndex:mean(valid.map(r=>r.meanToA)),reunion:points.filter(r=>r.status==='hit').length};
+        };
+        const up=direction('up'),down=direction('down'),flat=direction('flat');
+        const group=up.reunion&&down.reunion?'both':up.reunion?'up':down.reunion?'down':flat.reunion?'flat':
+          rs.some(r=>r.status==='miss')?'no_hit':'unknown';
+        rows.push({...a,up,down,flat,group,hitIntervals:hit.length,
+          riseRate:hit.length?up.reunion/hit.length:null,
+          partialJudgment:rs.some(r=>r.status==='unknown')&&rs.some(r=>r.status!=='unknown')});
+      }
+      rows.sort((a,b)=>a.name.localeCompare(b.name,'ko')||a.id.localeCompare(b.id));
+      const groupNames={both:'재출연 시 상승·하락 모두 확인',up:'재출연 시 상승 있음·하락 없음',
+        down:'재출연 시 하락 있음·상승 없음',flat:'재출연 시 동일만 확인',
+        no_hit:'관측 구간에서 재출연 미확인',unknown:'모든 구간 재출연 판정 불가'};
+      const hitRows=observations.filter(r=>r.status==='hit'),hitActors=rows.filter(a=>a.hitIntervals>0);
+      const paired=rows.filter(a=>finite(a.up.meanIndex)&&finite(a.down.meanIndex));
+      const noDates=[...actors.values()].filter(a=>a.dateCount===0&&a.days.length===0).length;
+      const zeroDates=[...actors.values()].filter(a=>a.dateCount===0).length;
+      overviewCache={totalActors:actors.size,eligibleActors:rows.length,intervals:observations.length,
+        noMeasuredDates:zeroDates,noDatedCredits:noDates,noScoredDatedCredits:zeroDates-noDates,
+        oneMeasuredDate:[...actors.values()].filter(a=>a.dateCount===1).length,
+        reunionActors:hitActors.length,risingActors:rows.filter(a=>a.up.reunion>0).length,
+        reunionIntervals:hitRows.length,risingIntervals:hitRows.filter(r=>r.change>0).length,
+        fallingIntervals:hitRows.filter(r=>r.change<0).length,flatIntervals:hitRows.filter(r=>r.change===0).length,
+        actorGroups:Object.entries(groupNames).map(([key,label])=>({key,label,n:rows.filter(a=>a.group===key).length})),
+        reunionMissing:Object.entries({no_history:'기준일 이전 공동출연 이력 없음',incomplete_cast:'재출연 미확인·출연진 식별 자료 부족'})
+          .map(([key,label])=>({key,label,n:observations.filter(r=>r.status==='unknown'&&r.statusReason===key).length})),
+        indexMissing:Object.entries(missingLabels).map(([key,label])=>({key,label,n:observations.filter(r=>r.indexMissingReason===key).length})),
+        validIndexIntervals:observations.filter(r=>finite(r.meanToA)).length,
+        partialIndexIntervals:observations.filter(r=>finite(r.meanToA)&&r.partialIndex).length,
+        paired:{actors:paired.length,upMean:mean(paired.map(a=>a.up.meanIndex)),downMean:mean(paired.map(a=>a.down.meanIndex))},rows};
+      return overviewCache;
+    }
+    function overviewActor(id){
+      const summary=overview().rows.find(a=>a.id===id);
+      return summary?{summary,rows:observations.filter(r=>r.id===id)}:null;
+    }
     function exportData(kind,scope='all',id=null){
+      if(kind==='overview')return csv(['actor_id','name','valid_intervals','reunion_intervals','reunion_rise','reunion_fall','reunion_flat','rise_per_reunion',
+        'all_rise_points','rise_index_valid_points','rise_index_missing_points','rise_mean_B_to_A',
+        'all_fall_points','fall_index_valid_points','fall_index_missing_points','fall_mean_B_to_A','unknown_reunion_intervals','actor_group'],
+        overview().rows.map(a=>[a.id,a.name,a.intervals,a.hitIntervals,a.up.reunion,a.down.reunion,a.flat.reunion,a.riseRate,
+          a.up.points,a.up.valid,a.up.missing,a.up.meanIndex,a.down.points,a.down.valid,a.down.missing,a.down.meanIndex,a.unknownIntervals,a.group]));
       if(kind==='actors')return csv(['actor_id','name','gender','measured_dates','all_intervals','down_up_turns','up_down_turns','reunion_intervals','unknown_intervals','unique_reunion_coactors'],summarize(scope).actorRows.map(a=>[a.id,a.name,a.gender,a.dateCount,a.intervals,a.troughs,a.peaks,a.reunionIntervals,a.unknownIntervals,a.uniqueReunion]));
       if(kind==='coactors'){
         const detail=actor(id);if(!detail)throw new Error('Actor not found');
@@ -183,10 +257,10 @@
         return csv(['actor_id','actor_name','reference_date','end_date','observation','observed_date','coactor_id','coactor_name','past_joint_films','last_joint_date','synergy_B_to_A','synergy_A_to_B','A_with_B_n','A_without_B_n','B_with_A_n','B_without_A_n','delta','shape'],rows);
       }
       if(kind!=='intervals')throw new Error('Invalid export kind');
-      const keys=['id','name','prevDate','fromDate','toDate','prevValue','fromValue','toValue','change','days','perDay','beforeChange','D','shape','status','group','coactors','reunionCount','indexCount','meanToA','partialIndex','medianPastJoint','skippedDates','excludedTargetFilms','incompleteCast'];
+      const keys=['id','name','prevDate','fromDate','toDate','prevValue','fromValue','toValue','change','days','perDay','beforeChange','D','shape','status','group','coactors','reunionCount','indexCount','meanToA','partialIndex','medianPastJoint','skippedDates','excludedTargetFilms','incompleteCast','statusReason','indexMissingReason'];
       return csv(['metric',...keys],scopeRows(scope).map(r=>[symbol,...keys.map(k=>r[k])]));
     }
-    return {summarize,actor,exportData,observations,actorInfo};
+    return {summarize,actor,exportData,observations,actorInfo,overview,overviewActor};
   }
   return {build,median,mean,ranks,spearman,shape,shapes,groups,csv};
 });
