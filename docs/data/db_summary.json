@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-06T22:17:23.134415+00:00",
+  "generatedAt": "2026-12-14T05:29:48.901879+00:00",
   "input_fingerprints": {
-    "search_index_sha256": "8e44f0455a6b33439ccc128d83459761a03aae138ac47b590b7048efd2f96312",
-    "inputs_sha256": "ebceb678143c970baac639a52de35689940a96bc1dec6c026caf105c8ab99df0",
+    "search_index_sha256": "da7967de3dea67033a78651efcf0cca860dcfd02aea1c2e10afd0f24fa57823b",
+    "inputs_sha256": "26c70a9dcdd0e5b7799e55914670a2819e19aab36d96de9723f5d2fd20e42876",
     "files": {
-      "docs/data/search_index.json": "8e44f0455a6b33439ccc128d83459761a03aae138ac47b590b7048efd2f96312",
+      "docs/data/search_index.json": "da7967de3dea67033a78651efcf0cca860dcfd02aea1c2e10afd0f24fa57823b",
       "docs/data/sentiment/10000461.json": "d7c7399d767b8928c51dbbbd05d924affcf1059be16c817d2ffba7d854bc7275",
       "docs/data/sentiment/10000476.json": "16f696043c4eca1ec7f0746e01ae2a141e0052fc52433921873c7cd9e1601924",
       "docs/data/sentiment/10000736.json": "80c0e45bd57bc3ce72c044dec23308b8f12b0cf5dce280ee12de9833e90dec18",
@@ -288,6 +288,7 @@
       "docs/data/sentiment/20153620.json": "4b41188dfc7cbc6ed9d93fe81b7ab759d4b62cebf353561ce10bee7422c1ef7d",
       "docs/data/sentiment/20153738.json": "f00bd87dbbd675f32e6d56d99047d510a3193138607d0964d90572fc293b3ea1",
       "docs/data/sentiment/20155308.json": "01ebe64a6367ede18ecd5bd0b9b17880bd8f12606371b4facadcf82a3595988a",
+      "docs/data/sentiment/20157232.json": "c128bff204002e6b4ae800888f03880c2840ebd455240aa4a7979a1f47cd1407",
       "docs/data/sentiment/20159884.json": "443256fe77e2922d0eaac7571c7482eff9bc71b5d47d6b7224e78d1ec293f9c7",
       "docs/data/sentiment/20159973.json": "05796f55bb6314496f3cc1818f74eb03e02877de2310aeaf73aaaee4fb817e78",
       "docs/data/sentiment/20160027.json": "f16ff87fcfc9cd481aa8b9587786752484ec2a7981aba126d937ed0d7f6a2b8a",
@@ -1590,7 +1591,7 @@
   },
   "sentiment_exclusions": {
     "legacy_video_quarter": 28,
-    "duplicate_actor_dataset": 329,
+    "duplicate_actor_dataset": 330,
     "ambiguous_or_unknown_name": 520,
     "unranked_actor": 10
   },
@@ -1603,20 +1604,20 @@
     "legacy_hawk": "video-quarter files excluded; recollection required"
   },
   "db_stats": {
-    "total_movies": 24760,
-    "total_dom_movies": 8211,
-    "total_for_movies": 16549,
-    "cumulative_audience": 3417143420,
+    "total_movies": 24762,
+    "total_dom_movies": 8212,
+    "total_for_movies": 16550,
+    "cumulative_audience": 3417990121,
     "actors": {
-      "total": 42920,
-      "domestic": 32483,
-      "foreign": 10437,
+      "total": 42924,
+      "domestic": 32488,
+      "foreign": 10436,
       "dom_male": 19206,
       "dom_female": 12050
     },
     "directors": {
       "domestic": 2606,
-      "foreign": 6343
+      "foreign": 6345
     }
   },
   "yearly_stats": {
@@ -1666,7 +1667,7 @@
       "dom_movies": 618,
       "for_movies": 805,
       "dom_audi": 70304818,
-      "for_audi": 47324565
+      "for_audi": 47336168
     },
     "2011": {
       "dom_movies": 168,
@@ -1678,7 +1679,7 @@
       "dom_movies": 772,
       "for_movies": 1002,
       "dom_audi": 63722231,
-      "for_audi": 49962365
+      "for_audi": 50004078
     },
     "2015": {
       "dom_movies": 257,
@@ -1693,10 +1694,10 @@
       "for_audi": 105970650
     },
     "2026": {
-      "dom_movies": 80,
-      "for_movies": 144,
-      "dom_audi": 49381890,
-      "for_audi": 47256560
+      "dom_movies": 81,
+      "for_movies": 145,
+      "dom_audi": 49731737,
+      "for_audi": 47690149
     },
     "2017": {
       "dom_movies": 495,
@@ -1708,7 +1709,7 @@
       "dom_movies": 818,
       "for_movies": 1042,
       "dom_audi": 17536232,
-      "for_audi": 42996362
+      "for_audi": 43006311
     },
     "2008": {
       "dom_movies": 157,
@@ -540853,44 +540854,32 @@
       "id": "20157232",
       "name": "갈소원",
       "score": 574.621209147341,
-      "negTotal": 240,
-      "posTotal": 1155,
-      "negRatio": 17.204301075268816,
-      "maxSlope": 16.0,
-      "peakSignedSlope": -16.0,
-      "peakDate": "20200928",
+      "negTotal": 360,
+      "posTotal": 1253,
+      "negRatio": 22.318660880347178,
+      "maxSlope": 19.0,
+      "peakSignedSlope": 19.0,
+      "peakDate": "20260810",
       "slopeUnit": "negative_count_change_per_elapsed_week",
       "peakDateBasis": "bucket_start_not_exact_comment_date",
       "rawTimeline": {
-        "2019-W13": {
-          "positive": 3,
-          "negative": 0
-        },
-        "2013-W08": {
-          "positive": 3,
-          "negative": 0
-        },
-        "2018-W52": {
-          "positive": 1,
-          "negative": 1
-        },
         "2013-W07": {
           "positive": 2,
-          "negative": 0
-        },
-        "2021-W51": {
-          "positive": 1,
           "negative": 0
         },
         "2019-W20": {
           "positive": 0,
           "negative": 1
         },
-        "2016-W18": {
-          "positive": 6,
-          "negative": 4
+        "2013-W08": {
+          "positive": 3,
+          "negative": 0
         },
-        "2018-W51": {
+        "2016-W18": {
+          "positive": 5,
+          "negative": 3
+        },
+        "2018-W52": {
           "positive": 1,
           "negative": 0
         },
@@ -540898,31 +540887,35 @@
           "positive": 2,
           "negative": 0
         },
-        "2014-W10": {
+        "2021-W51": {
           "positive": 1,
           "negative": 0
         },
         "2015-W48": {
-          "positive": 4,
+          "positive": 1,
           "negative": 1
         },
-        "2015-W36": {
+        "2018-W51": {
           "positive": 1,
           "negative": 0
         },
-        "2013-W26": {
+        "2014-W10": {
           "positive": 1,
           "negative": 0
         },
         "2015-W41": {
-          "positive": 5,
+          "positive": 4,
+          "negative": 0
+        },
+        "2022-W32": {
+          "positive": 1,
           "negative": 0
         },
         "2015-W04": {
           "positive": 1,
           "negative": 0
         },
-        "2022-W32": {
+        "2015-W36": {
           "positive": 1,
           "negative": 0
         },
@@ -540930,21 +540923,25 @@
           "positive": 1,
           "negative": 0
         },
+        "2013-W26": {
+          "positive": 1,
+          "negative": 0
+        },
         "2021-W26": {
           "positive": 2,
-          "negative": 0
+          "negative": 1
         },
         "2016-W48": {
           "positive": 2,
           "negative": 0
         },
+        "2016-W51": {
+          "positive": 20,
+          "negative": 2
+        },
         "2016-W38": {
           "positive": 1,
           "negative": 0
-        },
-        "2016-W51": {
-          "positive": 21,
-          "negative": 3
         },
         "2014-W42": {
           "positive": 1,
@@ -540955,62 +540952,38 @@
           "negative": 1
         },
         "2018-W34": {
-          "positive": 2,
+          "positive": 1,
           "negative": 0
         },
         "2017-W44": {
           "positive": 0,
           "negative": 1
         },
-        "2014-W01": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2016-W04": {
-          "positive": 8,
-          "negative": 1
-        },
-        "2016-W08": {
-          "positive": 13,
-          "negative": 3
-        },
-        "2015-W50": {
-          "positive": 3,
-          "negative": 0
-        },
-        "2015-W49": {
-          "positive": 5,
-          "negative": 2
-        },
-        "2018-W08": {
-          "positive": 4,
-          "negative": 0
-        },
-        "2016-W23": {
-          "positive": 5,
-          "negative": 1
-        },
-        "2018-W26": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2015-W46": {
-          "positive": 15,
-          "negative": 0
-        },
         "2017-W03": {
           "positive": 4,
           "negative": 1
         },
-        "2016-W09": {
-          "positive": 13,
-          "negative": 2
-        },
-        "2020-W20": {
-          "positive": 1,
+        "2017-W26": {
+          "positive": 2,
           "negative": 0
         },
-        "2017-W26": {
+        "2015-W46": {
+          "positive": 10,
+          "negative": 0
+        },
+        "2016-W23": {
+          "positive": 6,
+          "negative": 1
+        },
+        "2020-W20": {
+          "positive": 2,
+          "negative": 0
+        },
+        "2016-W08": {
+          "positive": 8,
+          "negative": 3
+        },
+        "2017-W41": {
           "positive": 2,
           "negative": 0
         },
@@ -541018,51 +540991,15 @@
           "positive": 1,
           "negative": 0
         },
-        "2016-W52": {
-          "positive": 4,
-          "negative": 2
-        },
-        "2016-W03": {
-          "positive": 15,
-          "negative": 1
-        },
-        "2016-W01": {
-          "positive": 9,
-          "negative": 4
-        },
-        "2018-W07": {
-          "positive": 4,
-          "negative": 0
-        },
-        "2018-W24": {
-          "positive": 4,
-          "negative": 2
-        },
-        "2017-W06": {
-          "positive": 2,
-          "negative": 0
-        },
-        "2018-W16": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2017-W07": {
+        "2015-W50": {
           "positive": 3,
-          "negative": 1
-        },
-        "2015-W52": {
-          "positive": 2,
-          "negative": 1
-        },
-        "2017-W41": {
-          "positive": 2,
           "negative": 0
         },
-        "2017-W12": {
-          "positive": 2,
+        "2018-W08": {
+          "positive": 3,
           "negative": 0
         },
-        "2017-W19": {
+        "2015-W45": {
           "positive": 1,
           "negative": 0
         },
@@ -541070,76 +541007,140 @@
           "positive": 2,
           "negative": 0
         },
-        "2015-W45": {
-          "positive": 9,
-          "negative": 1
+        "2017-W19": {
+          "positive": 1,
+          "negative": 0
         },
-        "2019-W04": {
+        "2018-W07": {
+          "positive": 4,
+          "negative": 0
+        },
+        "2018-W16": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2017-W07": {
           "positive": 2,
           "negative": 1
         },
-        "2016-W05": {
-          "positive": 3,
+        "2016-W13": {
+          "positive": 1,
           "negative": 0
         },
-        "2018-W13": {
+        "2015-W52": {
           "positive": 1,
+          "negative": 1
+        },
+        "2016-W52": {
+          "positive": 4,
+          "negative": 2
+        },
+        "2021-W11": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2016-W04": {
+          "positive": 5,
+          "negative": 0
+        },
+        "2018-W26": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2016-W09": {
+          "positive": 8,
+          "negative": 1
+        },
+        "2016-W05": {
+          "positive": 2,
           "negative": 0
         },
         "2017-W08": {
           "positive": 3,
           "negative": 0
         },
-        "2018-W01": {
-          "positive": 0,
-          "negative": 1
-        },
-        "2014-W22": {
+        "2014-W01": {
           "positive": 2,
           "negative": 0
         },
+        "2018-W24": {
+          "positive": 5,
+          "negative": 3
+        },
         "2021-W07": {
-          "positive": 64,
+          "positive": 12,
           "negative": 5
         },
-        "2021-W11": {
-          "positive": 1,
-          "negative": 1
+        "2017-W12": {
+          "positive": 3,
+          "negative": 0
+        },
+        "2016-W01": {
+          "positive": 3,
+          "negative": 3
+        },
+        "2015-W49": {
+          "positive": 4,
+          "negative": 2
+        },
+        "2016-W50": {
+          "positive": 2,
+          "negative": 0
         },
         "2019-W32": {
           "positive": 1,
           "negative": 0
         },
-        "2014-W05": {
+        "2016-W02": {
+          "positive": 6,
+          "negative": 0
+        },
+        "2018-W43": {
           "positive": 1,
           "negative": 0
         },
-        "2015-W51": {
-          "positive": 7,
-          "negative": 1
-        },
-        "2016-W27": {
-          "positive": 1,
-          "negative": 1
-        },
-        "2016-W13": {
+        "2019-W04": {
           "positive": 2,
           "negative": 0
         },
-        "2016-W35": {
+        "2016-W03": {
+          "positive": 10,
+          "negative": 1
+        },
+        "2015-W51": {
+          "positive": 3,
+          "negative": 1
+        },
+        "2017-W06": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2018-W01": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2017-W49": {
+          "positive": 2,
+          "negative": 0
+        },
+        "2018-W06": {
+          "positive": 1,
+          "negative": 1
+        },
+        "2020-W15": {
           "positive": 0,
           "negative": 1
         },
         "2016-W36": {
-          "positive": 2,
-          "negative": 1
+          "positive": 1,
+          "negative": 2
         },
         "2017-W25": {
           "positive": 0,
           "negative": 1
         },
         "2016-W41": {
-          "positive": 2,
+          "positive": 1,
           "negative": 0
         },
         "2016-W15": {
@@ -541150,11 +541151,15 @@
           "positive": 1,
           "negative": 0
         },
+        "2020-W39": {
+          "positive": 40,
+          "negative": 16
+        },
         "2017-W47": {
           "positive": 1,
           "negative": 0
         },
-        "2013-W50": {
+        "2013-W52": {
           "positive": 1,
           "negative": 0
         },
@@ -541162,95 +541167,71 @@
           "positive": 2,
           "negative": 0
         },
-        "2016-W07": {
-          "positive": 11,
-          "negative": 2
-        },
         "2017-W48": {
-          "positive": 2,
+          "positive": 1,
           "negative": 0
+        },
+        "2016-W32": {
+          "positive": 5,
+          "negative": 0
+        },
+        "2013-W50": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2020-W38": {
+          "positive": 9,
+          "negative": 4
+        },
+        "2016-W07": {
+          "positive": 8,
+          "negative": 2
         },
         "2017-W09": {
           "positive": 1,
           "negative": 1
         },
-        "2016-W02": {
-          "positive": 8,
-          "negative": 0
-        },
-        "2013-W52": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2018-W23": {
-          "positive": 1,
-          "negative": 0
+        "2024-W41": {
+          "positive": 2,
+          "negative": 1
         },
         "2017-W36": {
           "positive": 1,
           "negative": 0
         },
-        "2015-W13": {
-          "positive": 0,
-          "negative": 1
-        },
-        "2024-W41": {
+        "2018-W23": {
           "positive": 2,
-          "negative": 2
+          "negative": 0
         },
         "2020-W49": {
-          "positive": 51,
+          "positive": 54,
           "negative": 10
         },
-        "2015-W47": {
-          "positive": 7,
-          "negative": 0
-        },
         "2018-W04": {
-          "positive": 2,
-          "negative": 0
-        },
-        "2017-W49": {
           "positive": 1,
           "negative": 0
         },
-        "2020-W11": {
-          "positive": 2,
-          "negative": 0
-        },
-        "2016-W32": {
-          "positive": 5,
-          "negative": 1
-        },
-        "2024-W38": {
-          "positive": 10,
-          "negative": 1
-        },
-        "2017-W18": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2018-W22": {
+        "2015-W13": {
           "positive": 1,
           "negative": 1
         },
-        "2020-W38": {
-          "positive": 21,
-          "negative": 6
+        "2017-W11": {
+          "positive": 1,
+          "negative": 0
         },
         "2018-W03": {
           "positive": 1,
-          "negative": 1
+          "negative": 2
         },
-        "2020-W39": {
-          "positive": 75,
-          "negative": 19
-        },
-        "2016-W16": {
-          "positive": 3,
+        "2015-W47": {
+          "positive": 4,
           "negative": 0
         },
-        "2016-W39": {
+        "2018-W09": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2014-W22": {
           "positive": 1,
           "negative": 0
         },
@@ -541258,179 +541239,43 @@
           "positive": 1,
           "negative": 0
         },
+        "2024-W38": {
+          "positive": 3,
+          "negative": 1
+        },
+        "2016-W12": {
+          "positive": 1,
+          "negative": 1
+        },
         "2017-W10": {
           "positive": 2,
           "negative": 0
         },
-        "2016-W12": {
-          "positive": 2,
-          "negative": 1
-        },
-        "2017-W11": {
+        "2020-W11": {
           "positive": 1,
           "negative": 0
         },
-        "2013-W45": {
+        "2016-W16": {
+          "positive": 3,
+          "negative": 0
+        },
+        "2020-W19": {
           "positive": 1,
           "negative": 0
         },
-        "2018-W09": {
-          "positive": 2,
+        "2017-W18": {
+          "positive": 1,
           "negative": 0
         },
-        "2018-W39": {
-          "positive": 1,
-          "negative": 1
-        },
-        "2017-W34": {
+        "2016-W39": {
           "positive": 1,
           "negative": 1
-        },
-        "2015-W53": {
-          "positive": 6,
-          "negative": 0
         },
         "2018-W17": {
           "positive": 1,
           "negative": 0
         },
-        "2017-W02": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2024-W45": {
-          "positive": 4,
-          "negative": 0
-        },
-        "2023-W38": {
-          "positive": 2,
-          "negative": 0
-        },
-        "2019-W50": {
-          "positive": 2,
-          "negative": 0
-        },
-        "2014-W27": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2022-W44": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2023-W29": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2016-W33": {
-          "positive": 3,
-          "negative": 0
-        },
-        "2023-W44": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2024-W40": {
-          "positive": 3,
-          "negative": 1
-        },
-        "2024-W08": {
-          "positive": 13,
-          "negative": 3
-        },
-        "2020-W16": {
-          "positive": 0,
-          "negative": 1
-        },
-        "2023-W05": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2019-W40": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2019-W30": {
-          "positive": 5,
-          "negative": 1
-        },
-        "2019-W48": {
-          "positive": 1,
-          "negative": 1
-        },
-        "2020-W18": {
-          "positive": 2,
-          "negative": 0
-        },
-        "2015-W01": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2016-W26": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2020-W03": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2024-W39": {
-          "positive": 4,
-          "negative": 0
-        },
-        "2023-W51": {
-          "positive": 0,
-          "negative": 1
-        },
-        "2014-W17": {
-          "positive": 0,
-          "negative": 1
-        },
-        "2016-W19": {
-          "positive": 2,
-          "negative": 0
-        },
-        "2015-W19": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2017-W45": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2026-W22": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2021-W37": {
-          "positive": 2,
-          "negative": 0
-        },
-        "2026-W02": {
-          "positive": 3,
-          "negative": 1
-        },
-        "2021-W17": {
-          "positive": 2,
-          "negative": 0
-        },
-        "2024-W23": {
-          "positive": 4,
-          "negative": 1
-        },
-        "2020-W31": {
-          "positive": 0,
-          "negative": 1
-        },
-        "2021-W12": {
-          "positive": 8,
-          "negative": 0
-        },
-        "2024-W36": {
-          "positive": 2,
-          "negative": 0
-        },
-        "2022-W52": {
+        "2017-W34": {
           "positive": 1,
           "negative": 0
         },
@@ -541438,193 +541283,237 @@
           "positive": 1,
           "negative": 0
         },
-        "2016-W10": {
-          "positive": 2,
-          "negative": 1
+        "2013-W45": {
+          "positive": 1,
+          "negative": 0
         },
-        "2020-W28": {
+        "2024-W45": {
+          "positive": 3,
+          "negative": 0
+        },
+        "2017-W33": {
           "positive": 0,
           "negative": 1
         },
-        "2015-W35": {
+        "2016-W11": {
           "positive": 1,
-          "negative": 0
-        },
-        "2018-W46": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2020-W02": {
-          "positive": 0,
-          "negative": 1
-        },
-        "2016-W22": {
-          "positive": 2,
-          "negative": 1
-        },
-        "2025-W10": {
-          "positive": 1,
-          "negative": 1
-        },
-        "2024-W34": {
-          "positive": 0,
-          "negative": 1
-        },
-        "2025-W03": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2014-W47": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2020-W01": {
-          "positive": 0,
-          "negative": 1
-        },
-        "2024-W02": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2021-W50": {
-          "positive": 2,
-          "negative": 1
-        },
-        "2024-W30": {
-          "positive": 2,
-          "negative": 0
-        },
-        "2020-W35": {
-          "positive": 1,
-          "negative": 1
-        },
-        "2023-W15": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2025-W52": {
-          "positive": 1,
-          "negative": 1
-        },
-        "2026-W05": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2024-W29": {
-          "positive": 1,
-          "negative": 1
-        },
-        "2022-W34": {
-          "positive": 0,
           "negative": 3
         },
-        "2026-W09": {
+        "2020-W03": {
           "positive": 1,
           "negative": 0
         },
-        "2024-W35": {
+        "2020-W40": {
+          "positive": 8,
+          "negative": 1
+        },
+        "2014-W04": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2020-W33": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2013-W12": {
           "positive": 2,
           "negative": 0
         },
-        "2019-W34": {
-          "positive": 2,
+        "2013-W34": {
+          "positive": 1,
           "negative": 0
         },
-        "2020-W45": {
-          "positive": 2,
-          "negative": 0
-        },
-        "2026-W30": {
+        "2023-W12": {
           "positive": 1,
           "negative": 1
         },
-        "2024-W48": {
-          "positive": 1,
-          "negative": 1
-        },
-        "2018-W19": {
+        "2013-W39": {
           "positive": 1,
           "negative": 0
         },
-        "2022-W37": {
+        "2014-W31": {
+          "positive": 2,
+          "negative": 0
+        },
+        "2021-W02": {
+          "positive": 27,
+          "negative": 12
+        },
+        "2014-W35": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2013-W18": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2021-W30": {
+          "positive": 4,
+          "negative": 2
+        },
+        "2022-W26": {
+          "positive": 2,
+          "negative": 0
+        },
+        "2022-W24": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2019-W15": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2022-W29": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2022-W03": {
+          "positive": 29,
+          "negative": 15
+        },
+        "2013-W19": {
+          "positive": 2,
+          "negative": 0
+        },
+        "2021-W35": {
+          "positive": 1,
+          "negative": 1
+        },
+        "2013-W44": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2016-W10": {
+          "positive": 2,
+          "negative": 0
+        },
+        "2014-W41": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2013-W33": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2013-W38": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2013-W14": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2020-W47": {
+          "positive": 5,
+          "negative": 4
+        },
+        "2016-W19": {
+          "positive": 1,
+          "negative": 1
+        },
+        "2015-W12": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2013-W41": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2023-W08": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2014-W39": {
           "positive": 1,
           "negative": 0
         },
         "2021-W05": {
-          "positive": 2,
-          "negative": 2
-        },
-        "2017-W32": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2016-W29": {
-          "positive": 1,
-          "negative": 2
-        },
-        "2020-W26": {
-          "positive": 2,
-          "negative": 1
-        },
-        "2021-W38": {
-          "positive": 2,
-          "negative": 0
-        },
-        "2022-W51": {
-          "positive": 0,
-          "negative": 1
-        },
-        "2024-W37": {
           "positive": 4,
-          "negative": 2
-        },
-        "2023-W02": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2021-W04": {
-          "positive": 2,
-          "negative": 3
-        },
-        "2021-W39": {
-          "positive": 1,
           "negative": 1
         },
-        "2021-W33": {
-          "positive": 2,
+        "2013-W48": {
+          "positive": 1,
           "negative": 0
         },
-        "2022-W16": {
+        "2020-W52": {
           "positive": 0,
           "negative": 1
         },
-        "2024-W43": {
-          "positive": 3,
+        "2014-W14": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2018-W44": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2020-W41": {
+          "positive": 2,
           "negative": 1
         },
-        "2024-W25": {
+        "2013-W09": {
           "positive": 1,
           "negative": 0
         },
-        "2026-W21": {
+        "2022-W46": {
           "positive": 1,
           "negative": 0
+        },
+        "2014-W37": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2014-W28": {
+          "positive": 2,
+          "negative": 0
+        },
+        "2021-W29": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2020-W32": {
+          "positive": 2,
+          "negative": 0
+        },
+        "2013-W15": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2020-W53": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2021-W09": {
+          "positive": 3,
+          "negative": 0
+        },
+        "2013-W27": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2021-W01": {
+          "positive": 19,
+          "negative": 7
         },
         "2015-W23": {
           "positive": 1,
           "negative": 0
         },
-        "2019-W23": {
-          "positive": 0,
-          "negative": 1
+        "2021-W13": {
+          "positive": 3,
+          "negative": 2
         },
         "2019-W07": {
           "positive": 1,
           "negative": 1
         },
-        "2021-W13": {
-          "positive": 4,
-          "negative": 2
+        "2019-W23": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2016-W29": {
+          "positive": 1,
+          "negative": 1
         },
         "2015-W32": {
           "positive": 1,
@@ -541634,99 +541523,103 @@
           "positive": 1,
           "negative": 0
         },
-        "2019-W37": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2016-W30": {
-          "positive": 3,
-          "negative": 0
-        },
-        "2016-W28": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2016-W25": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2024-W07": {
-          "positive": 25,
-          "negative": 3
-        },
         "2020-W10": {
-          "positive": 3,
-          "negative": 0
-        },
-        "2020-W22": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2016-W34": {
           "positive": 2,
-          "negative": 0
-        },
-        "2019-W46": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2016-W50": {
-          "positive": 2,
-          "negative": 0
-        },
-        "2018-W21": {
-          "positive": 2,
-          "negative": 0
-        },
-        "2015-W44": {
-          "positive": 3,
           "negative": 0
         },
         "2016-W06": {
-          "positive": 9,
+          "positive": 7,
           "negative": 0
         },
-        "2020-W19": {
-          "positive": 1,
+        "2015-W44": {
+          "positive": 2,
           "negative": 0
-        },
-        "2017-W29": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2016-W11": {
-          "positive": 1,
-          "negative": 2
-        },
-        "2019-W10": {
-          "positive": 1,
-          "negative": 1
         },
         "2016-W24": {
           "positive": 1,
+          "negative": 0
+        },
+        "2019-W13": {
+          "positive": 2,
           "negative": 0
         },
         "2016-W17": {
           "positive": 1,
           "negative": 2
         },
+        "2017-W29": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2015-W53": {
+          "positive": 2,
+          "negative": 0
+        },
+        "2016-W30": {
+          "positive": 2,
+          "negative": 0
+        },
+        "2019-W10": {
+          "positive": 1,
+          "negative": 1
+        },
+        "2016-W27": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2016-W14": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2016-W43": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2019-W30": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2019-W34": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2018-W39": {
+          "positive": 0,
+          "negative": 1
+        },
         "2019-W47": {
           "positive": 1,
           "negative": 0
         },
         "2020-W50": {
-          "positive": 3,
+          "positive": 1,
           "negative": 0
-        },
-        "2021-W24": {
-          "positive": 7,
-          "negative": 1
         },
         "2018-W18": {
           "positive": 1,
           "negative": 0
         },
+        "2021-W24": {
+          "positive": 4,
+          "negative": 1
+        },
+        "2019-W48": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2023-W38": {
+          "positive": 3,
+          "negative": 2
+        },
+        "2018-W22": {
+          "positive": 0,
+          "negative": 1
+        },
         "2018-W15": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2018-W21": {
           "positive": 1,
           "negative": 0
         },
@@ -541734,151 +541627,99 @@
           "positive": 0,
           "negative": 1
         },
-        "2020-W32": {
-          "positive": 1,
-          "negative": 0
-        },
         "2018-W30": {
           "positive": 1,
           "negative": 0
-        },
-        "2020-W41": {
-          "positive": 7,
-          "negative": 3
         },
         "2019-W06": {
           "positive": 0,
           "negative": 1
         },
-        "2025-W32": {
-          "positive": 2,
-          "negative": 0
-        },
         "2020-W48": {
-          "positive": 17,
+          "positive": 14,
           "negative": 4
-        },
-        "2021-W30": {
-          "positive": 5,
-          "negative": 1
         },
         "2019-W08": {
           "positive": 1,
           "negative": 0
         },
-        "2021-W31": {
+        "2025-W32": {
           "positive": 2,
+          "negative": 0
+        },
+        "2021-W31": {
+          "positive": 3,
           "negative": 0
         },
         "2023-W25": {
           "positive": 1,
           "negative": 1
         },
+        "2022-W34": {
+          "positive": 0,
+          "negative": 2
+        },
         "2020-W51": {
-          "positive": 1,
+          "positive": 0,
           "negative": 2
         },
         "2022-W15": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2020-W24": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2020-W23": {
-          "positive": 1,
-          "negative": 2
-        },
-        "2020-W21": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2019-W15": {
           "positive": 2,
           "negative": 0
-        },
-        "2019-W33": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2019-W16": {
-          "positive": 2,
-          "negative": 0
-        },
-        "2019-W18": {
-          "positive": 0,
-          "negative": 1
-        },
-        "2021-W41": {
-          "positive": 1,
-          "negative": 1
-        },
-        "2020-W46": {
-          "positive": 2,
-          "negative": 0
-        },
-        "2020-W53": {
-          "positive": 3,
-          "negative": 0
-        },
-        "2020-W40": {
-          "positive": 20,
-          "negative": 3
-        },
-        "2020-W47": {
-          "positive": 4,
-          "negative": 4
-        },
-        "2021-W06": {
-          "positive": 2,
-          "negative": 2
-        },
-        "2020-W42": {
-          "positive": 8,
-          "negative": 0
-        },
-        "2021-W23": {
-          "positive": 6,
-          "negative": 0
-        },
-        "2021-W02": {
-          "positive": 26,
-          "negative": 9
         },
         "2020-W44": {
-          "positive": 3,
+          "positive": 1,
           "negative": 0
         },
         "2024-W11": {
           "positive": 3,
+          "negative": 1
+        },
+        "2021-W06": {
+          "positive": 1,
+          "negative": 1
+        },
+        "2021-W23": {
+          "positive": 3,
           "negative": 0
         },
+        "2020-W42": {
+          "positive": 3,
+          "negative": 0
+        },
+        "2025-W18": {
+          "positive": 1,
+          "negative": 1
+        },
+        "2021-W16": {
+          "positive": 9,
+          "negative": 1
+        },
         "2021-W10": {
-          "positive": 4,
+          "positive": 3,
           "negative": 0
         },
         "2022-W09": {
-          "positive": 1,
+          "positive": 2,
           "negative": 0
         },
-        "2021-W16": {
-          "positive": 8,
-          "negative": 1
+        "2023-W46": {
+          "positive": 7,
+          "negative": 2
         },
         "2024-W42": {
-          "positive": 4,
-          "negative": 0
-        },
-        "2021-W40": {
-          "positive": 1,
+          "positive": 2,
           "negative": 0
         },
         "2022-W08": {
+          "positive": 3,
+          "negative": 4
+        },
+        "2022-W23": {
           "positive": 1,
           "negative": 0
         },
-        "2022-W23": {
+        "2021-W40": {
           "positive": 1,
           "negative": 0
         },
@@ -541886,47 +541727,95 @@
           "positive": 1,
           "negative": 0
         },
-        "2023-W46": {
+        "2021-W12": {
+          "positive": 3,
+          "negative": 0
+        },
+        "2024-W46": {
+          "positive": 1,
+          "negative": 1
+        },
+        "2021-W34": {
           "positive": 1,
           "negative": 0
         },
         "2021-W22": {
+          "positive": 2,
+          "negative": 1
+        },
+        "2021-W18": {
           "positive": 1,
-          "negative": 1
-        },
-        "2023-W12": {
-          "positive": 4,
-          "negative": 1
-        },
-        "2022-W02": {
-          "positive": 3,
           "negative": 0
         },
-        "2021-W03": {
-          "positive": 21,
-          "negative": 3
+        "2024-W36": {
+          "positive": 1,
+          "negative": 0
         },
         "2022-W35": {
           "positive": 1,
           "negative": 0
         },
+        "2022-W02": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2021-W03": {
+          "positive": 18,
+          "negative": 3
+        },
         "2025-W11": {
           "positive": 1,
           "negative": 0
+        },
+        "2025-W02": {
+          "positive": 2,
+          "negative": 0
+        },
+        "2024-W21": {
+          "positive": 4,
+          "negative": 1
         },
         "2022-W50": {
           "positive": 1,
           "negative": 0
         },
-        "2024-W21": {
-          "positive": 3,
-          "negative": 1
+        "2021-W15": {
+          "positive": 2,
+          "negative": 3
         },
-        "2020-W43": {
+        "2021-W08": {
           "positive": 5,
           "negative": 0
         },
-        "2026-W27": {
+        "2021-W21": {
+          "positive": 0,
+          "negative": 3
+        },
+        "2021-W14": {
+          "positive": 6,
+          "negative": 1
+        },
+        "2021-W20": {
+          "positive": 2,
+          "negative": 0
+        },
+        "2021-W41": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2021-W17": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2021-W32": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2021-W04": {
+          "positive": 2,
+          "negative": 2
+        },
+        "2021-W43": {
           "positive": 1,
           "negative": 0
         },
@@ -541934,117 +541823,33 @@
           "positive": 2,
           "negative": 0
         },
-        "2022-W24": {
-          "positive": 2,
-          "negative": 0
-        },
-        "2022-W46": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2021-W01": {
-          "positive": 18,
-          "negative": 5
-        },
-        "2021-W15": {
-          "positive": 3,
-          "negative": 3
-        },
-        "2021-W08": {
-          "positive": 11,
-          "negative": 0
-        },
-        "2021-W14": {
-          "positive": 8,
-          "negative": 1
-        },
-        "2021-W21": {
-          "positive": 0,
-          "negative": 1
-        },
-        "2021-W20": {
-          "positive": 2,
-          "negative": 0
-        },
-        "2021-W43": {
-          "positive": 1,
-          "negative": 0
-        },
         "2022-W05": {
+          "positive": 3,
+          "negative": 4
+        },
+        "2024-W33": {
           "positive": 1,
-          "negative": 0
+          "negative": 2
         },
-        "2022-W06": {
-          "positive": 0,
-          "negative": 1
-        },
-        "2024-W52": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2025-W12": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2025-W29": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2025-W36": {
+        "2023-W31": {
           "positive": 1,
           "negative": 0
         },
         "2023-W43": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2021-W32": {
-          "positive": 2,
-          "negative": 0
-        },
-        "2021-W29": {
-          "positive": 0,
+          "positive": 7,
           "negative": 1
         },
-        "2022-W26": {
-          "positive": 2,
+        "2022-W06": {
+          "positive": 7,
+          "negative": 4
+        },
+        "2021-W37": {
+          "positive": 1,
           "negative": 0
         },
-        "2024-W32": {
+        "2021-W38": {
           "positive": 1,
           "negative": 1
-        },
-        "2021-W09": {
-          "positive": 2,
-          "negative": 0
-        },
-        "2026-W06": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2025-W38": {
-          "positive": 2,
-          "negative": 0
-        },
-        "2024-W46": {
-          "positive": 4,
-          "negative": 0
-        },
-        "2025-W50": {
-          "positive": 2,
-          "negative": 1
-        },
-        "2026-W08": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2025-W45": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2025-W17": {
-          "positive": 2,
-          "negative": 0
         },
         "2022-W20": {
           "positive": 1,
@@ -542054,56 +541859,252 @@
           "positive": 1,
           "negative": 0
         },
-        "2021-W19": {
+        "2021-W33": {
           "positive": 1,
           "negative": 0
         },
-        "2021-W36": {
-          "positive": 0,
-          "negative": 1
+        "2025-W50": {
+          "positive": 1,
+          "negative": 0
         },
-        "2024-W14": {
-          "positive": 14,
-          "negative": 4
+        "2026-W06": {
+          "positive": 1,
+          "negative": 0
         },
-        "2026-W18": {
-          "positive": 0,
-          "negative": 1
-        },
-        "2023-W10": {
+        "2025-W38": {
           "positive": 3,
           "negative": 0
         },
-        "2022-W31": {
+        "2025-W17": {
           "positive": 3,
+          "negative": 0
+        },
+        "2025-W45": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2024-W37": {
+          "positive": 0,
+          "negative": 2
+        },
+        "2024-W07": {
+          "positive": 27,
+          "negative": 3
+        },
+        "2023-W33": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2026-W08": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2024-W17": {
+          "positive": 6,
+          "negative": 1
+        },
+        "2022-W01": {
+          "positive": 1,
+          "negative": 1
+        },
+        "2022-W04": {
+          "positive": 9,
+          "negative": 1
+        },
+        "2022-W07": {
+          "positive": 6,
+          "negative": 6
+        },
+        "2026-W05": {
+          "positive": 2,
+          "negative": 1
+        },
+        "2026-W13": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2024-W34": {
+          "positive": 2,
+          "negative": 0
+        },
+        "2022-W14": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2023-W45": {
+          "positive": 14,
+          "negative": 1
+        },
+        "2023-W49": {
+          "positive": 1,
+          "negative": 2
+        },
+        "2024-W01": {
+          "positive": 4,
+          "negative": 2
+        },
+        "2024-W05": {
+          "positive": 2,
+          "negative": 0
+        },
+        "2024-W28": {
+          "positive": 4,
+          "negative": 0
+        },
+        "2024-W16": {
+          "positive": 11,
+          "negative": 2
+        },
+        "2023-W50": {
+          "positive": 4,
+          "negative": 0
+        },
+        "2023-W47": {
+          "positive": 6,
+          "negative": 5
+        },
+        "2024-W24": {
+          "positive": 2,
+          "negative": 0
+        },
+        "2024-W50": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2025-W14": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2023-W48": {
+          "positive": 5,
+          "negative": 0
+        },
+        "2024-W06": {
+          "positive": 13,
+          "negative": 4
+        },
+        "2024-W04": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2024-W03": {
+          "positive": 2,
+          "negative": 0
+        },
+        "2023-W51": {
+          "positive": 2,
+          "negative": 1
+        },
+        "2024-W25": {
+          "positive": 2,
+          "negative": 0
+        },
+        "2024-W09": {
+          "positive": 11,
+          "negative": 2
+        },
+        "2024-W19": {
+          "positive": 6,
+          "negative": 1
+        },
+        "2025-W22": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2024-W10": {
+          "positive": 5,
+          "negative": 2
+        },
+        "2025-W44": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2025-W43": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2025-W20": {
+          "positive": 2,
+          "negative": 0
+        },
+        "2025-W29": {
+          "positive": 4,
+          "negative": 0
+        },
+        "2024-W02": {
+          "positive": 2,
+          "negative": 0
+        },
+        "2026-W01": {
+          "positive": 2,
+          "negative": 0
+        },
+        "2025-W42": {
+          "positive": 1,
           "negative": 0
         },
         "2025-W48": {
           "positive": 1,
           "negative": 1
         },
-        "2022-W39": {
+        "2024-W12": {
+          "positive": 4,
+          "negative": 1
+        },
+        "2024-W31": {
           "positive": 1,
           "negative": 0
         },
-        "2022-W29": {
-          "positive": 0,
-          "negative": 1
+        "2024-W14": {
+          "positive": 15,
+          "negative": 4
         },
-        "2023-W11": {
-          "positive": 2,
+        "2024-W15": {
+          "positive": 26,
+          "negative": 5
+        },
+        "2024-W08": {
+          "positive": 15,
+          "negative": 3
+        },
+        "2023-W39": {
+          "positive": 6,
           "negative": 2
         },
-        "2023-W06": {
+        "2023-W40": {
+          "positive": 3,
+          "negative": 1
+        },
+        "2023-W41": {
+          "positive": 3,
+          "negative": 1
+        },
+        "2023-W42": {
+          "positive": 6,
+          "negative": 0
+        },
+        "2024-W20": {
+          "positive": 4,
+          "negative": 2
+        },
+        "2024-W26": {
           "positive": 1,
           "negative": 0
         },
-        "2023-W13": {
+        "2023-W44": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2024-W35": {
           "positive": 2,
-          "negative": 1
+          "negative": 0
         },
         "2023-W34": {
           "positive": 1,
+          "negative": 0
+        },
+        "2024-W39": {
+          "positive": 2,
           "negative": 0
         },
         "2023-W28": {
@@ -542114,19 +542115,7 @@
           "positive": 1,
           "negative": 0
         },
-        "2024-W06": {
-          "positive": 9,
-          "negative": 4
-        },
-        "2024-W09": {
-          "positive": 9,
-          "negative": 1
-        },
-        "2024-W20": {
-          "positive": 4,
-          "negative": 1
-        },
-        "2024-W10": {
+        "2024-W23": {
           "positive": 2,
           "negative": 1
         },
@@ -542138,145 +542127,197 @@
           "positive": 0,
           "negative": 1
         },
-        "2024-W16": {
-          "positive": 11,
-          "negative": 1
-        },
-        "2024-W12": {
-          "positive": 4,
-          "negative": 1
+        "2025-W47": {
+          "positive": 1,
+          "negative": 0
         },
         "2025-W19": {
           "positive": 1,
           "negative": 0
         },
-        "2025-W47": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2024-W19": {
-          "positive": 5,
-          "negative": 1
-        },
-        "2025-W02": {
-          "positive": 1,
-          "negative": 1
-        },
-        "2024-W15": {
-          "positive": 26,
-          "negative": 3
-        },
-        "2025-W20": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2024-W27": {
+        "2024-W40": {
           "positive": 2,
           "negative": 0
-        },
-        "2026-W26": {
-          "positive": 2,
-          "negative": 0
-        },
-        "2026-W19": {
-          "positive": 2,
-          "negative": 0
-        },
-        "2024-W49": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2024-W17": {
-          "positive": 5,
-          "negative": 1
         },
         "2024-W22": {
           "positive": 2,
+          "negative": 0
+        },
+        "2024-W29": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2024-W48": {
+          "positive": 1,
+          "negative": 0
+        },
+        "2024-W43": {
+          "positive": 2,
+          "negative": 1
+        },
+        "2024-W27": {
+          "positive": 1,
           "negative": 0
         },
         "2026-W12": {
           "positive": 1,
           "negative": 0
         },
-        "2026-W01": {
-          "positive": 5,
-          "negative": 0
-        },
-        "2024-W18": {
-          "positive": 3,
-          "negative": 0
-        },
-        "2024-W28": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2024-W33": {
-          "positive": 1,
-          "negative": 0
-        },
-        "2024-W24": {
-          "positive": 1,
-          "negative": 0
-        },
         "2025-W41": {
-          "positive": 2,
-          "negative": 1
+          "positive": 1,
+          "negative": 0
         },
         "2025-W33": {
           "positive": 1,
           "negative": 0
         },
-        "2024-W47": {
-          "positive": 3,
+        "2024-W18": {
+          "positive": 4,
           "negative": 0
         },
-        "2026-W33": {
-          "positive": 4,
+        "2024-W32": {
+          "positive": 0,
           "negative": 1
         },
-        "2024-W50": {
+        "2024-W47": {
           "positive": 1,
           "negative": 0
         },
-        "2024-W51": {
-          "positive": 1,
-          "negative": 0
+        "2026-W37": {
+          "positive": 43,
+          "negative": 14
         },
-        "2026-W03": {
+        "2024-W30": {
           "positive": 1,
+          "negative": 2
+        },
+        "2026-W38": {
+          "positive": 9,
+          "negative": 11
+        },
+        "2026-W23": {
+          "positive": 3,
           "negative": 0
         },
         "2026-W25": {
           "positive": 1,
           "negative": 0
         },
-        "2025-W42": {
-          "positive": 2,
+        "2026-W39": {
+          "positive": 7,
+          "negative": 3
+        },
+        "2026-W40": {
+          "positive": 5,
           "negative": 2
         },
-        "2026-W13": {
-          "positive": 0,
-          "negative": 2
-        },
-        "2026-W10": {
+        "2026-W44": {
           "positive": 1,
+          "negative": 3
+        },
+        "2026-W31": {
+          "positive": 2,
           "negative": 0
         },
-        "2025-W01": {
+        "2026-W29": {
+          "positive": 7,
+          "negative": 4
+        },
+        "2026-W48": {
+          "positive": 3,
+          "negative": 0
+        },
+        "2026-W26": {
+          "positive": 0,
+          "negative": 1
+        },
+        "2026-W41": {
+          "positive": 8,
+          "negative": 2
+        },
+        "2026-W45": {
           "positive": 2,
           "negative": 1
         },
-        "2026-W11": {
+        "2025-W25": {
+          "positive": 15,
+          "negative": 3
+        },
+        "2025-W26": {
+          "positive": 6,
+          "negative": 3
+        },
+        "2025-W27": {
+          "positive": 19,
+          "negative": 12
+        },
+        "2025-W30": {
+          "positive": 0,
+          "negative": 2
+        },
+        "2025-W28": {
+          "positive": 2,
+          "negative": 1
+        },
+        "2026-W46": {
+          "positive": 2,
+          "negative": 0
+        },
+        "2026-W36": {
+          "positive": 58,
+          "negative": 8
+        },
+        "2026-W28": {
+          "positive": 17,
+          "negative": 3
+        },
+        "2026-W27": {
+          "positive": 1,
+          "negative": 1
+        },
+        "2026-W33": {
+          "positive": 26,
+          "negative": 19
+        },
+        "2026-W34": {
+          "positive": 10,
+          "negative": 0
+        },
+        "2026-W35": {
+          "positive": 4,
+          "negative": 1
+        },
+        "2026-W30": {
+          "positive": 3,
+          "negative": 1
+        },
+        "2026-W22": {
           "positive": 1,
           "negative": 0
         },
-        "2026-W15": {
+        "2026-W43": {
+          "positive": 2,
+          "negative": 0
+        },
+        "2026-W50": {
           "positive": 1,
           "negative": 0
+        },
+        "2026-W42": {
+          "positive": 5,
+          "negative": 1
+        },
+        "2026-W32": {
+          "positive": 3,
+          "negative": 0
+        },
+        "2026-W47": {
+          "positive": 0,
+          "negative": 2
         }
       },
-      "source_file": "갈소원.json",
-      "date_basis_status": "legacy_general_comment_weeks"
+      "source_file": "20157232.json",
+      "date_basis_status": "declared"
     },
     {
       "id": "20179942",
