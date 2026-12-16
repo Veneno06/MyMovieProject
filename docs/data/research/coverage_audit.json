@@ -237,17 +237,17 @@
     },
     "2017": {
       "movies": 1769,
-      "before_positive": 262,
-      "after_positive": 262,
+      "before_positive": 263,
+      "after_positive": 263,
       "recovered_movie_ids": [],
       "korean_movies": 496,
-      "korean_before_positive": 79,
-      "korean_after_positive": 79,
+      "korean_before_positive": 80,
+      "korean_after_positive": 80,
       "korean_recovered_movie_ids": []
     },
     "2018": {
       "movies": 1873,
-      "before_positive": 216,
+      "before_positive": 217,
       "after_positive": 254,
       "recovered_movie_ids": [
         "20170658",
@@ -260,7 +260,6 @@
         "20173662",
         "20173734",
         "20173865",
-        "20173962",
         "20174369",
         "20174981",
         "20175221",
@@ -290,7 +289,7 @@
         "20179383"
       ],
       "korean_movies": 661,
-      "korean_before_positive": 53,
+      "korean_before_positive": 54,
       "korean_after_positive": 83,
       "korean_recovered_movie_ids": [
         "20170658",
@@ -302,7 +301,6 @@
         "20173202",
         "20173734",
         "20173865",
-        "20173962",
         "20174369",
         "20174981",
         "20175527",
@@ -327,8 +325,8 @@
     },
     "2019": {
       "movies": 1951,
-      "before_positive": 202,
-      "after_positive": 261,
+      "before_positive": 204,
+      "after_positive": 262,
       "recovered_movie_ids": [
         "20174169",
         "20175407",
@@ -381,7 +379,6 @@
         "20186324",
         "20186651",
         "20187322",
-        "20187981",
         "20188144",
         "20188393",
         "20188404",
@@ -391,8 +388,8 @@
         "20189077"
       ],
       "korean_movies": 697,
-      "korean_before_positive": 39,
-      "korean_after_positive": 92,
+      "korean_before_positive": 41,
+      "korean_after_positive": 93,
       "korean_recovered_movie_ids": [
         "20174169",
         "20175407",
@@ -440,7 +437,6 @@
         "20186324",
         "20186651",
         "20187322",
-        "20187981",
         "20188144",
         "20188393",
         "20188404",
@@ -451,8 +447,8 @@
     },
     "2020": {
       "movies": 1900,
-      "before_positive": 246,
-      "after_positive": 258,
+      "before_positive": 247,
+      "after_positive": 259,
       "recovered_movie_ids": [
         "20080850",
         "20178401",
@@ -468,8 +464,8 @@
         "20188364"
       ],
       "korean_movies": 783,
-      "korean_before_positive": 66,
-      "korean_after_positive": 75,
+      "korean_before_positive": 67,
+      "korean_after_positive": 76,
       "korean_recovered_movie_ids": [
         "20178401",
         "20180962",
@@ -484,43 +480,32 @@
     },
     "2021": {
       "movies": 1860,
-      "before_positive": 225,
-      "after_positive": 264,
+      "before_positive": 271,
+      "after_positive": 299,
       "recovered_movie_ids": [
         "20021031",
-        "20181118",
         "20183003",
         "20200295",
-        "20200302",
         "20200311",
         "20200364",
         "20200416",
         "20200472",
-        "20200474",
         "20200524",
         "20201464",
         "20201648",
         "20201692",
-        "20201876",
         "20202185",
         "20202263",
         "20202289",
         "20202394",
-        "20202433",
         "20202462",
-        "20203286",
-        "20204117",
         "20204394",
         "20204504",
         "20204506",
         "20204628",
         "20205200",
-        "20205986",
         "20207384",
-        "20207582",
         "20208616",
-        "20209138",
-        "20209143",
         "20209206",
         "20209515",
         "20209518",
@@ -528,28 +513,18 @@
         "20209926"
       ],
       "korean_movies": 818,
-      "korean_before_positive": 60,
-      "korean_after_positive": 83,
+      "korean_before_positive": 105,
+      "korean_after_positive": 118,
       "korean_recovered_movie_ids": [
-        "20181118",
         "20183003",
         "20200295",
-        "20200302",
         "20200311",
         "20200364",
-        "20200474",
         "20200524",
         "20201464",
         "20201692",
-        "20201876",
         "20202185",
-        "20203286",
-        "20204117",
-        "20205986",
-        "20207582",
         "20208616",
-        "20209138",
-        "20209143",
         "20209206",
         "20209515",
         "20209627",
@@ -558,12 +533,11 @@
     },
     "2022": {
       "movies": 1774,
-      "before_positive": 219,
-      "after_positive": 241,
+      "before_positive": 223,
+      "after_positive": 242,
       "recovered_movie_ids": [
         "20176068",
         "20178501",
-        "20188441",
         "20200155",
         "20200523",
         "20200768",
@@ -577,19 +551,16 @@
         "20208101",
         "20208446",
         "20208721",
-        "20209269",
         "20209273",
-        "20209297",
         "20209343",
         "20209348",
         "20209654"
       ],
       "korean_movies": 772,
-      "korean_before_positive": 84,
-      "korean_after_positive": 104,
+      "korean_before_positive": 88,
+      "korean_after_positive": 105,
       "korean_recovered_movie_ids": [
         "20178501",
-        "20188441",
         "20200155",
         "20200523",
         "20200768",
@@ -602,9 +573,7 @@
         "20208101",
         "20208446",
         "20208721",
-        "20209269",
         "20209273",
-        "20209297",
         "20209343",
         "20209348",
         "20209654"
@@ -612,8 +581,8 @@
     },
     "2023": {
       "movies": 1546,
-      "before_positive": 173,
-      "after_positive": 232,
+      "before_positive": 176,
+      "after_positive": 234,
       "recovered_movie_ids": [
         "20081375",
         "20190324",
@@ -634,7 +603,6 @@
         "20210544",
         "20210846",
         "20210868",
-        "20211540",
         "20212667",
         "20212866",
         "20214823",
@@ -676,8 +644,8 @@
         "20229518"
       ],
       "korean_movies": 665,
-      "korean_before_positive": 39,
-      "korean_after_positive": 86,
+      "korean_before_positive": 42,
+      "korean_after_positive": 88,
       "korean_recovered_movie_ids": [
         "20190324",
         "20190808",
@@ -695,7 +663,6 @@
         "20204264",
         "20208962",
         "20210544",
-        "20211540",
         "20212667",
         "20212866",
         "20214823",
@@ -256389,7 +256356,7 @@
       ],
       "fields": {
         "actors": "2017/20173962.json",
-        "audiAcc": "2018/20173962.json",
+        "audiAcc": "2017/20173962.json",
         "audits": "2017/20173962.json",
         "companys": "2017/20173962.json",
         "directors": "2017/20173962.json",
@@ -265446,6 +265413,7 @@
       ],
       "fields": {
         "actors": "2017/20176006.json",
+        "audiAcc": "2017/20176006.json",
         "audits": "2017/20176006.json",
         "companys": "2017/20176006.json",
         "directors": "2017/20176006.json",
@@ -278457,6 +278425,7 @@
       ],
       "fields": {
         "actors": "2017/20178941.json",
+        "audiAcc": "2017/20178941.json",
         "audits": "2017/20178941.json",
         "companys": "2017/20178941.json",
         "directors": "2017/20178941.json",
@@ -288047,7 +288016,7 @@
       ],
       "fields": {
         "actors": "2018/20181118.json",
-        "audiAcc": "2021/20181118.json",
+        "audiAcc": "2018/20181118.json",
         "audits": "2018/20181118.json",
         "companys": "2018/20181118.json",
         "directors": "2018/20181118.json",
@@ -300796,6 +300765,7 @@
       ],
       "fields": {
         "actors": "2018/20183358.json",
+        "audiAcc": "2018/20183358.json",
         "audits": "2018/20183358.json",
         "companys": "2018/20183358.json",
         "directors": "2018/20183358.json",
@@ -303493,7 +303463,7 @@
       ],
       "fields": {
         "actors": "2018/20183772.json",
-        "audiAcc": "2021/20183772.json",
+        "audiAcc": "2018/20183772.json",
         "audits": "2018/20183772.json",
         "companys": "2018/20183772.json",
         "directors": "2018/20183772.json",
@@ -303768,16 +303738,6 @@
                 "peopleCd": "20175720"
               }
             ]
-          }
-        ],
-        "audiAcc": [
-          {
-            "source": "2018/20183772.json",
-            "value": 110971
-          },
-          {
-            "source": "2021/20183772.json",
-            "value": 124835
           }
         ],
         "directors": [
@@ -320452,7 +320412,7 @@
       ],
       "fields": {
         "actors": "2018/20187981.json",
-        "audiAcc": "2019/20187981.json",
+        "audiAcc": "2018/20187981.json",
         "audits": "2018/20187981.json",
         "companys": "2018/20187981.json",
         "directors": "2018/20187981.json",
@@ -321830,7 +321790,7 @@
       ],
       "fields": {
         "actors": "2018/20188441.json",
-        "audiAcc": "2022/20188441.json",
+        "audiAcc": "2018/20188441.json",
         "audits": "2018/20188441.json",
         "companys": "2018/20188441.json",
         "directors": "2018/20188441.json",
@@ -324685,6 +324645,7 @@
       ],
       "fields": {
         "actors": "2018/20189638.json",
+        "audiAcc": "2018/20189638.json",
         "audits": "2018/20189638.json",
         "companys": "2018/20189638.json",
         "directors": "2018/20189638.json",
@@ -335278,6 +335239,7 @@
       ],
       "fields": {
         "actors": "2019/20191282.json",
+        "audiAcc": "2019/20191282.json",
         "audits": "2019/20191282.json",
         "companys": "2019/20191282.json",
         "directors": "2019/20191282.json",
@@ -342608,6 +342570,7 @@
       ],
       "fields": {
         "actors": "2019/20192599.json",
+        "audiAcc": "2019/20192599.json",
         "audits": "2019/20192599.json",
         "companys": "2019/20192599.json",
         "directors": "2019/20192599.json",
@@ -356348,6 +356311,7 @@
       ],
       "fields": {
         "actors": "2019/20195959.json",
+        "audiAcc": "2019/20195959.json",
         "audits": "2019/20195959.json",
         "companys": "2019/20195959.json",
         "directors": "2019/20195959.json",
@@ -378378,7 +378342,7 @@
       ],
       "fields": {
         "actors": "2020/20200302.json",
-        "audiAcc": "2021/20200302.json",
+        "audiAcc": "2020/20200302.json",
         "audits": "2020/20200302.json",
         "companys": "2020/20200302.json",
         "directors": "2020/20200302.json",
@@ -378923,7 +378887,7 @@
       ],
       "fields": {
         "actors": "2020/20200474.json",
-        "audiAcc": "2021/20200474.json",
+        "audiAcc": "2020/20200474.json",
         "audits": "2020/20200474.json",
         "companys": "2020/20200474.json",
         "directors": "2020/20200474.json",
@@ -383414,6 +383378,7 @@
       ],
       "fields": {
         "actors": "2020/20201815.json",
+        "audiAcc": "2020/20201815.json",
         "audits": "2020/20201815.json",
         "companys": "2020/20201815.json",
         "directors": "2020/20201815.json",
@@ -384285,7 +384250,7 @@
       ],
       "fields": {
         "actors": "2020/20201876.json",
-        "audiAcc": "2021/20201876.json",
+        "audiAcc": "2020/20201876.json",
         "audits": "2020/20201876.json",
         "companys": "2020/20201876.json",
         "directors": "2020/20201876.json",
@@ -386398,7 +386363,7 @@
       ],
       "fields": {
         "actors": "2020/20202433.json",
-        "audiAcc": "2021/20202433.json",
+        "audiAcc": "2020/20202433.json",
         "audits": "2020/20202433.json",
         "companys": "2020/20202433.json",
         "genres": "2020/20202433.json",
@@ -390738,7 +390703,7 @@
       ],
       "fields": {
         "actors": "2020/20203286.json",
-        "audiAcc": "2021/20203286.json",
+        "audiAcc": "2020/20203286.json",
         "audits": "2020/20203286.json",
         "companys": "2020/20203286.json",
         "directors": "2020/20203286.json",
@@ -392222,7 +392187,7 @@
         "2021/20203824.json"
       ],
       "fields": {
-        "audiAcc": "2021/20203824.json",
+        "audiAcc": "2020/20203824.json",
         "audits": "2020/20203824.json",
         "companys": "2020/20203824.json",
         "directors": "2020/20203824.json",
@@ -392239,18 +392204,7 @@
         "staffs": "2020/20203824.json",
         "typeNm": "2020/20203824.json"
       },
-      "conflicts": {
-        "audiAcc": [
-          {
-            "source": "2020/20203824.json",
-            "value": 23697
-          },
-          {
-            "source": "2021/20203824.json",
-            "value": 24514
-          }
-        ]
-      }
+      "conflicts": {}
     },
     "20203825": {
       "sources": [
@@ -393733,7 +393687,7 @@
       ],
       "fields": {
         "actors": "2020/20204117.json",
-        "audiAcc": "2021/20204117.json",
+        "audiAcc": "2020/20204117.json",
         "audits": "2020/20204117.json",
         "companys": "2020/20204117.json",
         "directors": "2020/20204117.json",
@@ -396166,6 +396120,7 @@
       ],
       "fields": {
         "actors": "2020/20204388.json",
+        "audiAcc": "2020/20204388.json",
         "audits": "2020/20204388.json",
         "companys": "2020/20204388.json",
         "directors": "2020/20204388.json",
@@ -403053,7 +403008,7 @@
       ],
       "fields": {
         "actors": "2020/20205986.json",
-        "audiAcc": "2021/20205986.json",
+        "audiAcc": "2020/20205986.json",
         "audits": "2020/20205986.json",
         "companys": "2020/20205986.json",
         "directors": "2020/20205986.json",
@@ -405641,6 +405596,7 @@
       ],
       "fields": {
         "actors": "2020/20206464.json",
+        "audiAcc": "2020/20206464.json",
         "audits": "2020/20206464.json",
         "companys": "2020/20206464.json",
         "directors": "2020/20206464.json",
@@ -410483,6 +410439,7 @@
       ],
       "fields": {
         "actors": "2020/20207568.json",
+        "audiAcc": "2020/20207568.json",
         "audits": "2020/20207568.json",
         "companys": "2020/20207568.json",
         "directors": "2020/20207568.json",
@@ -411001,6 +410958,7 @@
       ],
       "fields": {
         "actors": "2020/20207569.json",
+        "audiAcc": "2020/20207569.json",
         "audits": "2020/20207569.json",
         "companys": "2020/20207569.json",
         "directors": "2020/20207569.json",
@@ -411026,7 +410984,7 @@
       ],
       "fields": {
         "actors": "2020/20207582.json",
-        "audiAcc": "2021/20207582.json",
+        "audiAcc": "2020/20207582.json",
         "audits": "2020/20207582.json",
         "companys": "2020/20207582.json",
         "directors": "2020/20207582.json",
@@ -421969,6 +421927,7 @@
       ],
       "fields": {
         "actors": "2020/20209137.json",
+        "audiAcc": "2020/20209137.json",
         "audits": "2020/20209137.json",
         "companys": "2020/20209137.json",
         "directors": "2020/20209137.json",
@@ -421994,7 +421953,7 @@
       ],
       "fields": {
         "actors": "2020/20209138.json",
-        "audiAcc": "2021/20209138.json",
+        "audiAcc": "2020/20209138.json",
         "audits": "2020/20209138.json",
         "companys": "2020/20209138.json",
         "directors": "2020/20209138.json",
@@ -422020,7 +421979,7 @@
       ],
       "fields": {
         "actors": "2020/20209143.json",
-        "audiAcc": "2021/20209143.json",
+        "audiAcc": "2020/20209143.json",
         "audits": "2020/20209143.json",
         "companys": "2020/20209143.json",
         "directors": "2020/20209143.json",
@@ -422375,6 +422334,7 @@
       ],
       "fields": {
         "actors": "2020/20209182.json",
+        "audiAcc": "2020/20209182.json",
         "audits": "2020/20209182.json",
         "companys": "2020/20209182.json",
         "directors": "2020/20209182.json",
@@ -422421,6 +422381,7 @@
       ],
       "fields": {
         "actors": "2020/20209184.json",
+        "audiAcc": "2020/20209184.json",
         "audits": "2020/20209184.json",
         "companys": "2020/20209184.json",
         "directors": "2020/20209184.json",
@@ -422886,7 +422847,7 @@
       ],
       "fields": {
         "actors": "2020/20209269.json",
-        "audiAcc": "2022/20209269.json",
+        "audiAcc": "2020/20209269.json",
         "audits": "2020/20209269.json",
         "companys": "2020/20209269.json",
         "directors": "2020/20209269.json",
@@ -423028,6 +422989,7 @@
       ],
       "fields": {
         "actors": "2020/20209295.json",
+        "audiAcc": "2020/20209295.json",
         "audits": "2020/20209295.json",
         "companys": "2020/20209295.json",
         "directors": "2020/20209295.json",
@@ -423138,7 +423100,7 @@
       ],
       "fields": {
         "actors": "2020/20209297.json",
-        "audiAcc": "2022/20209297.json",
+        "audiAcc": "2020/20209297.json",
         "audits": "2020/20209297.json",
         "companys": "2020/20209297.json",
         "directors": "2020/20209297.json",
@@ -423188,6 +423150,7 @@
       ],
       "fields": {
         "actors": "2020/20209299.json",
+        "audiAcc": "2020/20209299.json",
         "audits": "2020/20209299.json",
         "companys": "2020/20209299.json",
         "directors": "2020/20209299.json",
@@ -428211,6 +428174,7 @@
       ],
       "fields": {
         "actors": "2021/20210243.json",
+        "audiAcc": "2021/20210243.json",
         "audits": "2021/20210243.json",
         "companys": "2021/20210243.json",
         "directors": "2021/20210243.json",
@@ -428993,6 +428957,7 @@
       ],
       "fields": {
         "actors": "2021/20210388.json",
+        "audiAcc": "2021/20210388.json",
         "audits": "2021/20210388.json",
         "companys": "2021/20210388.json",
         "directors": "2021/20210388.json",
@@ -432546,6 +432511,7 @@
       ],
       "fields": {
         "actors": "2021/20211026.json",
+        "audiAcc": "2021/20211026.json",
         "audits": "2021/20211026.json",
         "companys": "2021/20211026.json",
         "directors": "2021/20211026.json",
@@ -433010,6 +432976,7 @@
       ],
       "fields": {
         "actors": "2021/20211101.json",
+        "audiAcc": "2021/20211101.json",
         "audits": "2021/20211101.json",
         "companys": "2021/20211101.json",
         "directors": "2021/20211101.json",
@@ -435475,6 +435442,7 @@
       ],
       "fields": {
         "actors": "2021/20211487.json",
+        "audiAcc": "2021/20211487.json",
         "audits": "2021/20211487.json",
         "companys": "2021/20211487.json",
         "directors": "2021/20211487.json",
@@ -435520,6 +435488,7 @@
       ],
       "fields": {
         "actors": "2021/20211504.json",
+        "audiAcc": "2021/20211504.json",
         "audits": "2021/20211504.json",
         "companys": "2021/20211504.json",
         "directors": "2021/20211504.json",
@@ -436008,6 +435977,7 @@
       ],
       "fields": {
         "actors": "2021/20211539.json",
+        "audiAcc": "2021/20211539.json",
         "audits": "2021/20211539.json",
         "companys": "2021/20211539.json",
         "directors": "2021/20211539.json",
@@ -436033,7 +436003,7 @@
       ],
       "fields": {
         "actors": "2021/20211540.json",
-        "audiAcc": "2023/20211540.json",
+        "audiAcc": "2021/20211540.json",
         "audits": "2021/20211540.json",
         "companys": "2021/20211540.json",
         "directors": "2021/20211540.json",
@@ -436429,6 +436399,7 @@
       ],
       "fields": {
         "actors": "2021/20211549.json",
+        "audiAcc": "2021/20211549.json",
         "audits": "2021/20211549.json",
         "companys": "2021/20211549.json",
         "directors": "2021/20211549.json",
@@ -436654,6 +436625,7 @@
       ],
       "fields": {
         "actors": "2021/20211581.json",
+        "audiAcc": "2021/20211581.json",
         "audits": "2021/20211581.json",
         "companys": "2021/20211581.json",
         "directors": "2021/20211581.json",
@@ -437059,6 +437031,7 @@
         "2021/20211761.json"
       ],
       "fields": {
+        "audiAcc": "2021/20211761.json",
         "audits": "2021/20211761.json",
         "companys": "2021/20211761.json",
         "directors": "2021/20211761.json",
@@ -437445,6 +437418,7 @@
       ],
       "fields": {
         "actors": "2021/20211923.json",
+        "audiAcc": "2021/20211923.json",
         "audits": "2021/20211923.json",
         "companys": "2021/20211923.json",
         "directors": "2021/20211923.json",
@@ -437698,6 +437672,7 @@
       ],
       "fields": {
         "actors": "2021/20211945.json",
+        "audiAcc": "2021/20211945.json",
         "audits": "2021/20211945.json",
         "companys": "2021/20211945.json",
         "directors": "2021/20211945.json",
@@ -438054,6 +438029,7 @@
       ],
       "fields": {
         "actors": "2021/20211972.json",
+        "audiAcc": "2021/20211972.json",
         "audits": "2021/20211972.json",
         "companys": "2021/20211972.json",
         "directors": "2021/20211972.json",
@@ -438712,6 +438688,7 @@
         "2021/20212162.json"
       ],
       "fields": {
+        "audiAcc": "2021/20212162.json",
         "audits": "2021/20212162.json",
         "companys": "2021/20212162.json",
         "directors": "2021/20212162.json",
@@ -438798,6 +438775,7 @@
       ],
       "fields": {
         "actors": "2021/20212175.json",
+        "audiAcc": "2021/20212175.json",
         "audits": "2021/20212175.json",
         "companys": "2021/20212175.json",
         "directors": "2021/20212175.json",
@@ -439067,6 +439045,7 @@
       ],
       "fields": {
         "actors": "2021/20212281.json",
+        "audiAcc": "2021/20212281.json",
         "audits": "2021/20212281.json",
         "companys": "2021/20212281.json",
         "directors": "2021/20212281.json",
@@ -440438,6 +440417,7 @@
         "2021/20212476.json"
       ],
       "fields": {
+        "audiAcc": "2021/20212476.json",
         "audits": "2021/20212476.json",
         "companys": "2021/20212476.json",
         "directors": "2021/20212476.json",
@@ -440483,6 +440463,7 @@
         "2021/20212485.json"
       ],
       "fields": {
+        "audiAcc": "2021/20212485.json",
         "audits": "2021/20212485.json",
         "companys": "2021/20212485.json",
         "directors": "2021/20212485.json",
@@ -440680,6 +440661,7 @@
         "2021/20212662.json"
       ],
       "fields": {
+        "audiAcc": "2021/20212662.json",
         "audits": "2021/20212662.json",
         "companys": "2021/20212662.json",
         "directors": "2021/20212662.json",
@@ -441101,6 +441083,7 @@
       ],
       "fields": {
         "actors": "2021/20212705.json",
+        "audiAcc": "2021/20212705.json",
         "audits": "2021/20212705.json",
         "companys": "2021/20212705.json",
         "directors": "2021/20212705.json",
@@ -442610,6 +442593,7 @@
         "2021/20212943.json"
       ],
       "fields": {
+        "audiAcc": "2021/20212943.json",
         "audits": "2021/20212943.json",
         "companys": "2021/20212943.json",
         "directors": "2021/20212943.json",
@@ -442657,6 +442641,7 @@
         "2021/20212953.json"
       ],
       "fields": {
+        "audiAcc": "2021/20212953.json",
         "audits": "2021/20212953.json",
         "companys": "2021/20212953.json",
         "directors": "2021/20212953.json",
@@ -459944,6 +459929,7 @@
       ],
       "fields": {
         "actors": "2021/20218258.json",
+        "audiAcc": "2021/20218258.json",
         "audits": "2021/20218258.json",
         "companys": "2021/20218258.json",
         "directors": "2021/20218258.json",
@@ -465144,6 +465130,7 @@
       ],
       "fields": {
         "actors": "2021/20219107.json",
+        "audiAcc": "2021/20219107.json",
         "audits": "2021/20219107.json",
         "companys": "2021/20219107.json",
         "directors": "2021/20219107.json",
