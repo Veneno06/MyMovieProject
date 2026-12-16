@@ -9,7 +9,12 @@ on:
         required: true
         default: '365'
       domestic_split:
-        description: '한국 다양성·상업 일별 순위도 추가 조회 (날짜당 총 3회, 재시도 제외)'
+        description: '한국 다양성·상업 일별 순위도 추가 조회 (날짜당 최대 3회, 재시도 제외)'
+        required: false
+        type: boolean
+        default: false
+      refresh:
+        description: '저장된 날짜·순위도 강제 재조회 (정정 확인 시에만 체크)'
         required: false
         type: boolean
         default: false
@@ -22,6 +27,10 @@ on:
   # 매일 한국 시간 오전 11시 (UTC 02:00)에 실행
   schedule:
     - cron: '0 2 * * *'
+
+concurrency:
+  group: backfill-boxoffice-history
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -47,6 +56,7 @@ jobs:
       - name: Run BoxOffice Backfill
         env:
           EVENT_NAME: ${{ github.event_name }}
+          REFRESH: ${{ inputs.refresh }}
           START_DT: ${{ inputs.start_date }}
           DAYS: ${{ inputs.days }}
           DOMESTIC_SPLIT: ${{ inputs.domestic_split }}
@@ -64,6 +74,7 @@ jobs:
             args=(--days "$DAYS")
             if [[ -n "$START_DT" ]]; then args+=(--start-date "$START_DT"); fi
             if [[ "$DOMESTIC_SPLIT" == "true" ]]; then args+=(--domestic-split); fi
+            if [[ "$REFRESH" == "true" ]]; then args+=(--refresh); fi
             python scripts/backfill_boxoffice.py "${args[@]}"
           fi
 
@@ -81,12 +92,16 @@ jobs:
           git config --global user.name "GitHub Actions"
           git config --global user.email "actions@github.com"
           
+          if compgen -G 'data-cache/daily-boxoffice/*.json' > /dev/null; then
+            git add data-cache/daily-boxoffice/*.json
+          fi
           git add docs/data/movies/
           git add docs/data/people/
           git add docs/data/search_index.json
           git add docs/data/research/coverage_audit.json
           
-          git commit -m "Auto update: BoxOffice & People Stats" || echo "No changes"
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Auto update: BoxOffice & People Stats"
           
           git pull --rebase origin main
           git push
