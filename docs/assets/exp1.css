@@ -133,3 +133,25 @@
 .exp1 .overview-bars .both{background:#6d5bb7;}
 .exp1 .overview-bars .unknown,.exp1 .overview-bars .no_hit,.exp1 .overview-bars .flat{background:#7c8b9c;}
 @media(max-width:650px){.exp1 .overview-bar-row{grid-template-columns:minmax(80px,1fr) 125px;gap:6px}.exp1 .overview-bar-row>span:first-child{grid-column:1/-1}.exp1 .overview-bars{padding:12px;}}
+
+/* W_market simple · actor history and paired comparisons */
+.exp1 .rv {min-width:0}
+.exp1 .rv h4 {margin:15px 0 5px}
+.exp1 .rv-key,.exp1 .rv-labels {display:flex;gap:12px;flex-wrap:wrap;font-size:.81rem;color:#53637b;margin:8px 0}
+.exp1 .rv-key b:first-child {color:#08796f}
+.exp1 .rv-key b:nth-child(2) {color:#af4513}
+.exp1 .rv-track {display:flex;align-items:stretch;overflow-x:auto;height:106px;background:repeating-linear-gradient(to top,#e6edf5 0 1px,transparent 1px 25%);border-bottom:1px solid #cad6e4}
+.exp1 .rv-column {display:flex;align-items:flex-end;justify-content:center;flex:1 0 9px;border:0;padding:4px 1px 0;background:transparent;cursor:pointer;border-radius:0;min-width:9px}
+.exp1 .rv-column:hover,.exp1 .rv-column[aria-pressed=true],.exp1 .rv-column:focus-visible {background:#dbeafe;box-shadow:inset 0 0 0 1px #255abb}
+.exp1 .rv-column i {width:100%;max-width:38px;border-radius:3px 3px 0 0}
+.exp1 .rv-labels {justify-content:space-between}
+.exp1 .rv-pos {background:#0b8579}
+.exp1 .rv-neg {background:#c65424}
+.exp1 .rv-gray {background:#8998ae}
+.exp1 .rv-blue {background:#315dc2}
+.exp1 .rv .scroller {max-height:215px}
+.exp1 .rv th {position:sticky;top:0;background:#f4f7fb;white-space:nowrap}
+.exp1 .rv td {min-width:85px;word-break:keep-all}
+.exp1 .rv-meter {min-width:75px;font-weight:600}
+.exp1 .rv-meter div {background:#e7edf5;margin-top:4px;border-radius:5px;overflow:hidden}
+.exp1 .rv-meter i {display:block;height:6px}
