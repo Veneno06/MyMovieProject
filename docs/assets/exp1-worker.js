@@ -23,7 +23,7 @@ function sendReady(request) {
 self.onmessage = async ({data}) => {
   try {
     if (data.type === 'init') {
-      importScripts('exp1-patterns.js?v=20261211-overview','exp1-model.js?v=20261211-patterns');
+      importScripts('exp1-patterns.js?v=20261218a','exp1-model.js?v=20261211-patterns');
       index = await readJSON('search_index.json');
       registry = {events: []};
       self.postMessage({type: 'progress', message: '전체 배우의 지표와 인접 구간을 계산중…'});
