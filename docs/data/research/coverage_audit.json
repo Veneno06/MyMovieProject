@@ -108,62 +108,62 @@
     },
     "2006": {
       "movies": 369,
-      "before_positive": 198,
-      "after_positive": 198,
+      "before_positive": 204,
+      "after_positive": 204,
       "recovered_movie_ids": [],
       "korean_movies": 118,
-      "korean_before_positive": 87,
-      "korean_after_positive": 87,
+      "korean_before_positive": 93,
+      "korean_after_positive": 93,
       "korean_recovered_movie_ids": []
     },
     "2007": {
       "movies": 545,
-      "before_positive": 202,
-      "after_positive": 202,
+      "before_positive": 205,
+      "after_positive": 205,
       "recovered_movie_ids": [],
       "korean_movies": 140,
-      "korean_before_positive": 79,
-      "korean_after_positive": 79,
-      "korean_recovered_movie_ids": []
-    },
-    "2008": {
-      "movies": 844,
-      "before_positive": 214,
-      "after_positive": 214,
-      "recovered_movie_ids": [],
-      "korean_movies": 161,
-      "korean_before_positive": 69,
-      "korean_after_positive": 69,
-      "korean_recovered_movie_ids": []
-    },
-    "2009": {
-      "movies": 426,
-      "before_positive": 210,
-      "after_positive": 210,
-      "recovered_movie_ids": [],
-      "korean_movies": 127,
-      "korean_before_positive": 69,
-      "korean_after_positive": 69,
-      "korean_recovered_movie_ids": []
-    },
-    "2010": {
-      "movies": 594,
-      "before_positive": 213,
-      "after_positive": 213,
-      "recovered_movie_ids": [],
-      "korean_movies": 157,
       "korean_before_positive": 82,
       "korean_after_positive": 82,
       "korean_recovered_movie_ids": []
     },
+    "2008": {
+      "movies": 844,
+      "before_positive": 232,
+      "after_positive": 232,
+      "recovered_movie_ids": [],
+      "korean_movies": 161,
+      "korean_before_positive": 87,
+      "korean_after_positive": 87,
+      "korean_recovered_movie_ids": []
+    },
+    "2009": {
+      "movies": 426,
+      "before_positive": 261,
+      "after_positive": 261,
+      "recovered_movie_ids": [],
+      "korean_movies": 127,
+      "korean_before_positive": 120,
+      "korean_after_positive": 120,
+      "korean_recovered_movie_ids": []
+    },
+    "2010": {
+      "movies": 594,
+      "before_positive": 273,
+      "after_positive": 273,
+      "recovered_movie_ids": [],
+      "korean_movies": 157,
+      "korean_before_positive": 142,
+      "korean_after_positive": 142,
+      "korean_recovered_movie_ids": []
+    },
     "2011": {
       "movies": 494,
-      "before_positive": 215,
-      "after_positive": 215,
+      "before_positive": 222,
+      "after_positive": 222,
       "recovered_movie_ids": [],
       "korean_movies": 168,
-      "korean_before_positive": 83,
-      "korean_after_positive": 83,
+      "korean_before_positive": 90,
+      "korean_after_positive": 90,
       "korean_recovered_movie_ids": []
     },
     "2012": {
@@ -178,12 +178,12 @@
     },
     "2013": {
       "movies": 923,
-      "before_positive": 239,
-      "after_positive": 239,
+      "before_positive": 240,
+      "after_positive": 240,
       "recovered_movie_ids": [],
       "korean_movies": 188,
-      "korean_before_positive": 90,
-      "korean_after_positive": 90,
+      "korean_before_positive": 91,
+      "korean_after_positive": 91,
       "korean_recovered_movie_ids": []
     },
     "2014": {
@@ -16969,6 +16969,7 @@
       ],
       "fields": {
         "actors": "2005/20050356.json",
+        "audiAcc": "2005/20050356.json",
         "audits": "2005/20050356.json",
         "companys": "2005/20050356.json",
         "directors": "2005/20050356.json",
@@ -18918,6 +18919,7 @@
       ],
       "fields": {
         "actors": "2006/20060069.json",
+        "audiAcc": "2006/20060069.json",
         "audits": "2006/20060069.json",
         "companys": "2006/20060069.json",
         "directors": "2006/20060069.json",
@@ -19205,6 +19207,7 @@
       ],
       "fields": {
         "actors": "2006/20060081.json",
+        "audiAcc": "2006/20060081.json",
         "audits": "2006/20060081.json",
         "companys": "2006/20060081.json",
         "directors": "2006/20060081.json",
@@ -24883,6 +24886,7 @@
       ],
       "fields": {
         "actors": "2006/20060344.json",
+        "audiAcc": "2006/20060344.json",
         "audits": "2006/20060344.json",
         "companys": "2006/20060344.json",
         "directors": "2006/20060344.json",
@@ -25077,6 +25081,7 @@
       ],
       "fields": {
         "actors": "2006/20060355.json",
+        "audiAcc": "2006/20060355.json",
         "audits": "2006/20060355.json",
         "companys": "2006/20060355.json",
         "directors": "2006/20060355.json",
@@ -25316,6 +25321,7 @@
       ],
       "fields": {
         "actors": "2006/20060368.json",
+        "audiAcc": "2006/20060368.json",
         "audits": "2006/20060368.json",
         "companys": "2006/20060368.json",
         "directors": "2006/20060368.json",
@@ -26766,6 +26772,7 @@
       ],
       "fields": {
         "actors": "2006/20061221.json",
+        "audiAcc": "2006/20061221.json",
         "audits": "2006/20061221.json",
         "companys": "2006/20061221.json",
         "directors": "2006/20061221.json",
@@ -27668,6 +27675,7 @@
       ],
       "fields": {
         "actors": "2007/20070022.json",
+        "audiAcc": "2007/20070022.json",
         "audits": "2007/20070022.json",
         "companys": "2007/20070022.json",
         "directors": "2007/20070022.json",
@@ -29011,6 +29019,7 @@
       ],
       "fields": {
         "actors": "2007/20070095.json",
+        "audiAcc": "2007/20070095.json",
         "audits": "2007/20070095.json",
         "companys": "2007/20070095.json",
         "directors": "2007/20070095.json",
@@ -36664,6 +36673,7 @@
       ],
       "fields": {
         "actors": "2007/20070587.json",
+        "audiAcc": "2007/20070587.json",
         "audits": "2007/20070587.json",
         "companys": "2007/20070587.json",
         "directors": "2007/20070587.json",
@@ -36736,6 +36746,7 @@
       ],
       "fields": {
         "actors": "2007/20070590.json",
+        "audiAcc": "2007/20070590.json",
         "audits": "2007/20070590.json",
         "companys": "2007/20070590.json",
         "directors": "2007/20070590.json",
@@ -36760,6 +36771,7 @@
       ],
       "fields": {
         "actors": "2007/20070591.json",
+        "audiAcc": "2007/20070591.json",
         "audits": "2007/20070591.json",
         "companys": "2007/20070591.json",
         "directors": "2007/20070591.json",
@@ -37217,6 +37229,7 @@
       ],
       "fields": {
         "actors": "2007/20070622.json",
+        "audiAcc": "2007/20070622.json",
         "audits": "2007/20070622.json",
         "companys": "2007/20070622.json",
         "directors": "2007/20070622.json",
@@ -37567,6 +37580,7 @@
       ],
       "fields": {
         "actors": "2007/20070656.json",
+        "audiAcc": "2007/20070656.json",
         "audits": "2007/20070656.json",
         "companys": "2007/20070656.json",
         "directors": "2007/20070656.json",
@@ -38731,6 +38745,7 @@
       ],
       "fields": {
         "actors": "2007/20071053.json",
+        "audiAcc": "2007/20071053.json",
         "audits": "2007/20071053.json",
         "companys": "2007/20071053.json",
         "directors": "2007/20071053.json",
@@ -39242,6 +39257,7 @@
       ],
       "fields": {
         "actors": "2007/20072145.json",
+        "audiAcc": "2007/20072145.json",
         "audits": "2007/20072145.json",
         "companys": "2007/20072145.json",
         "directors": "2007/20072145.json",
@@ -39487,6 +39503,7 @@
       ],
       "fields": {
         "actors": "2007/20072687.json",
+        "audiAcc": "2007/20072687.json",
         "audits": "2007/20072687.json",
         "companys": "2007/20072687.json",
         "directors": "2007/20072687.json",
@@ -41024,6 +41041,7 @@
       ],
       "fields": {
         "actors": "2008/20080042.json",
+        "audiAcc": "2008/20080042.json",
         "audits": "2008/20080042.json",
         "companys": "2008/20080042.json",
         "directors": "2008/20080042.json",
@@ -41169,6 +41187,7 @@
       ],
       "fields": {
         "actors": "2008/20080052.json",
+        "audiAcc": "2008/20080052.json",
         "audits": "2008/20080052.json",
         "companys": "2008/20080052.json",
         "directors": "2008/20080052.json",
@@ -41776,6 +41795,7 @@
         "2008/20080100.json"
       ],
       "fields": {
+        "audiAcc": "2008/20080100.json",
         "audits": "2008/20080100.json",
         "companys": "2008/20080100.json",
         "directors": "2008/20080100.json",
@@ -43394,6 +43414,7 @@
       ],
       "fields": {
         "actors": "2008/20080264.json",
+        "audiAcc": "2008/20080264.json",
         "audits": "2008/20080264.json",
         "companys": "2008/20080264.json",
         "directors": "2008/20080264.json",
@@ -43785,6 +43806,7 @@
       ],
       "fields": {
         "actors": "2008/20080299.json",
+        "audiAcc": "2008/20080299.json",
         "audits": "2008/20080299.json",
         "companys": "2008/20080299.json",
         "directors": "2008/20080299.json",
@@ -43852,6 +43874,7 @@
       ],
       "fields": {
         "actors": "2008/20080305.json",
+        "audiAcc": "2008/20080305.json",
         "audits": "2008/20080305.json",
         "companys": "2008/20080305.json",
         "directors": "2008/20080305.json",
@@ -45060,6 +45083,7 @@
       ],
       "fields": {
         "actors": "2008/20080398.json",
+        "audiAcc": "2008/20080398.json",
         "audits": "2008/20080398.json",
         "companys": "2008/20080398.json",
         "directors": "2008/20080398.json",
@@ -47158,6 +47182,7 @@
         "2008/20080675.json"
       ],
       "fields": {
+        "audiAcc": "2008/20080675.json",
         "audits": "2008/20080675.json",
         "genres": "2008/20080675.json",
         "movieCd": "2008/20080675.json",
@@ -47199,6 +47224,7 @@
       ],
       "fields": {
         "actors": "2008/20080677.json",
+        "audiAcc": "2008/20080677.json",
         "audits": "2008/20080677.json",
         "companys": "2008/20080677.json",
         "directors": "2008/20080677.json",
@@ -47839,6 +47865,7 @@
       ],
       "fields": {
         "actors": "2008/20080747.json",
+        "audiAcc": "2008/20080747.json",
         "audits": "2008/20080747.json",
         "companys": "2008/20080747.json",
         "directors": "2008/20080747.json",
@@ -53514,6 +53541,7 @@
       ],
       "fields": {
         "actors": "2008/20081367.json",
+        "audiAcc": "2008/20081367.json",
         "audits": "2008/20081367.json",
         "companys": "2008/20081367.json",
         "directors": "2008/20081367.json",
@@ -53538,6 +53566,7 @@
       ],
       "fields": {
         "actors": "2008/20081369.json",
+        "audiAcc": "2008/20081369.json",
         "audits": "2008/20081369.json",
         "companys": "2008/20081369.json",
         "directors": "2008/20081369.json",
@@ -53824,6 +53853,7 @@
       ],
       "fields": {
         "actors": "2008/20081396.json",
+        "audiAcc": "2008/20081396.json",
         "audits": "2008/20081396.json",
         "companys": "2008/20081396.json",
         "directors": "2008/20081396.json",
@@ -55443,6 +55473,7 @@
       ],
       "fields": {
         "actors": "2008/20081525.json",
+        "audiAcc": "2008/20081525.json",
         "audits": "2008/20081525.json",
         "companys": "2008/20081525.json",
         "directors": "2008/20081525.json",
@@ -55772,6 +55803,7 @@
       ],
       "fields": {
         "actors": "2008/20081570.json",
+        "audiAcc": "2008/20081570.json",
         "audits": "2008/20081570.json",
         "companys": "2008/20081570.json",
         "directors": "2008/20081570.json",
@@ -56054,6 +56086,7 @@
       ],
       "fields": {
         "actors": "2008/20081612.json",
+        "audiAcc": "2008/20081612.json",
         "audits": "2008/20081612.json",
         "companys": "2008/20081612.json",
         "directors": "2008/20081612.json",
@@ -56097,6 +56130,7 @@
       ],
       "fields": {
         "actors": "2008/20081615.json",
+        "audiAcc": "2008/20081615.json",
         "audits": "2008/20081615.json",
         "companys": "2008/20081615.json",
         "directors": "2008/20081615.json",
@@ -56121,6 +56155,7 @@
       ],
       "fields": {
         "actors": "2008/20081616.json",
+        "audiAcc": "2008/20081616.json",
         "audits": "2008/20081616.json",
         "companys": "2008/20081616.json",
         "directors": "2008/20081616.json",
@@ -56145,6 +56180,7 @@
       ],
       "fields": {
         "actors": "2008/20081617.json",
+        "audiAcc": "2008/20081617.json",
         "audits": "2008/20081617.json",
         "companys": "2008/20081617.json",
         "directors": "2008/20081617.json",
@@ -56622,6 +56658,7 @@
       ],
       "fields": {
         "actors": "2008/20081648.json",
+        "audiAcc": "2008/20081648.json",
         "audits": "2008/20081648.json",
         "companys": "2008/20081648.json",
         "directors": "2008/20081648.json",
@@ -56646,6 +56683,7 @@
       ],
       "fields": {
         "actors": "2008/20081649.json",
+        "audiAcc": "2008/20081649.json",
         "audits": "2008/20081649.json",
         "companys": "2008/20081649.json",
         "directors": "2008/20081649.json",
@@ -56695,6 +56733,7 @@
       ],
       "fields": {
         "actors": "2008/20081656.json",
+        "audiAcc": "2008/20081656.json",
         "audits": "2008/20081656.json",
         "companys": "2008/20081656.json",
         "directors": "2008/20081656.json",
@@ -56719,6 +56758,7 @@
       ],
       "fields": {
         "actors": "2008/20081660.json",
+        "audiAcc": "2008/20081660.json",
         "audits": "2008/20081660.json",
         "companys": "2008/20081660.json",
         "directors": "2008/20081660.json",
@@ -56743,6 +56783,7 @@
       ],
       "fields": {
         "actors": "2008/20081661.json",
+        "audiAcc": "2008/20081661.json",
         "audits": "2008/20081661.json",
         "companys": "2008/20081661.json",
         "directors": "2008/20081661.json",
@@ -56810,6 +56851,7 @@
       ],
       "fields": {
         "actors": "2008/20081668.json",
+        "audiAcc": "2008/20081668.json",
         "audits": "2008/20081668.json",
         "companys": "2008/20081668.json",
         "directors": "2008/20081668.json",
@@ -57432,6 +57474,7 @@
         "2008/20081709.json"
       ],
       "fields": {
+        "audiAcc": "2008/20081709.json",
         "audits": "2008/20081709.json",
         "genres": "2008/20081709.json",
         "movieCd": "2008/20081709.json",
@@ -57760,6 +57803,7 @@
       ],
       "fields": {
         "actors": "2008/20081731.json",
+        "audiAcc": "2008/20081731.json",
         "audits": "2008/20081731.json",
         "companys": "2008/20081731.json",
         "directors": "2008/20081731.json",
@@ -57784,6 +57828,7 @@
       ],
       "fields": {
         "actors": "2008/20081733.json",
+        "audiAcc": "2008/20081733.json",
         "audits": "2008/20081733.json",
         "companys": "2008/20081733.json",
         "directors": "2008/20081733.json",
@@ -57960,6 +58005,7 @@
       ],
       "fields": {
         "actors": "2008/20081747.json",
+        "audiAcc": "2008/20081747.json",
         "audits": "2008/20081747.json",
         "companys": "2008/20081747.json",
         "directors": "2008/20081747.json",
@@ -57984,6 +58030,7 @@
       ],
       "fields": {
         "actors": "2008/20081750.json",
+        "audiAcc": "2008/20081750.json",
         "audits": "2008/20081750.json",
         "companys": "2008/20081750.json",
         "directors": "2008/20081750.json",
@@ -59762,6 +59809,7 @@
       ],
       "fields": {
         "actors": "2009/20090034.json",
+        "audiAcc": "2009/20090034.json",
         "audits": "2009/20090034.json",
         "companys": "2009/20090034.json",
         "directors": "2009/20090034.json",
@@ -60020,6 +60068,7 @@
       ],
       "fields": {
         "actors": "2009/20090054.json",
+        "audiAcc": "2009/20090054.json",
         "audits": "2009/20090054.json",
         "companys": "2009/20090054.json",
         "directors": "2009/20090054.json",
@@ -60207,6 +60256,7 @@
       ],
       "fields": {
         "actors": "2009/20090067.json",
+        "audiAcc": "2009/20090067.json",
         "audits": "2009/20090067.json",
         "companys": "2009/20090067.json",
         "directors": "2009/20090067.json",
@@ -60323,6 +60373,7 @@
       ],
       "fields": {
         "actors": "2009/20090075.json",
+        "audiAcc": "2009/20090075.json",
         "audits": "2009/20090075.json",
         "companys": "2009/20090075.json",
         "directors": "2009/20090075.json",
@@ -60347,6 +60398,7 @@
       ],
       "fields": {
         "actors": "2009/20090076.json",
+        "audiAcc": "2009/20090076.json",
         "audits": "2009/20090076.json",
         "companys": "2009/20090076.json",
         "directors": "2009/20090076.json",
@@ -60960,6 +61012,7 @@
       ],
       "fields": {
         "actors": "2009/20090159.json",
+        "audiAcc": "2009/20090159.json",
         "audits": "2009/20090159.json",
         "companys": "2009/20090159.json",
         "directors": "2009/20090159.json",
@@ -62176,6 +62229,7 @@
       ],
       "fields": {
         "actors": "2009/20090258.json",
+        "audiAcc": "2009/20090258.json",
         "audits": "2009/20090258.json",
         "companys": "2009/20090258.json",
         "directors": "2009/20090258.json",
@@ -62272,6 +62326,7 @@
       ],
       "fields": {
         "actors": "2009/20090264.json",
+        "audiAcc": "2009/20090264.json",
         "audits": "2009/20090264.json",
         "companys": "2009/20090264.json",
         "directors": "2009/20090264.json",
@@ -62562,6 +62617,7 @@
       ],
       "fields": {
         "actors": "2009/20090292.json",
+        "audiAcc": "2009/20090292.json",
         "audits": "2009/20090292.json",
         "companys": "2009/20090292.json",
         "directors": "2009/20090292.json",
@@ -62849,6 +62905,7 @@
       ],
       "fields": {
         "actors": "2009/20090312.json",
+        "audiAcc": "2009/20090312.json",
         "audits": "2009/20090312.json",
         "companys": "2009/20090312.json",
         "directors": "2009/20090312.json",
@@ -62898,6 +62955,7 @@
       ],
       "fields": {
         "actors": "2009/20090315.json",
+        "audiAcc": "2009/20090315.json",
         "audits": "2009/20090315.json",
         "companys": "2009/20090315.json",
         "directors": "2009/20090315.json",
@@ -62922,6 +62980,7 @@
       ],
       "fields": {
         "actors": "2009/20090317.json",
+        "audiAcc": "2009/20090317.json",
         "audits": "2009/20090317.json",
         "companys": "2009/20090317.json",
         "directors": "2009/20090317.json",
@@ -62946,6 +63005,7 @@
       ],
       "fields": {
         "actors": "2009/20090318.json",
+        "audiAcc": "2009/20090318.json",
         "audits": "2009/20090318.json",
         "companys": "2009/20090318.json",
         "directors": "2009/20090318.json",
@@ -63087,6 +63147,7 @@
       ],
       "fields": {
         "actors": "2009/20090326.json",
+        "audiAcc": "2009/20090326.json",
         "audits": "2009/20090326.json",
         "companys": "2009/20090326.json",
         "directors": "2009/20090326.json",
@@ -63135,6 +63196,7 @@
       ],
       "fields": {
         "actors": "2009/20090328.json",
+        "audiAcc": "2009/20090328.json",
         "audits": "2009/20090328.json",
         "companys": "2009/20090328.json",
         "directors": "2009/20090328.json",
@@ -63604,6 +63666,7 @@
       ],
       "fields": {
         "actors": "2009/20090395.json",
+        "audiAcc": "2009/20090395.json",
         "audits": "2009/20090395.json",
         "companys": "2009/20090395.json",
         "directors": "2009/20090395.json",
@@ -64892,6 +64955,7 @@
       ],
       "fields": {
         "actors": "2009/20090496.json",
+        "audiAcc": "2009/20090496.json",
         "audits": "2009/20090496.json",
         "companys": "2009/20090496.json",
         "directors": "2009/20090496.json",
@@ -64916,6 +64980,7 @@
       ],
       "fields": {
         "actors": "2009/20090500.json",
+        "audiAcc": "2009/20090500.json",
         "audits": "2009/20090500.json",
         "companys": "2009/20090500.json",
         "directors": "2009/20090500.json",
@@ -65631,6 +65696,7 @@
       ],
       "fields": {
         "actors": "2009/20090574.json",
+        "audiAcc": "2009/20090574.json",
         "audits": "2009/20090574.json",
         "companys": "2009/20090574.json",
         "directors": "2009/20090574.json",
@@ -65775,6 +65841,7 @@
       ],
       "fields": {
         "actors": "2009/20090582.json",
+        "audiAcc": "2009/20090582.json",
         "audits": "2009/20090582.json",
         "companys": "2009/20090582.json",
         "directors": "2009/20090582.json",
@@ -66139,6 +66206,7 @@
       ],
       "fields": {
         "actors": "2009/20090610.json",
+        "audiAcc": "2009/20090610.json",
         "audits": "2009/20090610.json",
         "companys": "2009/20090610.json",
         "directors": "2009/20090610.json",
@@ -66637,6 +66705,7 @@
       ],
       "fields": {
         "actors": "2009/20090684.json",
+        "audiAcc": "2009/20090684.json",
         "audits": "2009/20090684.json",
         "companys": "2009/20090684.json",
         "directors": "2009/20090684.json",
@@ -67063,6 +67132,7 @@
       ],
       "fields": {
         "actors": "2009/20090783.json",
+        "audiAcc": "2009/20090783.json",
         "audits": "2009/20090783.json",
         "companys": "2009/20090783.json",
         "directors": "2009/20090783.json",
@@ -67087,6 +67157,7 @@
       ],
       "fields": {
         "actors": "2009/20090784.json",
+        "audiAcc": "2009/20090784.json",
         "audits": "2009/20090784.json",
         "companys": "2009/20090784.json",
         "directors": "2009/20090784.json",
@@ -67136,6 +67207,7 @@
       ],
       "fields": {
         "actors": "2009/20090786.json",
+        "audiAcc": "2009/20090786.json",
         "audits": "2009/20090786.json",
         "companys": "2009/20090786.json",
         "directors": "2009/20090786.json",
@@ -67207,6 +67279,7 @@
       ],
       "fields": {
         "actors": "2009/20090794.json",
+        "audiAcc": "2009/20090794.json",
         "audits": "2009/20090794.json",
         "companys": "2009/20090794.json",
         "directors": "2009/20090794.json",
@@ -67281,6 +67354,7 @@
       ],
       "fields": {
         "actors": "2009/20090802.json",
+        "audiAcc": "2009/20090802.json",
         "audits": "2009/20090802.json",
         "companys": "2009/20090802.json",
         "directors": "2009/20090802.json",
@@ -67305,6 +67379,7 @@
       ],
       "fields": {
         "actors": "2009/20090803.json",
+        "audiAcc": "2009/20090803.json",
         "audits": "2009/20090803.json",
         "companys": "2009/20090803.json",
         "directors": "2009/20090803.json",
@@ -67329,6 +67404,7 @@
       ],
       "fields": {
         "actors": "2009/20090804.json",
+        "audiAcc": "2009/20090804.json",
         "audits": "2009/20090804.json",
         "companys": "2009/20090804.json",
         "directors": "2009/20090804.json",
@@ -67353,6 +67429,7 @@
       ],
       "fields": {
         "actors": "2009/20090805.json",
+        "audiAcc": "2009/20090805.json",
         "audits": "2009/20090805.json",
         "companys": "2009/20090805.json",
         "directors": "2009/20090805.json",
@@ -67657,6 +67734,7 @@
       ],
       "fields": {
         "actors": "2009/20090830.json",
+        "audiAcc": "2009/20090830.json",
         "audits": "2009/20090830.json",
         "companys": "2009/20090830.json",
         "directors": "2009/20090830.json",
@@ -67755,6 +67833,7 @@
       ],
       "fields": {
         "actors": "2009/20090839.json",
+        "audiAcc": "2009/20090839.json",
         "audits": "2009/20090839.json",
         "companys": "2009/20090839.json",
         "directors": "2009/20090839.json",
@@ -67803,6 +67882,7 @@
       ],
       "fields": {
         "actors": "2009/20090841.json",
+        "audiAcc": "2009/20090841.json",
         "audits": "2009/20090841.json",
         "companys": "2009/20090841.json",
         "directors": "2009/20090841.json",
@@ -67827,6 +67907,7 @@
       ],
       "fields": {
         "actors": "2009/20090842.json",
+        "audiAcc": "2009/20090842.json",
         "audits": "2009/20090842.json",
         "companys": "2009/20090842.json",
         "directors": "2009/20090842.json",
@@ -67851,6 +67932,7 @@
       ],
       "fields": {
         "actors": "2009/20090843.json",
+        "audiAcc": "2009/20090843.json",
         "audits": "2009/20090843.json",
         "companys": "2009/20090843.json",
         "directors": "2009/20090843.json",
@@ -67875,6 +67957,7 @@
       ],
       "fields": {
         "actors": "2009/20090844.json",
+        "audiAcc": "2009/20090844.json",
         "audits": "2009/20090844.json",
         "companys": "2009/20090844.json",
         "directors": "2009/20090844.json",
@@ -68265,6 +68348,7 @@
       ],
       "fields": {
         "actors": "2009/20090874.json",
+        "audiAcc": "2009/20090874.json",
         "audits": "2009/20090874.json",
         "companys": "2009/20090874.json",
         "directors": "2009/20090874.json",
@@ -68692,6 +68776,7 @@
       ],
       "fields": {
         "actors": "2009/20090900.json",
+        "audiAcc": "2009/20090900.json",
         "audits": "2009/20090900.json",
         "companys": "2009/20090900.json",
         "directors": "2009/20090900.json",
@@ -68922,6 +69007,7 @@
       ],
       "fields": {
         "actors": "2009/20090915.json",
+        "audiAcc": "2009/20090915.json",
         "audits": "2009/20090915.json",
         "companys": "2009/20090915.json",
         "directors": "2009/20090915.json",
@@ -69014,6 +69100,7 @@
       ],
       "fields": {
         "actors": "2009/20090920.json",
+        "audiAcc": "2009/20090920.json",
         "audits": "2009/20090920.json",
         "companys": "2009/20090920.json",
         "directors": "2009/20090920.json",
@@ -70038,6 +70125,7 @@
       ],
       "fields": {
         "actors": "2010/20100001.json",
+        "audiAcc": "2010/20100001.json",
         "audits": "2010/20100001.json",
         "companys": "2010/20100001.json",
         "directors": "2010/20100001.json",
@@ -70299,6 +70387,7 @@
       ],
       "fields": {
         "actors": "2010/20100021.json",
+        "audiAcc": "2010/20100021.json",
         "audits": "2010/20100021.json",
         "companys": "2010/20100021.json",
         "directors": "2010/20100021.json",
@@ -70671,6 +70760,7 @@
       ],
       "fields": {
         "actors": "2010/20100044.json",
+        "audiAcc": "2010/20100044.json",
         "audits": "2010/20100044.json",
         "companys": "2010/20100044.json",
         "directors": "2010/20100044.json",
@@ -70738,6 +70828,7 @@
       ],
       "fields": {
         "actors": "2010/20100049.json",
+        "audiAcc": "2010/20100049.json",
         "audits": "2010/20100049.json",
         "companys": "2010/20100049.json",
         "directors": "2010/20100049.json",
@@ -70885,6 +70976,7 @@
       ],
       "fields": {
         "actors": "2010/20100059.json",
+        "audiAcc": "2010/20100059.json",
         "audits": "2010/20100059.json",
         "companys": "2010/20100059.json",
         "directors": "2010/20100059.json",
@@ -70909,6 +71001,7 @@
       ],
       "fields": {
         "actors": "2010/20100060.json",
+        "audiAcc": "2010/20100060.json",
         "audits": "2010/20100060.json",
         "companys": "2010/20100060.json",
         "directors": "2010/20100060.json",
@@ -70933,6 +71026,7 @@
       ],
       "fields": {
         "actors": "2010/20100061.json",
+        "audiAcc": "2010/20100061.json",
         "audits": "2010/20100061.json",
         "companys": "2010/20100061.json",
         "directors": "2010/20100061.json",
@@ -71313,6 +71407,7 @@
       ],
       "fields": {
         "actors": "2010/20100096.json",
+        "audiAcc": "2010/20100096.json",
         "audits": "2010/20100096.json",
         "companys": "2010/20100096.json",
         "directors": "2010/20100096.json",
@@ -71790,6 +71885,7 @@
       ],
       "fields": {
         "actors": "2010/20100119.json",
+        "audiAcc": "2010/20100119.json",
         "audits": "2010/20100119.json",
         "companys": "2010/20100119.json",
         "directors": "2010/20100119.json",
@@ -72325,6 +72421,7 @@
       ],
       "fields": {
         "actors": "2010/20100149.json",
+        "audiAcc": "2010/20100149.json",
         "audits": "2010/20100149.json",
         "companys": "2010/20100149.json",
         "directors": "2010/20100149.json",
@@ -72485,6 +72582,7 @@
       ],
       "fields": {
         "actors": "2010/20100167.json",
+        "audiAcc": "2010/20100167.json",
         "audits": "2010/20100167.json",
         "companys": "2010/20100167.json",
         "directors": "2010/20100167.json",
@@ -72811,6 +72909,7 @@
       ],
       "fields": {
         "actors": "2010/20100181.json",
+        "audiAcc": "2010/20100181.json",
         "audits": "2010/20100181.json",
         "companys": "2010/20100181.json",
         "directors": "2010/20100181.json",
@@ -73092,6 +73191,7 @@
       ],
       "fields": {
         "actors": "2010/20100197.json",
+        "audiAcc": "2010/20100197.json",
         "audits": "2010/20100197.json",
         "companys": "2010/20100197.json",
         "directors": "2010/20100197.json",
@@ -73140,6 +73240,7 @@
         "2010/20100201.json"
       ],
       "fields": {
+        "audiAcc": "2010/20100201.json",
         "audits": "2010/20100201.json",
         "companys": "2010/20100201.json",
         "directors": "2010/20100201.json",
@@ -73551,6 +73652,7 @@
       ],
       "fields": {
         "actors": "2010/20100234.json",
+        "audiAcc": "2010/20100234.json",
         "audits": "2010/20100234.json",
         "companys": "2010/20100234.json",
         "directors": "2010/20100234.json",
@@ -73753,6 +73855,7 @@
       ],
       "fields": {
         "actors": "2010/20100250.json",
+        "audiAcc": "2010/20100250.json",
         "audits": "2010/20100250.json",
         "companys": "2010/20100250.json",
         "directors": "2010/20100250.json",
@@ -73777,6 +73880,7 @@
       ],
       "fields": {
         "actors": "2010/20100251.json",
+        "audiAcc": "2010/20100251.json",
         "audits": "2010/20100251.json",
         "companys": "2010/20100251.json",
         "directors": "2010/20100251.json",
@@ -73824,6 +73928,7 @@
         "2010/20100253.json"
       ],
       "fields": {
+        "audiAcc": "2010/20100253.json",
         "audits": "2010/20100253.json",
         "companys": "2010/20100253.json",
         "directors": "2010/20100253.json",
@@ -73927,6 +74032,7 @@
         "2010/20100258.json"
       ],
       "fields": {
+        "audiAcc": "2010/20100258.json",
         "audits": "2010/20100258.json",
         "genres": "2010/20100258.json",
         "movieCd": "2010/20100258.json",
@@ -73947,6 +74053,7 @@
       ],
       "fields": {
         "actors": "2010/20100260.json",
+        "audiAcc": "2010/20100260.json",
         "audits": "2010/20100260.json",
         "companys": "2010/20100260.json",
         "directors": "2010/20100260.json",
@@ -74264,6 +74371,7 @@
       ],
       "fields": {
         "actors": "2010/20100277.json",
+        "audiAcc": "2010/20100277.json",
         "audits": "2010/20100277.json",
         "companys": "2010/20100277.json",
         "directors": "2010/20100277.json",
@@ -74440,6 +74548,7 @@
       ],
       "fields": {
         "actors": "2010/20100286.json",
+        "audiAcc": "2010/20100286.json",
         "audits": "2010/20100286.json",
         "companys": "2010/20100286.json",
         "directors": "2010/20100286.json",
@@ -74694,6 +74803,7 @@
       ],
       "fields": {
         "actors": "2010/20100299.json",
+        "audiAcc": "2010/20100299.json",
         "audits": "2010/20100299.json",
         "companys": "2010/20100299.json",
         "directors": "2010/20100299.json",
@@ -74999,6 +75109,7 @@
       ],
       "fields": {
         "actors": "2010/20100315.json",
+        "audiAcc": "2010/20100315.json",
         "audits": "2010/20100315.json",
         "companys": "2010/20100315.json",
         "directors": "2010/20100315.json",
@@ -75557,6 +75668,7 @@
       ],
       "fields": {
         "actors": "2010/20100351.json",
+        "audiAcc": "2010/20100351.json",
         "audits": "2010/20100351.json",
         "companys": "2010/20100351.json",
         "directors": "2010/20100351.json",
@@ -75705,6 +75817,7 @@
       ],
       "fields": {
         "actors": "2010/20100363.json",
+        "audiAcc": "2010/20100363.json",
         "audits": "2010/20100363.json",
         "companys": "2010/20100363.json",
         "directors": "2010/20100363.json",
@@ -76463,6 +76576,7 @@
       ],
       "fields": {
         "actors": "2010/20100661.json",
+        "audiAcc": "2010/20100661.json",
         "audits": "2010/20100661.json",
         "companys": "2010/20100661.json",
         "directors": "2010/20100661.json",
@@ -76820,6 +76934,7 @@
       ],
       "fields": {
         "actors": "2010/20100737.json",
+        "audiAcc": "2010/20100737.json",
         "audits": "2010/20100737.json",
         "companys": "2010/20100737.json",
         "directors": "2010/20100737.json",
@@ -77542,6 +77657,7 @@
       ],
       "fields": {
         "actors": "2010/20100793.json",
+        "audiAcc": "2010/20100793.json",
         "audits": "2010/20100793.json",
         "companys": "2010/20100793.json",
         "directors": "2010/20100793.json",
@@ -77659,6 +77775,7 @@
       ],
       "fields": {
         "actors": "2010/20100800.json",
+        "audiAcc": "2010/20100800.json",
         "audits": "2010/20100800.json",
         "companys": "2010/20100800.json",
         "directors": "2010/20100800.json",
@@ -78062,6 +78179,7 @@
       ],
       "fields": {
         "actors": "2010/20100822.json",
+        "audiAcc": "2010/20100822.json",
         "audits": "2010/20100822.json",
         "companys": "2010/20100822.json",
         "directors": "2010/20100822.json",
@@ -78110,6 +78228,7 @@
       ],
       "fields": {
         "actors": "2010/20100824.json",
+        "audiAcc": "2010/20100824.json",
         "audits": "2010/20100824.json",
         "companys": "2010/20100824.json",
         "directors": "2010/20100824.json",
@@ -78241,6 +78360,7 @@
       ],
       "fields": {
         "actors": "2010/20100832.json",
+        "audiAcc": "2010/20100832.json",
         "audits": "2010/20100832.json",
         "companys": "2010/20100832.json",
         "directors": "2010/20100832.json",
@@ -78387,6 +78507,7 @@
       ],
       "fields": {
         "actors": "2010/20100928.json",
+        "audiAcc": "2010/20100928.json",
         "audits": "2010/20100928.json",
         "companys": "2010/20100928.json",
         "directors": "2010/20100928.json",
@@ -78786,6 +78907,7 @@
       ],
       "fields": {
         "actors": "2010/20100981.json",
+        "audiAcc": "2010/20100981.json",
         "audits": "2010/20100981.json",
         "companys": "2010/20100981.json",
         "directors": "2010/20100981.json",
@@ -78869,6 +78991,7 @@
       ],
       "fields": {
         "actors": "2010/20100988.json",
+        "audiAcc": "2010/20100988.json",
         "audits": "2010/20100988.json",
         "companys": "2010/20100988.json",
         "directors": "2010/20100988.json",
@@ -78974,6 +79097,7 @@
       ],
       "fields": {
         "actors": "2010/20100995.json",
+        "audiAcc": "2010/20100995.json",
         "audits": "2010/20100995.json",
         "companys": "2010/20100995.json",
         "directors": "2010/20100995.json",
@@ -79077,6 +79201,7 @@
       ],
       "fields": {
         "actors": "2010/20101002.json",
+        "audiAcc": "2010/20101002.json",
         "audits": "2010/20101002.json",
         "companys": "2010/20101002.json",
         "directors": "2010/20101002.json",
@@ -79443,6 +79568,7 @@
       ],
       "fields": {
         "actors": "2010/20101018.json",
+        "audiAcc": "2010/20101018.json",
         "audits": "2010/20101018.json",
         "companys": "2010/20101018.json",
         "directors": "2010/20101018.json",
@@ -79549,6 +79675,7 @@
       ],
       "fields": {
         "actors": "2010/20101028.json",
+        "audiAcc": "2010/20101028.json",
         "audits": "2010/20101028.json",
         "companys": "2010/20101028.json",
         "directors": "2010/20101028.json",
@@ -79573,6 +79700,7 @@
       ],
       "fields": {
         "actors": "2010/20101029.json",
+        "audiAcc": "2010/20101029.json",
         "audits": "2010/20101029.json",
         "companys": "2010/20101029.json",
         "directors": "2010/20101029.json",
@@ -79653,6 +79781,7 @@
       ],
       "fields": {
         "actors": "2010/20101035.json",
+        "audiAcc": "2010/20101035.json",
         "audits": "2010/20101035.json",
         "companys": "2010/20101035.json",
         "directors": "2010/20101035.json",
@@ -79744,6 +79873,7 @@
       ],
       "fields": {
         "actors": "2010/20101040.json",
+        "audiAcc": "2010/20101040.json",
         "audits": "2010/20101040.json",
         "companys": "2010/20101040.json",
         "directors": "2010/20101040.json",
@@ -79883,6 +80013,7 @@
       ],
       "fields": {
         "actors": "2010/20101048.json",
+        "audiAcc": "2010/20101048.json",
         "audits": "2010/20101048.json",
         "companys": "2010/20101048.json",
         "directors": "2010/20101048.json",
@@ -80204,6 +80335,7 @@
       ],
       "fields": {
         "actors": "2010/20101066.json",
+        "audiAcc": "2010/20101066.json",
         "audits": "2010/20101066.json",
         "companys": "2010/20101066.json",
         "directors": "2010/20101066.json",
@@ -80690,6 +80822,7 @@
       ],
       "fields": {
         "actors": "2010/20101111.json",
+        "audiAcc": "2010/20101111.json",
         "audits": "2010/20101111.json",
         "companys": "2010/20101111.json",
         "directors": "2010/20101111.json",
@@ -80764,6 +80897,7 @@
       ],
       "fields": {
         "actors": "2010/20101115.json",
+        "audiAcc": "2010/20101115.json",
         "audits": "2010/20101115.json",
         "companys": "2010/20101115.json",
         "directors": "2010/20101115.json",
@@ -81009,6 +81143,7 @@
       ],
       "fields": {
         "actors": "2010/20101149.json",
+        "audiAcc": "2010/20101149.json",
         "audits": "2010/20101149.json",
         "companys": "2010/20101149.json",
         "directors": "2010/20101149.json",
@@ -81228,6 +81363,7 @@
       ],
       "fields": {
         "actors": "2010/20101190.json",
+        "audiAcc": "2010/20101190.json",
         "audits": "2010/20101190.json",
         "companys": "2010/20101190.json",
         "directors": "2010/20101190.json",
@@ -81492,6 +81628,7 @@
       ],
       "fields": {
         "actors": "2010/20101210.json",
+        "audiAcc": "2010/20101210.json",
         "audits": "2010/20101210.json",
         "companys": "2010/20101210.json",
         "directors": "2010/20101210.json",
@@ -81516,6 +81653,7 @@
       ],
       "fields": {
         "actors": "2010/20101211.json",
+        "audiAcc": "2010/20101211.json",
         "audits": "2010/20101211.json",
         "companys": "2010/20101211.json",
         "directors": "2010/20101211.json",
@@ -81835,6 +81973,7 @@
       ],
       "fields": {
         "actors": "2010/20101233.json",
+        "audiAcc": "2010/20101233.json",
         "audits": "2010/20101233.json",
         "companys": "2010/20101233.json",
         "directors": "2010/20101233.json",
@@ -81908,6 +82047,7 @@
       ],
       "fields": {
         "actors": "2010/20101241.json",
+        "audiAcc": "2010/20101241.json",
         "audits": "2010/20101241.json",
         "companys": "2010/20101241.json",
         "directors": "2010/20101241.json",
@@ -81932,6 +82072,7 @@
       ],
       "fields": {
         "actors": "2010/20101242.json",
+        "audiAcc": "2010/20101242.json",
         "audits": "2010/20101242.json",
         "companys": "2010/20101242.json",
         "directors": "2010/20101242.json",
@@ -81981,6 +82122,7 @@
       ],
       "fields": {
         "actors": "2010/20101245.json",
+        "audiAcc": "2010/20101245.json",
         "audits": "2010/20101245.json",
         "companys": "2010/20101245.json",
         "directors": "2010/20101245.json",
@@ -82256,6 +82398,7 @@
       ],
       "fields": {
         "actors": "2010/20101282.json",
+        "audiAcc": "2010/20101282.json",
         "audits": "2010/20101282.json",
         "companys": "2010/20101282.json",
         "directors": "2010/20101282.json",
@@ -82304,6 +82447,7 @@
       ],
       "fields": {
         "actors": "2010/20101286.json",
+        "audiAcc": "2010/20101286.json",
         "audits": "2010/20101286.json",
         "companys": "2010/20101286.json",
         "directors": "2010/20101286.json",
@@ -82328,6 +82472,7 @@
       ],
       "fields": {
         "actors": "2010/20101338.json",
+        "audiAcc": "2010/20101338.json",
         "audits": "2010/20101338.json",
         "companys": "2010/20101338.json",
         "directors": "2010/20101338.json",
@@ -82525,6 +82670,7 @@
       ],
       "fields": {
         "actors": "2010/20101375.json",
+        "audiAcc": "2010/20101375.json",
         "audits": "2010/20101375.json",
         "companys": "2010/20101375.json",
         "directors": "2010/20101375.json",
