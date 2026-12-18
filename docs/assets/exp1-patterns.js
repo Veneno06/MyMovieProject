@@ -76,7 +76,12 @@
         }
       }
     };
+    // One opportunity per ordered prior partner and interval, including non-returns.
+    const bins=()=>Array.from({length:4},()=>({n:0,hits:0,up:0,sum:0}));
+    const population=bins();
     function scan(a,details=false){
+      const stats=details?bins():population;
+      let skipped=0;
       const measured=a.days.filter(d=>finite(d.sp));
       const past=new Map(),out=[],reunited=new Set();let cursor=0,totalA={sum:0,n:0};
       const addDay=day=>{
@@ -134,11 +139,30 @@
           medianPastJoint:median(target.hits.map(p=>p.pastJoint)),
           statusReason:target.reason,indexMissingReason};
         for(const p of target.hits)reunited.add(p.id);
+        if(c.metric==='simple'){
+          if(target.incomplete) skipped++;
+          else {
+            const present=new Set(target.hits.map(b=>b.id));
+            for(const b of past.values()){
+              const incoming=indexValue(b.sumA,b.withA,totalA);
+              const outgoing=indexValue(b.sumB,b.withB,before(b.id,from.date));
+              const k=!finite(incoming)||!finite(outgoing)?3:
+                incoming>outgoing?0:incoming<outgoing?1:2;
+              const g=stats[k];
+              g.n++;
+              if(present.has(b.id)){
+                g.hits++;
+                if(change>0)g.up++;
+                g.sum+=change;
+              }
+            }
+          }
+        }
         if(details){const front=partners(from,from.date);row.front=front;row.target=target;}
         else frequencies(row,target.list);
         out.push(row);
       }
-      return {rows:out,uniqueReunion:reunited.size,dateCount:measured.length};
+      return {stats,skipped,rows:out,uniqueReunion:reunited.size,dateCount:measured.length};
     }
     for(const a of actors.values()){
       if(a.dateCount<2)continue;
@@ -183,7 +207,7 @@
     function actor(id){
       if(id===lastActor)return lastDetails;
       const a=actors.get(id);lastActor=id;
-      lastDetails=a?{summary:actorInfo.get(id)||null,rows:scan(a,true).rows}:null;return lastDetails;
+      lastDetails=a?{summary:actorInfo.get(id)||null,...scan(a,true),population}:null;return lastDetails;
     }
     const missingLabels={
       no_history:'기준일 이전 공동출연 이력 없음',
