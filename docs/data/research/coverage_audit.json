@@ -308,12 +308,12 @@
     },
     "2026": {
       "movies": 228,
-      "before_positive": 226,
-      "after_positive": 226,
+      "before_positive": 228,
+      "after_positive": 228,
       "recovered_movie_ids": [],
       "korean_movies": 80,
-      "korean_before_positive": 79,
-      "korean_after_positive": 79,
+      "korean_before_positive": 80,
+      "korean_after_positive": 80,
       "korean_recovered_movie_ids": []
     },
     "unknown": {
@@ -577984,6 +577984,7 @@
       ],
       "fields": {
         "actors": "2026/20244181.json",
+        "audiAcc": "2026/20244181.json",
         "audits": "2026/20244181.json",
         "companys": "2026/20244181.json",
         "directors": "2026/20244181.json",
@@ -618019,6 +618020,7 @@
         "2026/20268569.json"
       ],
       "fields": {
+        "audiAcc": "2026/20268569.json",
         "audits": "2026/20268569.json",
         "companys": "2026/20268569.json",
         "directors": "2026/20268569.json",
