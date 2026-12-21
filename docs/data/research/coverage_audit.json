@@ -88,12 +88,12 @@
     },
     "2004": {
       "movies": 281,
-      "before_positive": 186,
-      "after_positive": 186,
+      "before_positive": 188,
+      "after_positive": 188,
       "recovered_movie_ids": [],
       "korean_movies": 75,
-      "korean_before_positive": 72,
-      "korean_after_positive": 72,
+      "korean_before_positive": 74,
+      "korean_after_positive": 74,
       "korean_recovered_movie_ids": []
     },
     "2005": {
@@ -1950,6 +1950,7 @@
       ],
       "fields": {
         "actors": "2003/20030162.json",
+        "audiAcc": "2003/20030162.json",
         "audits": "2003/20030162.json",
         "companys": "2003/20030162.json",
         "directors": "2003/20030162.json",
@@ -3137,6 +3138,7 @@
       ],
       "fields": {
         "actors": "2004/20040480.json",
+        "audiAcc": "2004/20040480.json",
         "audits": "2004/20040480.json",
         "companys": "2004/20040480.json",
         "directors": "2004/20040480.json",
