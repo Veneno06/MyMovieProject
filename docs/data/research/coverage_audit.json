@@ -1,8 +1,8 @@
 {
   "audience_semantics": "maximum positive cumulative snapshot; not historical as-of audience",
   "cast_policy": "single richest ordered source; lexical path tie-break; no union",
-  "file_count": 28066,
-  "movie_count": 24777,
+  "file_count": 28067,
+  "movie_count": 24778,
   "duplicate_movie_count": 3289,
   "invalid_sources": [],
   "years": {
@@ -307,13 +307,13 @@
       "korean_recovered_movie_ids": []
     },
     "2026": {
-      "movies": 228,
-      "before_positive": 228,
-      "after_positive": 228,
+      "movies": 229,
+      "before_positive": 229,
+      "after_positive": 229,
       "recovered_movie_ids": [],
-      "korean_movies": 80,
-      "korean_before_positive": 80,
-      "korean_after_positive": 80,
+      "korean_movies": 81,
+      "korean_before_positive": 81,
+      "korean_after_positive": 81,
       "korean_recovered_movie_ids": []
     },
     "unknown": {
@@ -617935,6 +617935,30 @@
         "showTm": "2026/20267697.json",
         "showTypes": "2026/20267697.json",
         "typeNm": "2026/20267697.json"
+      },
+      "conflicts": {}
+    },
+    "20267725": {
+      "sources": [
+        "2026/20267725.json"
+      ],
+      "fields": {
+        "actors": "2026/20267725.json",
+        "audiAcc": "2026/20267725.json",
+        "audits": "2026/20267725.json",
+        "companys": "2026/20267725.json",
+        "directors": "2026/20267725.json",
+        "genres": "2026/20267725.json",
+        "movieCd": "2026/20267725.json",
+        "movieNm": "2026/20267725.json",
+        "movieNmEn": "2026/20267725.json",
+        "nations": "2026/20267725.json",
+        "openDt": "2026/20267725.json",
+        "prdtStatNm": "2026/20267725.json",
+        "prdtYear": "2026/20267725.json",
+        "showTm": "2026/20267725.json",
+        "showTypes": "2026/20267725.json",
+        "typeNm": "2026/20267725.json"
       },
       "conflicts": {}
     },
