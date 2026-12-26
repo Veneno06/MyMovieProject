@@ -308,8 +308,8 @@
     },
     "2026": {
       "movies": 233,
-      "before_positive": 232,
-      "after_positive": 232,
+      "before_positive": 233,
+      "after_positive": 233,
       "recovered_movie_ids": [],
       "korean_movies": 83,
       "korean_before_positive": 83,
@@ -617299,6 +617299,7 @@
       ],
       "fields": {
         "actors": "2026/20264944.json",
+        "audiAcc": "2026/20264944.json",
         "audits": "2026/20264944.json",
         "companys": "2026/20264944.json",
         "directors": "2026/20264944.json",
