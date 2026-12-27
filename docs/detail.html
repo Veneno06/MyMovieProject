@@ -122,7 +122,14 @@ function pickMovieInfo(json){
 
   const showTm = raw.showTm ? `${raw.showTm}분` : '';
   const genres = (raw.genres || idxEntry?.genres || []).map(g => g.genreNm || g).join(', ') || '정보 없음';
-  const companies = (raw.companys || []).map(c => c.companyNm).join(', ') || '정보 없음';
+  const companies = new Map();
+  for (const entry of raw.companys || []) {
+    const role = String(entry.companyPartNm || '').trim() || '역할 미기재';
+    const name = String(entry.companyNm || '').trim();
+    if (!name) continue;
+    if (!companies.has(role)) companies.set(role,new Set());
+    companies.get(role).add(name);
+  }
 
   // 🌟 직업(job) 파라미터를 추가하여 person.html로 넘김
   const getPersonLink = (cd, nm, job) => {
@@ -159,7 +166,7 @@ function pickMovieInfo(json){
     </div>
     <div><strong data-i18n-key="genreLabel">장르:</strong> ${genres}</div>
     <div><strong data-i18n-key="directorLabel">감독:</strong> ${dirs}</div>
-    <div><strong data-i18n-key="companyLabel">제작사:</strong> ${companies}</div>
+    <div id="companyRoles"></div>
     <div><strong data-i18n-key="actorLabel">배우:</strong>
       <span id="actorsShort">${actorLinksShort || '정보 없음'}</span>
       ${actorArr.length>5 ? ` <a href="#" id="actorsMore" data-i18n-key="btnMore">더보기</a>
@@ -170,6 +177,17 @@ function pickMovieInfo(json){
     
     <div class="muted" style="margin-top:10px;">영화코드: ${movieCd} · <span title="사용한 캐시 경로">${usedUrl || '캐시'}</span></div>
   `;
+
+  const companyBox = document.getElementById('companyRoles');
+  const roles = ['제작사', ...[...companies.keys()].filter(role => role !== '제작사')];
+  for (const role of roles) {
+    const line = document.createElement('div');
+    const label = document.createElement('strong');
+    if (role === '제작사') label.setAttribute('data-i18n-key', 'companyLabel');
+    label.textContent = role + ':';
+    line.append(label, ' ' + (companies.has(role) ? [...companies.get(role)].join(', ') : '정보 없음'));
+    companyBox.append(line);
+  }
 
   if (actorArr.length>5){
     document.getElementById('actorsMore').addEventListener('click', (e)=>{

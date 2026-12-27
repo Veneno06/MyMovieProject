@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>역할 가중치 증명 – K-Movie A Archive</title>
+<title>역할 가중치 비교 – K-Movie A Archive</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="assets/style.css">
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -20,13 +20,13 @@
     <a href="experiments-exp.html" class="btn" data-i18n-key="experiments">실험</a>
   </div>
 
-  <h1>역할 가중치(W_role) 증명</h1>
+  <h1>역할 가중치 비교 (W_role)</h1>
   
   <div class="proof-card">
       <h3 style="margin-top:0;">1. 설정 및 문제</h3>
-      <p style="color:#4b5563; font-size:14.5px;">기존 모델은 출연진 상위 33% 이내면 1.0, 그 외는 0.5를 부여하는 <b>계단 함수(Step Function)</b>를 사용. 이는 출연진 규모에 따라 3번째 배우가 주연 대우를 받거나 조연 대우를 받는 논리적 모순이 발생</p>
-      <p style="color:#4b5563; font-size:14.5px;">이를 해결하기 위해 크레딧 순서(k)에 따라 기여도가 완만하게 감소하는 <b>로그 감소(Logarithmic Decay)</b> 모델 도입.</p>
-      <div class="math-formula">W_role (New) = 1 / log₂(k + 1)</div>
+      <p style="color:#4b5563; font-size:14.5px;">계단형은 전체 출연진 수의 1/3을 올림한 순번까지 1.0, 그 뒤부터 0.5를 적용합니다. 같은 순번도 출연진 규모에 따라 가중치가 달라집니다.</p>
+      <p style="color:#4b5563; font-size:14.5px;">로그 감소형은 출연진 목록의 순번 k에 따라 가중치를 줄입니다. 순번은 실제 배역 비중의 대리 지표입니다.</p>
+      <div class="math-formula">W_role = 1 / log₂(k + 1)</div>
   </div>
 
   <div class="proof-card">
@@ -38,7 +38,7 @@
 
   <div class="proof-card">
       <h3 style="margin-top:0;">3. 상관관계 (예측 타당도) 비교 분석</h3>
-      <p style="color:#4b5563; font-size:14.5px;">2003~2022년까지의 데이터로 도출한 국내 영화배우들의 스타 파워 점수가 <b>2023년 차기작의 흥행(평균 관객수)과 얼마나 강한 양의 상관관계(Pearson r)를 가지는지</b> 분석합니다.</p>
+      <p style="color:#4b5563; font-size:14.5px;">2003~2022년까지의 데이터로 도출한 국내 영화배우들의 스타 파워 점수가 <b>2023년 국내 개봉작의 흥행(평균 관객수)과 얼마나 강한 양의 상관관계(Pearson r)를 가지는지</b> 분석합니다.</p>
       <div id="loadingMsg" style="font-weight:bold; color:#2563eb;">전체 데이터 스캔 및 피어슨 상관계수 연산 중...</div>
       
       <div id="resultBox" style="display:none; margin-top:20px;">
@@ -51,12 +51,12 @@
               <tr>
                   <td style="padding:12px; border:1px solid #e5e7eb; font-weight:bold;">기존 모델 (Step 33%)</td>
                   <td style="padding:12px; border:1px solid #e5e7eb; color:#ef4444; font-weight:bold; font-size:16px;" id="rOld"></td>
-                  <td style="padding:12px; border:1px solid #e5e7eb; color:#4b5563;">임계값 모순으로 인한 노이즈 발생</td>
+                  <td style="padding:12px; border:1px solid #e5e7eb; color:#4b5563;"><span id="oldNote"></span></td>
               </tr>
               <tr>
-                  <td style="padding:12px; border:1px solid #e5e7eb; font-weight:bold;">개선 모델 (Log Decay)</td>
+                  <td style="padding:12px; border:1px solid #e5e7eb; font-weight:bold;">비교 모델 (Log Decay)</td>
                   <td style="padding:12px; border:1px solid #e5e7eb; color:#2563eb; font-weight:bold; font-size:16px;" id="rNew"></td>
-                  <td style="padding:12px; border:1px solid #e5e7eb;" class="highlight">차기작 흥행력을 더 높은 정확도로 예측함</td>
+                  <td style="padding:12px; border:1px solid #e5e7eb;" ><span id="newNote"></span></td>
               </tr>
           </table>
       </div>
@@ -72,13 +72,15 @@ const kValues = Array.from({length: 15}, (_, i) => i + 1);
 const oldWeights = kValues.map(k => k <= Math.ceil(15 * 0.33) ? 1.0 : 0.5);
 const newWeights = kValues.map(k => 1.0 / Math.log2((k - 1) + 2)); // k번째 배우 = 1 / log2(k+1)
 
-new Chart(ctxWeight, {
+if (typeof Chart === 'undefined') {
+    ctxWeight.canvas.parentElement.textContent = '그래프를 불러오지 못했습니다. 아래 표에서 비교 결과를 확인하세요.';
+} else new Chart(ctxWeight, {
     type: 'line',
     data: {
         labels: kValues.map(k => `${k}번째`),
         datasets: [
-            { label: '기존 모델 (계단형 33%)', data: oldWeights, borderColor: '#ef4444', backgroundColor: '#ef4444', stepping: true },
-            { label: '개선 모델 (로그 감소)', data: newWeights, borderColor: '#2563eb', backgroundColor: '#2563eb', tension: 0.4 }
+            { label: '기존 모델 (계단형 33%)', data: oldWeights, borderColor: '#ef4444', backgroundColor: '#ef4444', stepped: true },
+            { label: '비교 모델 (로그 감소)', data: newWeights, borderColor: '#2563eb', backgroundColor: '#2563eb', tension: 0.4 }
         ]
     },
     options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 1.2 } } }
@@ -95,14 +97,25 @@ function pearsonCorrelation(x, y) {
 
     const num = (n * sumXY) - (sumX * sumY);
     const den = Math.sqrt(((n * sumX2) - (sumX * sumX)) * ((n * sumY2) - (sumY * sumY)));
-    return den === 0 ? 0 : num / den;
+    return den > 0 && n >= 2 ? num / den : null;
 }
 
-// 3. 증명 실행 함수
+// 3. 비교 실행 함수
 async function runProof() {
     try {
         const r = await fetch(`data/search_index.json?v=${TS}`);
-        const movies = await r.json();
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const data = await r.json();
+        const unique = new Map();
+        for (const m of data) {
+            if (!['한국','대한민국'].includes(String(m.nation || '').trim()) && m.repNation !== 'K') continue;
+            const date = String(m.openDt || '').replace(/-/g,'');
+            const count = Number(String(m.audiAcc || '').replace(/,/g,''));
+            if (!/^\d{8}$/.test(date) || !(count > 0) || !Number.isFinite(count)) continue;
+            const key = m.movieCd || (m.movieNm + '|' + date);
+            if (!unique.has(key) || unique.get(key).audiAcc < count) unique.set(key,{...m,openDt:date,audiAcc:count});
+        }
+        const movies = [...unique.values()];
 
         let actorsSP_Old = {};
         let actorsSP_New = {};
@@ -118,17 +131,22 @@ async function runProof() {
         movies.forEach(m => {
             const yr = parseInt(m.openDt.slice(0,4));
             const audi = parseInt(String(m.audiAcc).replace(/,/g, '')) || 0;
-            const isKor = m.nation === '한국' || m.repNation === 'K';
-            if (!yr || audi === 0 || !isKor) return;
+            if (!yr || audi <= 0) return;
 
-            const actors = m.actors || [];
+            const seen = new Set();
+            const actors = (m.actors || []).filter(a => {
+                const id = String(a.id || '').trim();
+                if (!id || seen.has(id)) return false;
+                seen.add(id);
+                return true;
+            });
             const c_i = Math.max(1, actors.length);
             const totalY = YearTotals[yr];
             const wTime = Math.max(0.1, (yr - 2000) / 10);
 
             actors.forEach((a, idx) => {
-                const name = a.name;
-                if (!name) return;
+                const name = String(a.id || '').trim();
+
 
                 // 2003~2022년 데이터로 두 가지 SP 점수 축적
                 if (yr >= 2003 && yr <= 2022) {
@@ -162,14 +180,17 @@ async function runProof() {
             }
         }
 
-        const rOld = pearsonCorrelation(arrX_old, arrY).toFixed(4);
-        const rNew = pearsonCorrelation(arrX_new, arrY).toFixed(4);
-
-        document.getElementById('loadingMsg').style.display = 'none';
+        const oldR = pearsonCorrelation(arrX_old, arrY);
+        const newR = pearsonCorrelation(arrX_new, arrY);
+        const valid = oldR !== null && newR !== null;
+        const note = (a,b) => !valid ? '비교 불가' : a.toFixed(4) === b.toFixed(4) ? '표시값 동일' : a>b ? '더 큰 상관계수' : '더 작은 상관계수';
+        document.getElementById('rOld').textContent = oldR?.toFixed(4) ?? '산출 불가';
+        document.getElementById('rNew').textContent = newR?.toFixed(4) ?? '산출 불가';
+        document.getElementById('oldNote').textContent = note(oldR,newR);
+        document.getElementById('newNote').textContent = note(newR,oldR);
+        document.getElementById('loadingMsg').textContent = '비교 대상 ' + arrY.length.toLocaleString('ko-KR') +
+          '명 · 양쪽 기간 모두 관객수가 확인된 국내 영화에 출연한 배우 ID 기준. 연도별 분모는 관객수가 있는 국내 영화만 포함합니다. 영화마다 ID가 확인된 배우를 중복 없이 원래 순서로 집계합니다. 두 상관계수의 차이만으로 예측 우위나 통계적 유의성을 판단할 수 없습니다.';
         document.getElementById('resultBox').style.display = 'block';
-        
-        document.getElementById('rOld').innerText = rOld;
-        document.getElementById('rNew').innerText = rNew;
 
     } catch (e) { 
         document.getElementById('loadingMsg').innerHTML = "<span style='color:red;'>데이터 처리 중 오류가 발생했습니다.</span>";

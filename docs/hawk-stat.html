@@ -152,7 +152,7 @@ async function analyze() {
 
     document.getElementById('loadingMsg').style.display = 'none';
     document.getElementById('statSummary').style.display = 'block';
-    document.getElementById('chartsContainer').style.display = 'block';
+    document.getElementById('chartsContainer').style.display = validActors.length ? 'block' : 'none';
 
     document.getElementById('totActors').innerText = targets.length;
     document.getElementById('validActors').innerText = validActors.length;
@@ -165,7 +165,12 @@ async function analyze() {
         document.getElementById('excludedList').innerHTML = "<span class='actor-tag' style='color:green;'>제외된 배우 없음</span>";
     }
 
-    if (validActors.length === 0) return;
+    if (validActors.length === 0) {
+        const notice = document.getElementById('loadingMsg');
+        notice.textContent = '분석 가능 배우가 0명입니다. 기준일 전후에 비교할 수 있는 유효한 여론 데이터가 없어 차트를 표시하지 않습니다.';
+        notice.style.display = 'block';
+        return;
+    }
 
     new Chart(document.getElementById('chartTotal').getContext('2d'), {
         type: 'bar',

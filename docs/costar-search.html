@@ -62,6 +62,7 @@ li { padding:8px 0; border-bottom:1px dashed #e5e7eb; }
       <ul id="autocompleteList" class="dropdown"></ul>
     </div>
     <button type="submit" class="btn" data-i18n-key="searchBtn" style="padding: 10px 20px;">검색</button>
+    <label style="font-size:14px;"><input type="checkbox" id="onlyActors" checked> 배우만 검색</label>
     <label style="width:100%;font-size:13px;">시너지 계산 기준:
       <select id="synergyMode"><option value="snapshot">전체 연구 snapshot</option><option value="pre-event">사건 이전 개봉작만</option></select>
       <input id="synergyEventDate" type="date" aria-label="실제 사건일">
@@ -70,6 +71,7 @@ li { padding:8px 0; border-bottom:1px dashed #e5e7eb; }
   </form>
 
   <div id="msg" class="note" style="margin-top:10px;"></div>
+  <div id="identities" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;"></div>
   <ul id="out" class="list"></ul>
 
   <div id="chart-container" style="display:none; margin-top: 40px;">
@@ -270,24 +272,64 @@ function buildSynergyBadge(targetId, targetName, actor) {
     return ` <span style="font-size:11px; color:${color}; font-weight:bold; cursor:help;" title="${title}">[시너지 ${sign}${value.toFixed(1)}%]</span>`;
 }
 
+const onlyActors = document.getElementById('onlyActors');
+const creditsOf = m => onlyActors.checked ? (m.actors || []) : [...(m.actors || []), ...(m.directors || [])];
+const personId = p => String(p.id || '').trim() || 'name:' + p.name;
 function buildPeopleMap() {
-    MOVIES.forEach(m => {
-        const list = [...(m.actors||[]), ...(m.directors||[])];
-        list.forEach(p => {
-            const id = (p.id && p.id.trim()) ? p.id : `name:${p.name}`;
-            if (!PEOPLE_MAP[p.name]) PEOPLE_MAP[p.name] = [];
-            
-            if (!PEOPLE_MAP[p.name].some(x => x.id === id)) {
-                PEOPLE_MAP[p.name].push({ id: id, count: 0 });
+    PEOPLE_MAP = Object.create(null);
+    for (const m of MOVIES) {
+        const seen = new Set();
+        for (const p of creditsOf(m)) {
+            if (!p.name) continue;
+            const id = personId(p);
+            if (seen.has(id)) continue;
+            seen.add(id);
+            const entries = PEOPLE_MAP[p.name] ||= [];
+            let person = entries.find(x => x.id === id);
+            if (!person) {
+                person = {id, count:0, examples:[]};
+                entries.push(person);
             }
-            const entry = PEOPLE_MAP[p.name].find(x => x.id === id);
-            entry.count++;
-        });
-    });
-    for (const k in PEOPLE_MAP) {
-        PEOPLE_MAP[k].sort((a,b) => b.count - a.count);
+            person.count++;
+            person.examples.push({title:m.movieNm || m.movieCd, audience:safeParseInt(m.audiAcc)});
+        }
+    }
+    for (const entries of Object.values(PEOPLE_MAP)) {
+        entries.sort((a,b) => b.count - a.count);
+        for (const e of entries) e.examples.sort((a,b) => b.audience-a.audience);
     }
 }
+function chooseIdentity(name,candidates,tokens,position) {
+    const box = document.getElementById('identities');
+    document.getElementById('msg').textContent = name + ' · 검색할 인물을 선택하세요.';
+    for (const c of candidates) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'btn';
+        button.style.whiteSpace = 'normal';
+        const example = c.examples.slice(0,2).map(x => x.title).join(', ');
+        button.textContent = name + ' · ' + (c.id.startsWith('name:') ? 'ID 미기재' : 'ID '+c.id) +
+          ' · '+c.count+'편 · '+example;
+        button.addEventListener('click',()=>{
+            tokens[position] = name + '#' + c.id;
+            inputEl.value = tokens.join(', ');
+            search();
+        });
+        box.append(button);
+    }
+}
+let searchVersion = 0;
+function clearResults() {
+    ++searchVersion;
+    for (const id of ['identities','msg','out']) document.getElementById(id).replaceChildren();
+    for (const id of ['chart-container','sentiment-compare-container']) document.getElementById(id).style.display='none';
+}
+onlyActors.addEventListener('change',()=>{
+    buildPeopleMap();
+    closeDropdown();
+    clearResults();
+    if (inputEl.value.split(',').filter(x=>x.trim()).length>=2) search();
+});
 
 async function fetchPersonFilmos(id) {
     if (!id || id.startsWith('name:')) return null;
@@ -314,6 +356,7 @@ const dropdownEl = document.getElementById('autocompleteList');
 let currentFocus = -1;
 
 inputEl.addEventListener('input', function() {
+    clearResults();
     const rawVal = this.value;
     const parts = rawVal.split(',').map(s => s.trim());
     let currentTyping = parts.pop();
@@ -333,21 +376,24 @@ inputEl.addEventListener('input', function() {
 
     if (lockedActors.length === 0) {
         MOVIES.forEach(m => {
-            (m.actors || []).forEach(a => {
-                if (a.name.includes(currentTyping)) {
+            creditsOf(m).forEach(a => {
+                if (a.name?.includes(currentTyping)) {
                     candidatesMap.set(a.name, (candidatesMap.get(a.name) || 0) + 1);
                 }
             });
         });
     } else {
         const coMovies = MOVIES.filter(m => {
-            const movieActors = (m.actors || []).map(a => a.name);
-            return lockedActors.every(locked => movieActors.includes(locked));
+            const cast = creditsOf(m);
+            return lockedActors.every(locked => {
+                const [name,id] = locked.split('#');
+                return cast.some(a => id ? personId(a) === id : a.name === name);
+            });
         });
 
         coMovies.forEach(m => {
-            (m.actors || []).forEach(a => {
-                if (!lockedActors.includes(a.name) && a.name.includes(currentTyping)) {
+            creditsOf(m).forEach(a => {
+                if (!lockedActors.some(token => token.split('#')[0] === a.name) && a.name?.includes(currentTyping)) {
                     candidatesMap.set(a.name, (candidatesMap.get(a.name) || 0) + 1);
                 }
             });
@@ -416,6 +462,9 @@ function closeDropdown() { dropdownEl.style.display = 'none'; }
 document.addEventListener('click', function(e) { if (e.target !== inputEl) closeDropdown(); });
 
 async function search(){
+  clearResults();
+  const version = searchVersion;
+  closeDropdown();
   const f = new FormData(document.getElementById('f'));
   const qRaw = f.get('q');
   if (!qRaw) return;
@@ -428,6 +477,7 @@ async function search(){
   }
 
   if (MOVIES.length === 0) await loadIndex();
+  if (version !== searchVersion) return;
 
   const targetIds = [];
   const displayNames = [];
@@ -441,7 +491,11 @@ async function search(){
       const explicitId = (tokens[nameIndex].split('#')[1] || '').trim();
       const chosen = explicitId ? candidates.find(c => c.id === explicitId) : (candidates.length === 1 ? candidates[0] : null);
       if (!chosen) {
-          document.getElementById('msg').textContent = `'${name}'의 ID를 확인해 이름#ID로 입력해주세요. 후보: ${candidates.map(c => c.id).join(', ')}`;
+          chooseIdentity(name,candidates,tokens,nameIndex);
+          return;
+      }
+      if (targetIds.includes(chosen.id)) {
+          document.getElementById('msg').textContent = '같은 인물을 두 번 선택했습니다. 서로 다른 인물을 선택해주세요.';
           return;
       }
       targetIds.push(chosen.id);
@@ -463,20 +517,14 @@ async function search(){
   const referenceName = displayNames[0];
 
   let commonMovies = MOVIES.filter(m => {
-      const cast = [...(m.actors||[]), ...(m.directors||[])];
-      return targetIds.every(tid => {
-          if (tid.startsWith('name:')) {
-              const tName = tid.replace('name:', '');
-              return cast.some(c => c.name === tName);
-          } else {
-              return cast.some(c => c.id === tid);
-          }
-      });
+      const ids = new Set(creditsOf(m).map(personId));
+      return targetIds.every(id => ids.has(id));
   });
 
   const firstRealId = targetIds.find(id => !id.startsWith('name:'));
   if (firstRealId) {
       const detailedFilmos = await fetchPersonFilmos(firstRealId);
+      if (version !== searchVersion) return;
       if (detailedFilmos) {
           commonMovies = commonMovies.map(m => {
               const match = detailedFilmos.find(df => df.movieCd === m.movieCd);
@@ -503,7 +551,7 @@ async function search(){
       let castStr = "";
       if (m.actors) {
           const d = m.actors.slice(0, 10).map(a => {
-            const isTarget = names.includes(a.name); 
+            const isTarget = targetIds.includes(personId(a)); 
             const style = isTarget ? 'font-weight:bold; color:#000;' : '';
             
             const pid = (a.id && a.id.trim()) ? a.id : `name:${a.name}`;
@@ -536,6 +584,7 @@ async function search(){
       if (m.openDt) validMovies.push({ ...m, audiAcc: audiNum });
   }
 
+  if (typeof moment === 'undefined') return;
   let minDate = undefined;
   let maxDate = moment().toDate(); 
 
@@ -553,7 +602,7 @@ async function search(){
       minDate = moment().subtract(1, 'years').toDate();
   }
 
-  drawChart(validMovies, minDate, maxDate);
+  if (typeof Chart !== "undefined") drawChart(validMovies, minDate, maxDate);
   drawSentimentCompare(names, minDate, maxDate, targetIds);
 }
 
