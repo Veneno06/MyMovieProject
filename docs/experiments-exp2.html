@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n-key="actorReunion">배우 재출연 비교 – K-Movie A Archive</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/translator.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof STRINGS === 'undefined') return;
+      STRINGS.ko.actorReunion = '배우 재출연 비교';
+      STRINGS.en.actorReunion = 'Actor Reunion Comparison';
+    });
+  </script>
+  <style>
+    [hidden] {display:none!important}
+    main {font-size:15px;line-height:1.65;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
+    main h1 {font-size:1.55rem;letter-spacing:-.04em;margin:2px 0 4px}
+    main h2 {font-size:1.13rem;letter-spacing:-.035em;margin:0}
+    main section {margin:25px 0;padding-top:20px;border-top:1px solid var(--bd)}
+    p {margin:7px 0}
+    main .note,details {font-size:13px;color:#526278}
+    main .line {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+    main .idx {font-size:.82rem;font-weight:700;color:#255bc2;margin-right:7px}
+    .note a {font-weight:600}
+    .bar {display:flex;background:#edf1f7;overflow:hidden;border-radius:4px;height:13px;margin:6px 0 11px}
+    .bar i {background:#2563eb}
+    .bar i+i {background:#9cb1ce}
+    .cards {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+    .cards div {border:1px solid var(--bd);border-radius:8px;padding:12px 15px;background:#fff}
+    .cards div:first-child {background:#f0f6ff;border-color:#c4d9fa}
+    .cards strong {font-size:1.36rem;display:block;line-height:1.4;letter-spacing:-.025em}
+    .cards div:first-child strong,.result {color:#1d51ad}
+    .result {font-weight:600;margin:8px 0}
+    .flow {overflow-x:auto;max-width:100%;margin:12px 0 7px}
+    table {border-collapse:collapse;width:100%;font-size:14px;text-align:right;color:#23334c;background:white}
+    th,td {white-space:nowrap;border-bottom:1px solid var(--bd);padding:9px 11px}
+    th {background:#f5f7fa;color:#3f5068;font-weight:600}
+    th:first-child,td:first-child {text-align:left}
+    tr.delta td {background:#eff6ff;font-weight:600}
+    .good {color:#006d67}.bad {color:#a0431b}
+    summary {cursor:pointer;color:#234e8b;font-weight:600;padding:5px 0}
+    input,select {border:1px solid #cbd5e1;border-radius:6px;background:white;padding:7px 9px;font:inherit;color:inherit;max-width:100%}
+    main button.btn {font-family:inherit;padding:6px 10px}
+    button:disabled {opacity:.5;cursor:default}
+    .tools {display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}
+    .status {padding:15px;background:#f5f8fc;border-radius:6px;margin:20px 0}
+    .measure {min-width:110px}
+    .measure span {display:block;height:4px;background:#e8edf4;border-radius:2px;margin-top:4px}
+    .measure i {display:block;height:100%;border-radius:2px;background:#3066c8}
+    #actors .flow {max-height:355px}
+    #actors th {position:sticky;top:0}
+    @media(max-width:660px){
+      main h2 {font-size:1.03rem}
+      .cards {grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+      .cards div {padding:9px}
+      .cards strong {font-size:1.16rem}
+      th,td {padding:8px;font-size:13px}
+      body {padding:14px 4px}
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="ctrls" aria-label="주요 메뉴">
+    <a href="index.html" class="btn" data-i18n-key="home">홈</a>
+    <a href="title-search.html" class="btn" data-i18n-key="movieTitleSearch">영화 검색 (제목)</a>
+    <a href="search.html" class="btn" data-i18n-key="movieSearchPeriod">영화 검색 (기간)</a>
+    <a href="people-search.html" class="btn" data-i18n-key="peopleSearch">배우/감독 검색</a>
+    <a href="costar-search.html" class="btn" data-i18n-key="costarSearch">공동 출연 검색</a>
+    <a href="saved.html" class="btn" data-i18n-key="savedList">저장 목록</a>
+    <a href="experiments-exp.html" class="btn active" data-i18n-key="experiments" aria-current="location">실험</a>
+  </nav>
+
+  <main>
+    <div class="line">
+      <div><span class="note">실험 2</span><h1 data-i18n-key="actorReunion">배우 재출연 비교</h1></div>
+      <a class="btn" data-i18n-key="starPowerTimeSeries" href="experiments-exp1.html">스타 파워 시계열</a>
+    </div>
+    <p>같은 동료와 다시 출연한 배우의 비율과 출연작의 시장 점유율 변화를 비교합니다.</p>
+    <p class="note" id="source"></p>
+    <p id="progress" role="status" class="status">국내 영화와 출연 기록을 불러오는 중입니다…</p>
+    <noscript>이 페이지는 자바스크립트가 필요합니다.</noscript>
+    <div id="content" hidden>
+      <section>
+        <h2><span class="idx">01</span>과거 동료와 다시 출연한 배우는 얼마나 될까?</h2>
+        <div class="cards" id="cards"></div>
+        <div class="bar" id="shares" aria-hidden="true"><i></i><i></i></div>
+        <p id="counts" class="note"></p>
+        <p class="note">동료 ID를 확인한 개봉일이 2일 이상인 배우를 한 명씩 셉니다. 같은 동료가 다른 날 다시 등장하면 O, 관측 기록에 없으면 X입니다. 관객수가 없는 작품도 이력에는 포함합니다.</p>
+        <details id="actors">
+          <summary>전체 배우 O/X 명단과 출연 이력 찾기</summary>
+          <div class="tools">
+            <input type="search" id="query" placeholder="배우 이름 또는 ID" aria-label="배우 이름 또는 ID">
+            <select id="pick" aria-label="재출연 판정"><option value="">전체</option><option value="O">O · 재출연</option><option value="X">X · 미관측</option><option value="NA">판정 불가</option></select>
+          </div>
+          <div id="records"></div>
+          <div class="tools"><button class="btn" id="prev" type="button">이전</button><span id="count"></span><button class="btn" id="next" type="button">다음</button></div>
+          <p>배우 이름을 선택하면 스타 파워 시계열에서 해당 배우의 공동출연 이력을 확인할 수 있습니다.</p>
+        </details>
+      </section>
+      <section>
+        <h2><span class="idx">02</span>같은 배우가 재출연했을 때 성과가 달랐을까?</h2>
+        <p class="result" id="pairedInfo"></p>
+        <div id="paired"></div>
+        <p class="note">관객수가 양수인 연속 두 측정일의 W_market 차이(뒤 − 앞)를 구합니다. 뒤 측정일의 측정 작품에서 그날 이전에 함께한 동료가 확인되면 재출연 구간입니다. 이때 앞 측정일과 사이에 있는 관객수 결측일도 과거 이력으로 인정합니다.</p>
+        <details><summary>시장 점유율과 비교 대상</summary>
+          <p>W_market은 작품 누적관객수를 같은 개봉연도에 양의 관객수가 확인된 국내 영화의 누적관객수 합으로 나눈 값입니다. 같은 날 여러 편이면 측정 가능한 작품의 평균을 씁니다. 같은 영화의 출연진은 같은 점유율을 받습니다.</p>
+          <p>과거 동료 기록이 없거나 출연진 정보 부족으로 판단할 수 없는 구간은 제외합니다. 각 배우의 두 구간 유형별 상승률과 평균 변화량을 먼저 구한 후 배우마다 같은 가중치를 적용합니다. %p는 두 비율의 차이입니다.</p>
+          <p id="pairedMissing"></p>
+        </details>
+      </section>
+      <section>
+        <h2><span class="idx">03</span>시너지 지수의 방향에 따라 재출연과 성과가 달랐을까?</h2>
+        <p>분석 배우를 A, 과거 동료를 B로 둡니다. B→A는 A가 받은 지수이고 A→B는 B가 받은 지수입니다.</p>
+        <div id="direction"></div>
+        <p class="note">한 건은 A의 한 구간에서 과거 동료 B 한 명을 확인한 기록입니다. 재출연율은 그 동료가 뒤 측정일에 다시 등장한 비율입니다. 상승률과 평균 변화는 재출연 건만 집계합니다. 여러 동료가 함께 돌아오면 같은 구간의 성과도 여러 번 반영됩니다.</p>
+        <details><summary>시너지 계산식과 02번의 기준이 다른 이유</summary>
+          <p>두 지수는 앞 측정일 직전까지의 작품으로 계산합니다. 비교하는 두 날짜의 작품은 지수에서 제외합니다. 앞 측정일에 처음 만난 배우도 포함하는 02번과 비교 대상이 다릅니다.</p>
+          <p>지수 B→A = 100 × (B와 함께 출연한 A의 평균 W_market ÷ B 없이 출연한 A의 평균 W_market − 1). A→B는 A와 B를 바꿔 계산합니다.</p>
+          <p>같은 영화의 점유율은 두 배우에게 같습니다. 두 방향의 공동출연 평균도 같으므로 지수의 차이는 각자 상대 없이 출연한 작품의 평균에서 생깁니다. 지수가 더 커도 음수일 수 있습니다. 배우 개인의 관객 기여도나 인과관계는 확인할 수 없습니다.</p>
+          <p id="skipped"></p>
+        </details>
+      </section>
+      <section>
+        <h2><span class="idx">04</span>차이가 얼마나 확실하고, 나중에도 같은 방향일까?</h2>
+        <p>02번과 03번의 평균 시장 점유율 변화 차이를 기간별로 비교합니다. 95% 신뢰구간이 0을 포함하면 차이의 방향을 확정하기 어렵습니다.</p>
+        <div class="tools"><label for="split">후기 시작 연도</label><select id="split"></select><span id="periodStatus" class="note" role="status"></span></div>
+        <div id="checks"></div>
+        <p class="note" id="stability"></p>
+        <p class="note">전체에는 진행 중인 연도도 포함합니다. 전기와 후기는 뒤 측정일을 기준으로 나누고 올해는 제외합니다. 과거 자료를 나눠 본 탐색 결과입니다. 향후 새로 수집할 자료에서의 재현 여부는 아직 알 수 없습니다.</p>
+        <details><summary>신뢰구간의 계산 방법과 한계</summary>
+          <p>배우 A를 단위로 해당 배우의 구간을 묶어 복원추출하는 부트스트랩을 2,000회 반복합니다. 각 차이의 2.5%와 97.5% 분위수를 표시합니다. 각 기간에서 02번은 양쪽 구간이 있는 배우만, 03번은 지수 비교가 가능한 재출연 건이 있는 A만 셉니다.</p>
+          <p>여러 배우가 같은 영화에 출연하면서 생기는 상관은 완전히 보정하지 못합니다. 기간 간 배우가 겹칠 수 있고, 당시 확보할 수 없었던 누적 관객수와 연간 분모를 사용합니다. 신뢰구간은 개별 비교용이며 연도를 여러 번 바꿔 살펴본 결과에는 다중검정 보정이 적용되지 않습니다. — 는 산출할 수 없는 값입니다.</p>
+        </details>
+      </section>
+    </div>
+  </main>
+</div>
+<script type="text/plain" id="analysis-code">
+'use strict';
+// 기존 모델의 배우별 개봉일 · 관객수 · 작품별 W_market과 시너지 공식을 같은 조건으로 사용한다.
+// 이 워커의 전역 범위에서만 비교 분석 모듈을 연결한다.
+const valid=Number.isFinite;
+const div=(a,b)=>b>0?a/b:null;
+const diff=(a,b)=>valid(a)&&valid(b)?a-b:null;
+const bucket=()=>({n:0,hits:0,up:0,sum:0});
+function add(g,delta,hit=true){
+  g.n++;
+  if(hit){g.hits++;g.sum+=delta;if(delta>0)g.up++;}
+}
+function totals(g,v){
+  g.n+=v.n; g.hits+=v.hits; g.up+=v.up; g.sum+=v.sum;
+}
+const bundle=()=>({paired:[bucket(),bucket()],direction:[bucket(),bucket(),bucket(),bucket()],unknown:0,skipped:0});
+function merge(g,v){
+  g.paired.forEach((b,i)=>totals(b,v.paired[i]));
+  g.direction.forEach((b,i)=>totals(b,v.direction[i]));
+  g.unknown+=v.unknown;g.skipped+=v.skipped;
+}
+function build(actors,config,formula){
+  const prefixes=new Map(), years=new Set(), rows=[], series=[];
+  for(const a of actors.values()){
+    const sums=[0];
+    for(const f of a.scored)sums.push(sums[sums.length-1]+f.sp);
+    prefixes.set(a.id,{sums,films:a.scored});
+  }
+  function prior(id,date){
+    const p=prefixes.get(id);
+    if(!p)return {n:0,sum:0};
+    let lo=0,hi=p.films.length;
+    while(lo<hi){const mid=(lo+hi)>>>1;if(p.films[mid].date<date)lo=mid+1;else hi=mid;}
+    return {n:lo,sum:p.sums[lo]};
+  }
+  function index(j,total){
+    if(!j.n||total.n<=j.n||total.sum<=j.sum)return null;
+    return formula.synergy(j.sum/j.n,(total.sum-j.sum)/(total.n-j.n));
+  }
+  for(const a of actors.values()){
+    const past=new Set(), repeat=new Set(), beforeStart=new Map(), yearly=new Map();
+    let prev=null,cursor=0,days=0;
+    for(const day of a.days){
+      const today=new Set(),scored=new Set();
+      let incomplete=false;
+      for(const f of day.films){
+        let others=0;
+        for(const b of f.cast){
+          if(!b.id||a.id===b.id)continue;
+          today.add(b.id);others++;
+          if(valid(f.sp))scored.add(b.id);
+        }
+        if(valid(f.sp)&&(f.missingIds||!others))incomplete=true;
+      }
+      if(today.size)days++;
+      for(const id of today)if(past.has(id))repeat.add(id);
+      if(valid(day.sp)&&prev){
+        const yr=Number(day.date.slice(0,4));
+        years.add(yr);
+        if(!yearly.has(yr))yearly.set(yr,bundle());
+        const group=yearly.get(yr),delta=day.sp-prev.sp;
+        // ② 뒤 측정일 직전까지 확인한 동료. 앞 측정일과 중간 결측일도 이력에 포함.
+        if([...scored].some(id=>past.has(id)))add(group.paired[0],delta);
+        else if(past.size&&!incomplete)add(group.paired[1],delta);
+        else group.unknown++;
+        // ③ 기존 시계열 보조 분석과 같이 앞 측정일보다 이른 작품만 사용.
+        while(cursor<a.days.length && a.days[cursor].date<prev.date){
+          for(const f of a.days[cursor++].films)for(const b of f.cast){
+            if(!b.id||b.id===a.id)continue;
+            if(!beforeStart.has(b.id))beforeStart.set(b.id,{n:0,sum:0});
+            const joint=beforeStart.get(b.id);
+            if(valid(f.sp)){joint.n++;joint.sum+=f.sp;}
+          }
+        }
+        if(incomplete)group.skipped++;
+        else{
+          const base=prior(a.id,prev.date);
+          for(const [id,joint] of beforeStart){
+            const toA=index(joint,base),toB=index(joint,prior(id,prev.date));
+            const k=!valid(toA)||!valid(toB)?3:toA>toB?0:toA<toB?1:2;
+            add(group.direction[k],delta,scored.has(id));
+          }
+        }
+      }
+      if(valid(day.sp))prev=day;
+      for(const id of today)past.add(id);
+    }
+    const status=days<2?'NA':repeat.size?'O':'X';
+    rows.push({id:a.id,name:a.name,status,days,partners:past.size,repeat:repeat.size});
+    if(yearly.size)series.push(yearly);
+  }
+  rows.sort((a,b)=>a.name.localeCompare(b.name,'ko')||a.id.localeCompare(b.id));
+  const yes=rows.filter(r=>r.status==='O').length,no=rows.filter(r=>r.status==='X').length;
+  return {rows,yes,no,series,years:[...years].sort((a,b)=>a-b),cutoff:config.cutoffDate};
+}
+// 하나의 표본은 배우 A 한 명의 해당 기간 기록 전체다. ②는 배우 동일 가중, ③은 재출연 건 가중.
+function summarize(series,start=-Infinity,end=Infinity){
+  const all=bundle(), paired=[],weighted=[],right=[bucket(),bucket()];
+  for(const actor of series){
+    const part=bundle();
+    for(const [yr,v] of actor)if(yr>=start&&yr<=end)merge(part,v);
+    merge(all,part);
+    const [hit,miss]=part.paired;
+    if(hit.n&&miss.n){
+      paired.push([hit.sum/hit.n,1,miss.sum/miss.n,1]);
+      part.paired.forEach((g,i)=>{right[i].n+=g.n;right[i].up+=g.up/g.n;right[i].sum+=g.sum/g.n;});
+    }
+    const [a,b]=part.direction;
+    if(a.hits||b.hits)weighted.push([a.sum,a.hits,b.sum,b.hits]);
+  }
+  const pairedStats=right.map(r=>({n:r.n,up:div(r.up,paired.length),mean:div(r.sum,paired.length)}));
+  const direction=all.direction.map(g=>({n:g.n,hits:g.hits,rate:div(g.hits,g.n),up:div(g.up,g.hits),mean:div(g.sum,g.hits)}));
+  return {n:paired.length,paired:pairedStats,direction,unknown:all.unknown,skipped:all.skipped,
+    effects:[estimate(paired),estimate(weighted)]};
+}
+function estimate(list){
+  let x=0,n=0,y=0,m=0;
+  for(const r of list){x+=r[0];n+=r[1];y+=r[2];m+=r[3];}
+  const value=diff(div(x,n),div(y,m)),result={actors:list.length,value,ci:null};
+  if(value===null||list.length<2||list.filter(r=>r[1]).length<2||list.filter(r=>r[3]).length<2)return result;
+  let seed=12262026;
+  const samples=[];
+  for(let k=0;k<2000;k++){
+    let sx=0,sn=0,sy=0,sm=0;
+    for(let j=0;j<list.length;j++){
+      seed=(Math.imul(1664525,seed)+1013904223)>>>0;
+      const p=list[Math.floor((seed/4294967296)*list.length)];
+      sx+=p[0];sn+=p[1];sy+=p[2];sm+=p[3];
+    }
+    if(sn&&sm)samples.push(sx/sn-sy/sm);
+  }
+  if(samples.length===2000&&samples.some(v=>v!==samples[0])){
+    samples.sort((a,b)=>a-b);
+    result.ci=[samples[49],samples[1949]];
+  }
+  return result;
+}
+let source,completeYears;
+function compare(split){
+  if(!completeYears.includes(split)||split<=completeYears[0])throw new Error('연도 범위를 확인하세요.');
+  const end=completeYears.at(-1);
+  return {split,end,early:summarize(source.series,-Infinity,split-1).effects,late:summarize(source.series,split,end).effects};
+}
+self.Exp1Patterns={build};
+self.onmessage=async({data})=>{
+  try{
+    if(data.split){self.postMessage({type:'check',period:compare(data.split)});return;}
+    importScripts(data.model);
+    const response=await fetch(data.index,{cache:'no-cache'});
+    if(!response.ok)throw new Error('영화 데이터 응답 '+response.status);
+    const input=await response.json();
+    if(!Array.isArray(input)||!input.length)throw new Error('영화 데이터가 비어 있습니다.');
+    self.postMessage({type:'progress',text:'배우별 출연 이력과 시너지 지수를 계산하고 있습니다…'});
+    const model=self.Exp1Model.build(input,{events:[]},{metric:'simple'});
+    source=model.patterns();
+    self.postMessage({type:'progress',text:'배우별 구간을 묶어 신뢰구간을 계산하고 있습니다…'});
+    const now=new Date().getUTCFullYear();
+    completeYears=source.years.filter(y=>y<now);
+    const choices=completeYears.slice(1);
+    const split=choices.includes(2023)?2023:choices.at(-1);
+    self.postMessage({type:'ready',cutoff:source.cutoff,yes:source.yes,no:source.no,rows:source.rows,
+      choices,first:source.years[0],summary:summarize(source.series),period:split?compare(split):null});
+  }catch(e){self.postMessage({type:'error',message:String(e.message||e)});}
+};
+
+</script>
+<script>
+(()=>{
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const count=n=>n.toLocaleString('ko-KR');
+  const valid=Number.isFinite;
+  const rate=v=>valid(v)?(100*v).toFixed(2)+'%':'—';
+  const pp=(v,d=4)=>valid(v)?(v>0?'+':'')+(100*v).toFixed(d)+'%p':'—';
+  const difference=(a,b,d=4)=>valid(a)&&valid(b)?pp(a-b,d):'—';
+  function el(tag,...values){const e=document.createElement(tag);e.append(...values);return e;}
+  function grid(id,labels,rows,highlight=false){
+    const holder=el('div'),top=el('tr'),body=el('tbody');
+    holder.className='flow';holder.tabIndex=0;
+    for(const label of labels){const th=el('th',label);th.scope='col';top.append(th);}
+    for(const row of rows)body.append(el('tr',...row.map(x=>el('td',x))));
+    if(highlight&&rows.length)body.lastChild.className='delta';
+    holder.append(el('table',el('thead',top),body));$(id).replaceChildren(holder);
+  }
+  function meter(v){
+    if(!valid(v))return '—';
+    const bar=el('i'),out=el('div',rate(v),el('span',bar));
+    out.className='measure';bar.style.width=(v*100)+'%';return out;
+  }
+  let worker,data,page=0;
+  function roster(){
+    const q=$('query').value.trim().toLowerCase(),mode=$('pick').value;
+    const rows=data.rows.filter(r=>(!mode||mode===r.status)&&(!q||r.name.toLowerCase().includes(q)||r.id.includes(q)));
+    const total=Math.ceil(rows.length/25);
+    page=Math.max(0,Math.min(page,total-1));
+    const view=rows.slice(25*page,25*page+25).map(r=>{
+      const link=el('a',r.name||r.id);link.href='experiments-exp1.html?actor='+encodeURIComponent(r.id);
+      return [link,r.id,r.status==='NA'?'판정 불가':r.status,count(r.days),count(r.partners),r.status==='NA'?'—':count(r.repeat)];
+    });
+    grid('records',['배우','ID','O/X','관측일','전체 동료','재출연 동료'],view);
+    $('count').textContent=count(rows.length)+'명 · '+(total?page+1:0)+' / '+total;
+    $('prev').disabled=page===0;$('next').disabled=page+1>=total;
+  }
+  function analysis(d){
+    data=d;
+    const s=d.summary,n=d.yes+d.no,total=d.rows.length;
+    $('source').textContent='국내 영화 · W_market simple · 최종 개봉일 '+d.cutoff+' · 배우 ID '+count(total)+'명';
+    $('cards').replaceChildren(...[['재출연율',n?rate(d.yes/n):'—'],['O · 재출연',count(d.yes)+'명'],
+      ['X · 미관측',count(d.no)+'명'],['판정 불가',count(total-n)+'명']].map(([k,v])=>{
+        const label=el('span',k);label.className='note';return el('div',label,el('strong',v));
+      }));
+    $('shares').hidden=!n;
+    if(n){
+      $('shares').firstElementChild.style.width=100*d.yes/n+'%';
+      $('shares').lastElementChild.style.width=100*d.no/n+'%';
+    }
+    $('counts').textContent='판정 가능 '+count(n)+'명 가운데 재출연 '+count(d.yes)+'명(파랑) · 미관측 '+count(d.no)+'명(회청색)';
+    const [a,b]=s.paired;
+    $('pairedInfo').textContent='두 유형의 구간이 모두 있는 배우 '+count(s.n)+'명 · 배우별 동일 가중';
+    grid('paired',['구간 유형','구간 수','점유율 상승률','평균 점유율 변화'],[
+      ['재출연',count(a.n),meter(a.up),pp(a.mean)],['미관측',count(b.n),meter(b.up),pp(b.mean)],
+      ['재출연 − 미관측','',difference(a.up,b.up,2),difference(a.mean,b.mean)]],true);
+    $('pairedMissing').textContent='전체 측정 구간 중 판정 불가 '+count(s.unknown)+'개';
+    const labels=['A가 받은 지수가 더 큼','B가 받은 지수가 더 큼','두 지수 동일','한쪽 이상 계산 불가'];
+    const [x,y]=s.direction;
+    const rows=s.direction.map((v,i)=>[labels[i],count(v.hits)+' / '+count(v.n),rate(v.rate),meter(v.up),pp(v.mean)]);
+    rows.push(['첫째 행 − 둘째 행','',difference(x.rate,y.rate,2),difference(x.up,y.up,2),difference(x.mean,y.mean)]);
+    grid('direction',['과거 시너지 비교','재출연 / 비교 건수','재출연율','점유율 상승률','평균 점유율 변화'],rows,true);
+    $('skipped').textContent='뒤 측정일의 출연진 식별이 불완전해 제외한 구간 '+count(s.skipped)+'개';
+    for(const y of d.choices)$('split').append(new Option(y+'년',y));
+    validation(d.period);
+    $('progress').hidden=true;$('content').hidden=false;
+  }
+  function validation(period){
+    const rows=[],names=['02 · 재출연 − 미관측','03 · A 지수 우위 − B 지수 우위'];
+    const add=(label,k,r)=>{
+      const ci=r.ci,decision=!ci?'—':ci[0]>0?'양수':ci[1]<0?'음수':'0 포함';
+      const mark=el('span',decision);
+      mark.className=decision==='양수'?'good':decision==='음수'?'bad':'';
+      rows.push([names[k],label,count(r.actors),pp(r.value),ci?ci.map(x=>pp(x)).join(' ~ '):'—',mark]);
+    };
+    const signs=[];
+    for(let k=0;k<2;k++){
+      add('전체',k,data.summary.effects[k]);
+      if(!period)continue;
+      const {early,late,split,end}=period;
+      add(data.first+'–'+(split-1),k,early[k]);add(split+'–'+end,k,late[k]);
+      const a=early[k].value,b=late[k].value;
+      signs.push('0'+(k+2)+' '+(!valid(a)||!valid(b)?'비교 불가':!a||!b?'차이 0 포함':a*b>0?'전기와 후기의 방향 일치':'전기와 후기의 방향 반대'));
+    }
+    grid('checks',['비교','시기','배우 수','평균 변화 차이','95% 신뢰구간','0 기준'],rows);
+    $('stability').textContent=signs.length?signs.join(' · ')+' (추정값의 부호 기준)':'기간을 나눌 수 있는 연도가 부족합니다.';
+    $('split').disabled=!period;
+    if(period)$('split').value=period.split;
+    $('periodStatus').textContent='';
+  }
+  $('actors').ontoggle=()=>{if(data&&$('actors').open)roster();};
+  $('query').oninput=$('pick').onchange=()=>{page=0;roster();};
+  $('prev').onclick=()=>{page--;roster();};
+  $('next').onclick=()=>{page++;roster();};
+  $('split').onchange=()=>{
+    $('split').disabled=true;$('periodStatus').textContent='기간별 재계산 중…';
+    $('checks').replaceChildren();$('stability').textContent='';
+    worker.postMessage({split:Number($('split').value)});
+  };
+  function fail(message){
+    $('progress').hidden=false;
+    const retry=el('button','다시 시도');retry.type='button';retry.className='btn';retry.onclick=()=>location.reload();
+    $('progress').replaceChildren('분석을 불러오지 못했습니다. '+message+' ',retry);
+    $('periodStatus').textContent='';worker?.terminate();
+  }
+  try{
+    const url=URL.createObjectURL(new Blob([$('analysis-code').textContent],{type:'text/javascript'}));
+    worker=new Worker(url);
+    worker.onerror=()=>{URL.revokeObjectURL(url);fail('사이트의 계산 파일과 연결 상태를 확인하세요.');};
+    worker.onmessage=({data:d})=>{
+      URL.revokeObjectURL(url);
+      if(d.type==='ready')analysis(d);
+      else if(d.type==='check')validation(d.period);
+      else if(d.type==='progress')$('progress').textContent=d.text;
+      else fail(d.message);
+    };
+    worker.postMessage({model:new URL('assets/exp1-model.js',document.baseURI).href,index:new URL('data/search_index.json',document.baseURI).href});
+  }catch(e){fail(e.message);}
+})();
+
+</script>
+</body>
+</html>
