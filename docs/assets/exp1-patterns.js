@@ -203,11 +203,83 @@
         noIndex:valid.length===selected.length?0:selected.length-valid.length};
       summaryCache.set(scope,out);return out;
     }
+    // 재출연 이력은 관객수 결측 여부와 무관하게 개봉일 순서대로 확인합니다.
+    // 같은 날 개봉한 작품은 하나의 관측일로 묶습니다.
+    function career(a, detail=false) {
+      const history=new Map(), repeated=new Set(), outcomes=[[],[]];
+      let creditDays=0, firstReturn=null, previous=null, unknown=0, returnDays=0;
+      for(const d of a.days) {
+        const today=new Map(), scored=new Set();
+        let incomplete=false;
+        for (const f of d.films) {
+          let count=0;
+          for(const b of f.cast) {
+            if(!b.id||b.id===a.id)continue;
+            count++;
+            if(!today.has(b.id))today.set(b.id,{name:b.name||b.id,films:[]});
+            if(detail)today.get(b.id).films.push(f.title||f.id);
+            if(finite(f.sp))scored.add(b.id);
+          }
+          if(finite(f.sp)&&(f.missingIds||!count))incomplete=true;
+        }
+        if(today.size)creditDays++;
+        let returning=false;
+        for(const id of today.keys())if(history.has(id)){
+          returning=true;repeated.add(id);
+        }
+        if(returning){returnDays++;if(!firstReturn)firstReturn=d.date;}
+        if(finite(d.sp)){
+          if(previous!==null){
+            // 뒤 측정일의 직전까지 이력을 사용합니다. 시너지의 마감일과 다릅니다.
+            const hit=[...scored].some(id=>history.has(id));
+            if(hit)outcomes[0].push(d.sp-previous);
+            else if(history.size&&!incomplete)outcomes[1].push(d.sp-previous);
+            else unknown++;
+          }
+          previous=d.sp;
+        }
+        for(const [id,b] of today){
+          if(!history.has(id))history.set(id,detail?{id,name:b.name,days:[]}:true);
+          if(detail)history.get(id).days.push({date:d.date,titles:b.films});
+        }
+      }
+      const status=creditDays<2?'NA':repeated.size?'O':'X';
+      const summarizeGroup=xs=>({n:xs.length,up:mean(xs.map(v=>Number(v>0))),down:mean(xs.map(v=>Number(v<0))),
+        change:mean(xs),abs:mean(xs.map(Math.abs)),median:median(xs)});
+      const row={id:a.id,name:a.name,status,creditDays,partners:history.size,returns:repeated.size,
+        firstReturn,returnDays,unknown,hit:summarizeGroup(outcomes[0]),miss:summarizeGroup(outcomes[1])};
+      if(detail)row.coactors=[...history.values()].sort((a,b)=>b.days.length-a.days.length||a.name.localeCompare(b.name,'ko'));
+      return row;
+    }
+    let oxCache;
+    function actorOX(){
+      if(c.metric!=='simple')return null;
+      if(oxCache)return oxCache;
+      const rows=[];
+      for(const a of actors.values()){
+        const row=career(a);
+        rows.push(row);
+      }
+      rows.sort((a,b)=>a.name.localeCompare(b.name,'ko')||a.id.localeCompare(b.id));
+      const positive=rows.filter(r=>r.status==='O');
+      const negative=rows.filter(r=>r.status==='X');
+      const paired=rows.filter(r=>r.hit.n&&r.miss.n);
+      function aggregate(k){
+        const group=paired.map(r=>r[k]);
+        const result={n:group.reduce((n,r)=>n+r.n,0)};
+        for(const field of ['up','down','change','abs','median'])result[field]=mean(group.map(r=>r[field]));
+        return result;
+      }
+      oxCache={total:rows.length,eligible:positive.length+negative.length,yes:positive.length,no:negative.length,
+        excluded:rows.length-positive.length-negative.length,medianPartners:median(positive.map(r=>r.returns)),
+        paired:paired.length,hit:aggregate('hit'),miss:aggregate('miss'),rows};
+      return oxCache;
+    }
     let lastActor=null,lastDetails=null;
     function actor(id){
       if(id===lastActor)return lastDetails;
       const a=actors.get(id);lastActor=id;
-      lastDetails=a?{summary:actorInfo.get(id)||null,...scan(a,true),population}:null;return lastDetails;
+      lastDetails=a?{summary:actorInfo.get(id)||null,...scan(a,true),population,career:c.metric==='simple'?career(a,true):null}:null;return lastDetails;
     }
     const missingLabels={
       no_history:'기준일 이전 공동출연 이력 없음',
@@ -268,6 +340,11 @@
       return summary?{summary,rows:observations.filter(r=>r.id===id)}:null;
     }
     function exportData(kind,scope='all',id=null){
+      if(kind==='actor-ox'&&c.metric==='simple')return csv(
+        ['actor_id','name','reunion_O_X','identified_dates','coactors','repeated_coactors','first_return','return_dates',
+        'hit_intervals','miss_intervals','unresolved_intervals','hit_rise_rate','miss_rise_rate','hit_mean_delta','miss_mean_delta'],
+        actorOX().rows.map(r=>[r.id,r.name,r.status,r.creditDays,r.partners,r.returns,r.firstReturn,r.returnDays,
+         r.hit.n,r.miss.n,r.unknown,r.hit.up,r.miss.up,r.hit.change,r.miss.change]));
       if(kind==='overview')return csv(['actor_id','name','valid_intervals','reunion_intervals','reunion_rise','reunion_fall','reunion_flat','rise_per_reunion',
         'all_rise_points','rise_index_valid_points','rise_index_missing_points','rise_mean_B_to_A',
         'all_fall_points','fall_index_valid_points','fall_index_missing_points','fall_mean_B_to_A','unknown_reunion_intervals','actor_group'],
@@ -284,7 +361,7 @@
       const keys=['id','name','prevDate','fromDate','toDate','prevValue','fromValue','toValue','change','days','perDay','beforeChange','D','shape','status','group','coactors','reunionCount','indexCount','meanToA','partialIndex','medianPastJoint','skippedDates','excludedTargetFilms','incompleteCast','statusReason','indexMissingReason'];
       return csv(['metric',...keys],scopeRows(scope).map(r=>[symbol,...keys.map(k=>r[k])]));
     }
-    return {summarize,actor,exportData,observations,actorInfo,overview,overviewActor};
+    return {summarize,actor,actorOX,exportData,observations,actorInfo,overview,overviewActor};
   }
   return {build,median,mean,ranks,spearman,shape,shapes,groups,csv};
 });
