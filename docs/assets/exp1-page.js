@@ -60,7 +60,7 @@
     $('metric-simple').setAttribute('aria-pressed',String(simple()));
     $('criteria').hidden=simple();
     $('overview-link').hidden=!simple();
-    $('cohort-title').textContent=simple()?'분석 대상 전체의 재출연 확인 비중':'선정된 배우·전환점의 재출연 확인 비중 (보조 분석)';
+    $('cohort-title').textContent=simple()?'보조 분석 · 앞 측정일 이전 동료의 재출연 확인 비중':'선정된 배우·전환점의 재출연 확인 비중 (보조 분석)';
     const scope=$('actor-mode');
     scope.querySelector('[value=rise]').textContent=simple()?'상승 구간이 있는 배우':'하락 → 상승 후보';
     scope.querySelector('[value=fall]').textContent=simple()?'하락 구간이 있는 배우':'상승 → 하락 후보';
@@ -198,11 +198,89 @@
     });
     return box;
   }
+  const oxLabel=v=>v==='NA'?'판정 불가':v;
+  const oxRate=(n,d)=>d?(100*n/d).toFixed(2)+'%':'—';
+  function oxChange(x,d=4){
+    return finite(x)?(x>0?'+':'')+(100*x).toFixed(d)+'%p':'—';
+  }
+  function oxComparison(data){
+    const {hit,miss}=data;
+    const items=[['상승률','up'],['하락률','down'],['평균 시장 점유율 변화','change'],
+      ['평균 절대 변화량','abs'],['변화량 중앙값','median']];
+    const rows=items.map(([name,key],i)=>{
+      const x=hit[key],y=miss[key];
+      const format=v=>!finite(v)?'—':i<2?oxRate(v,1):key==='abs'?(100*v).toFixed(4)+'%p':oxChange(v);
+      return [name,format(x),format(y),finite(x)&&finite(y)?oxChange(x-y,i<2?2:4):'—'];
+    });
+    return table(['지표','재출연 구간','미관측 구간','차이 (재출연 − 미관측)'],
+      [['구간 수',count(hit.n),count(miss.n),'—'],...rows],'재출연과 미관측 구간의 성과 비교');
+  }
+  function renderOX(s){
+    const box=$('actor-ox');
+    box.replaceChildren();
+    box.hidden=!s;
+    if(!s)return;
+    const metric=(label,value,sub)=>h('div',{},h('span',{},label),h('strong',{},value),h('span',{},sub));
+    const cards=h('div',{class:'ox-cards'},
+      metric('재출연율',oxRate(s.yes,s.eligible),'판정 가능 '+count(s.eligible)+'명 기준'),
+      metric('O · 재출연 확인',count(s.yes)+'명','재출연 동료 중앙값 '+count(s.medianPartners)+'명'),
+      metric('X · 재출연 미관측',count(s.no)+'명','판정 가능 배우 중 '+oxRate(s.no,s.eligible)),
+      metric('판정 불가',count(s.excluded)+'명','전체 '+count(s.total)+'명 중 제외'));
+    const chart=h('div',{class:'ox-share','aria-hidden':'true'},h('i',{}));
+    chart.firstChild.style.width=(s.eligible?100*s.yes/s.eligible:0)+'%';
+    chart.hidden=!s.eligible;
+    box.append(h('h2',{},'배우 단위 재출연 O/X'),cards,chart,
+      p('같은 동료와 서로 다른 개봉일에 두 번 이상 함께 출연하면 O입니다. 동료 ID를 확인한 날이 2일 이상이지만 같은 동료가 다시 보이지 않으면 X로 셉니다. 배우 한 명을 한 번만 집계합니다.'),
+      p('관객수 결측 작품도 이력에 포함합니다. 동료 ID가 확인된 날짜가 2일 미만이면 판정할 수 없습니다. X는 현재 자료에서의 미관측을 뜻합니다.'),
+      h('h3',{},'같은 배우의 재출연 구간과 미관측 구간 비교'),
+      p('두 종류의 구간을 모두 경험한 배우 '+count(s.paired)+'명 · 배우별로 지표를 계산한 뒤 같은 비중으로 평균했습니다.','point-summary'),
+      oxComparison(s),
+      p('앞 측정일과 뒤 측정일은 W_market을 계산할 수 있는 연속 두 개봉일입니다. 뒤 측정일의 측정 작품에 그날 이전에 함께한 동료가 있으면 재출연입니다. 앞 측정일이나 중간 결측일에 처음 함께한 동료도 포함합니다.'),
+      p('과거 동료가 없거나 출연진 정보 부족으로 재출연을 판단할 수 없는 구간은 제외합니다. 차이는 관측된 연관성이며 인과효과로 해석할 수 없습니다.'));
+    const list=detail('전체 배우 O/X 명단 · 이름 또는 ID로 찾기');
+    const query=h('input',{type:'search',placeholder:'배우 이름 또는 ID','aria-label':'재출연 명단에서 검색'});
+    const filter=h('select',{'aria-label':'재출연 여부'},[['','전체'],['O','O · 확인'],['X','X · 미관측'],['NA','판정 불가']].map(([value,text])=>h('option',{value},text)));
+    const target=h('div',{}),pager=h('div',{class:'pager'});
+    let page=0;
+    function draw(){
+      const q=normalize(query.value);
+      const rs=s.rows.filter(r=>(!filter.value||filter.value===r.status)&&(!q||normalize(r.name).includes(q)||r.id.includes(q)));
+      const start=25*page;
+      target.replaceChildren(rs.length?table(['배우','배우 ID','O/X','동료 확인일 수','재출연 동료 수','첫 재출연일'],
+        rs.slice(start,start+25).map(r=>[btn(r.name,()=>{patternScroll=true;choose(r.id);},{class:'text-btn'}),r.id,oxLabel(r.status),count(r.creditDays),r.status==='NA'?'—':count(r.returns),r.firstReturn||'—']),'전체 배우 재출연 명단'):p('검색 결과가 없습니다.'));
+      pager.replaceChildren(btn('이전',()=>{page--;draw();},{disabled:!page}),
+        h('span',{},count(rs.length)+'명 · '+count(rs.length?page+1:0)+' / '+count(Math.ceil(rs.length/25))),
+        btn('다음',()=>{page++;draw();},{disabled:start+25>=rs.length}));
+    }
+    query.oninput=filter.onchange=()=>{page=0;draw();};
+    list.addEventListener('toggle',()=>{if(list.open)draw();});
+    list.append(h('div',{class:'search-tools'},query,filter),target,pager);
+    box.append(btn('전체 배우 O/X CSV',()=>{if(!calculating&&simple())worker.postMessage({type:'export',request:++exportRequest,kind:'actor-ox'});},{class:'btn small'}),list);
+  }
+  function careerView(a){
+    const c=a.pattern.career;
+    const title=h('h3',{},(a.name||a.id)+' · 재출연 '+oxLabel(c.status));
+    const box=h('section',{class:'section ox-person'},title);
+    box.append(p('동료 ID가 확인된 개봉일 '+count(c.creditDays)+'개 · 공동출연 동료 '+count(c.partners)+'명 · 재출연 동료 '+(c.status==='NA'?'판정 불가':count(c.returns)+'명')+' · 첫 재출연일 '+(c.firstReturn||'—'),'point-summary'));
+    if(c.hit.n||c.miss.n)box.append(oxComparison(c),p('판정 불가 '+count(c.unknown)+'구간. 양쪽 구간이 모두 있어야 차이를 계산합니다.'));
+    const rows=c.coactors.filter(b=>b.days.length>=2);
+    if(rows.length){
+      const list=detail('재출연 동료별 개봉일과 작품 전체 보기 ('+count(rows.length)+'명)');
+      list.addEventListener('toggle',()=>{
+        if(!list.open||list.childElementCount>1)return;
+        list.append(table(['동료','배우 ID','공동출연일 수','개봉일과 작품'],rows.map(b=>[
+          b.name,b.id,b.days.length,b.days.map(d=>d.date+' '+d.titles.join(', ')).join(' → ')
+        ]),'배우별 재출연 이력'));
+      });
+      box.append(list);
+    }
+    return box;
+  }
   function reunionViews(a,selectDate){
     const {rows,uniqueReunion,stats,population,skipped}=a.pattern;
     const title=a.name||a.id;
-    const first=h('section',{class:'section rv'},h('h3',{},'1. 재출연 배우들의 출연 이력'));
-    const second=h('section',{class:'section rv'},h('h3',{},'2. 비대칭 시너지와 재출연 성과'));
+    const first=h('section',{class:'section rv'},h('h3',{},'보조 분석 1. 재출연 배우들의 출연 이력'));
+    const second=h('section',{class:'section rv'},h('h3',{},'보조 분석 2. 비대칭 시너지와 재출연 성과'));
     const wrap=h('div',{},first,second);
     const percent=(x,y)=>y?number(100*x/y,2)+'%':'—';
     const pp=x=>finite(x)?(x>0?'+':'')+number(100*x,4)+'%p':'—';
@@ -223,7 +301,7 @@
     }
     if(rows.length)labels.append(h('span',{},rows[0].toDate),h('span',{},rows.at(-1).toDate));
     first.append(p(title+' · 재출연 동료 '+count(uniqueReunion)+'명(중복 제외) · 재출연 확인 '+count(hitRows.length)+' / '+count(rows.length)+'구간','point-summary'),
-      p('앞 측정일 이전에 함께한 동료가 뒤 측정일에 다시 출연했는지 봅니다. 막대 높이는 뒤 측정일의 재출연 인원입니다. 개봉 순서대로 나열하며 처음에는 최근 재출연 구간을 표시합니다.'),
+      p('여기부터는 시너지 계산 시점에 맞춰 앞 측정일 직전까지 함께한 동료만 추적합니다. 주 분석과 인원수가 다를 수 있습니다. 막대 높이는 뒤 측정일의 재출연 인원입니다. 개봉 순서대로 나열하며 처음에는 최근 재출연 구간을 표시합니다.'),
       h('div',{class:'rv-key'},h('b',{},'▲ 점유율 상승'),h('b',{},'▼ 하락'), '회색은 동일 또는 재출연 미확인 · 최고 '+max+'명'));
     if(rows.length)first.append(track,labels);
     first.append(info);
@@ -234,7 +312,7 @@
       history.get(b.id).push({date:d.date,title:f.title||f.id,valid:finite(f.sp)});
     }
     const selected=h('div',{class:'rv-selected'});
-    second.append(p('A는 분석 대상 배우, B는 과거 동료입니다. B→A는 B와 함께했을 때 A의 과거 평균 점유율이 B 없이 출연했을 때보다 몇 % 달랐는지 나타냅니다. A→B는 B의 점유율로 계산합니다.'),
+    second.append(p('A는 분석 대상 배우, B는 과거 동료입니다. 화살표의 도착점이 성과를 측정하는 배우입니다. B→A는 B와 함께했을 때 A의 과거 평균 점유율이 B 없이 출연했을 때보다 몇 % 달랐는지 나타냅니다. A→B는 B의 점유율로 계산합니다.'),
       p('두 지수 모두 앞 측정일 직전까지의 작품으로 계산합니다. 지수의 대소는 상대 비교이며 양쪽 모두 음수일 수도 있습니다.'));
     const groups=['B→A > A→B','B→A < A→B','두 지수 동일','한쪽 이상 결측'];
     function summary(label,data){
@@ -249,7 +327,13 @@
           data.map((g,i)=>[groups[i],count(g.hits)+' / '+count(g.n),meter(g.hits,g.n,scale,'rv-blue'),
             count(g.up)+' / '+count(g.hits),meter(g.up,g.hits,1,'rv-pos'),pp(g.hits?g.sum/g.hits:null)]),label));
     }
-    second.append(summary(title+' (A) · 과거 동료별 비교',stats),summary('전체 분석 배우 · 과거 동료별 비교',population),
+    function gap(g){
+      const [l,r]=g;
+      const diff=(a,b,den1,den2,places)=>den1&&den2?oxChange(a/den1-b/den2,places):'—';
+      return p('B→A가 더 큰 경우와 A→B가 더 큰 경우의 차이 · 재출연율 '+diff(l.hits,r.hits,l.n,r.n,2)+
+        ' · 재출연 시 상승률 '+diff(l.up,r.up,l.hits,r.hits,2)+' · 평균 점유율 변화 '+diff(l.sum,r.sum,l.hits,r.hits,4),'point-summary');
+    }
+    second.append(summary(title+' (A) · 과거 동료별 비교',stats),gap(stats),summary('전체 분석 배우 · 과거 동료별 비교',population),gap(population),
       p('한 건은 A와 과거 동료 B 한 명의 한 구간입니다. 재출연율은 뒤 측정일에 B가 다시 나온 비율이며, 상승률과 평균 변화는 재출연 건만 집계합니다. 같은 구간에 동료가 여러 명이면 성과도 반복 집계됩니다.'),
       p('재출연율 막대는 각 표의 최댓값, 상승률은 100% 기준입니다. 뒤 측정일 출연진 식별이 불완전한 구간은 두 집계표에서 제외합니다(선택 배우 '+count(skipped)+'구간). — 는 계산 불가입니다. 관측된 관계로 인과효과를 판단할 수 없습니다.'),selected);
     function show(date){
@@ -268,7 +352,7 @@
       info.append(table(['재출연 동료 B','과거 공동출연','과거 작품 · 개봉 순서','이번 공동출연작'],hits.map(b=>[b.name+' · '+b.id,b.pastJoint+'편',titles(b),
         a.days.find(d=>d.date===r.toDate).films.filter(f=>finite(f.sp)&&f.cast.some(c=>c.id===b.id)).map(f=>f.title||f.id).join(', ')]),'재출연 배우별 출연 이력'));
       selected.append(h('h4',{},r.toDate+' · '+names+' · A의 점유율 변화 '+pp(r.change)),
-        table(['동료 B','B→A','A→B','차이 (B→A − A→B)','A 함께 / 따로','B 함께 / 따로'],
+        table(['동료 B','B→A · A가 받은 지수','A→B · B가 받은 지수','차이 (B→A − A→B)','A 함께 / 따로','B 함께 / 따로'],
           hits.map(b=>[b.name+' · '+b.id,index(b.toA),index(b.fromA),finite(b.toA)&&finite(b.fromA)?pp((b.toA-b.fromA)/100):'—',
             b.withA+' / '+b.withoutA,b.withB+' / '+b.withoutB]),'동료별 양방향 시너지'),
         p('함께 / 따로는 지수 계산에 사용한 과거 작품 수입니다. 점유율 결측 작품은 이력에만 포함합니다.'));
@@ -324,7 +408,7 @@
     panel.append(patterns.turns(a,selectDate));
     if(simple()){
       views=reunionViews(a,selectDate);
-      panel.append(views.wrap);
+      panel.append(careerView(a),views.wrap);
       if(!selectedPoint)views.show(null);
     }
     panel.append(patternArea,maximumChangeSection(a.maxChange,date=>{chart?.select(date);setPoint(date);}),filmDetails,windows,changeArea);
@@ -520,7 +604,7 @@
     body.append(byDirection);
     $('formula-preview').textContent='· Δ = 뒤 W_market − 앞 W_market';
     $('method-body').replaceChildren(p(m.base),p(m.dateMean),p(m.scope),p(m.snapshot),
-      p('서로 다른 측정일이 n개인 배우는 n−1개 구간을 제공합니다. Δ의 부호로 상승·하락·동일을 나눕니다. 각 구간의 앞 개봉일 이전 작품만으로 비교 동료를 정합니다. Δ는 증가율(%)이 아닌 점유율의 차이이며, 100을 곱하면 퍼센트포인트 차이입니다.'),
+      p('서로 다른 측정일이 n개인 배우는 n−1개 구간을 제공합니다. Δ의 부호로 상승·하락·동일을 나눕니다. 주 분석은 뒤 측정일 이전까지의 동료를 확인합니다. 아래 시너지·구간 보조 분석은 앞 측정일 직전까지의 작품만으로 비교 동료를 정합니다. Δ는 증가율(%)이 아닌 점유율의 차이이며, 100을 곱하면 퍼센트포인트 차이입니다.'),
       p(m.synergy),p(m.pool),p(m.rate),p('바로 다음 개봉일은 점수가 없는 작품도 포함합니다. 구간의 뒤 측정일은 점수가 있어야 합니다.'));
   }
   function renderSummary(methods){
@@ -654,6 +738,8 @@
     $('actor-panel').hidden = busy || !current;
     $('cohort').hidden = busy || !summary;
     $('patterns').hidden = busy || !summary;
+    $('ox-link').hidden = busy || !summary || !simple();
+    $('actor-ox').hidden = busy || !summary || !simple();
     $('market-overview').hidden = busy || !summary || !simple();
     $('overview-link').hidden = busy || !summary || !simple();
     if(busy)overviewRequest++;
@@ -716,7 +802,7 @@
   }
   function start(){
     if(typeof Worker!=='function'){status('이 브라우저는 분석 계산에 필요한 웹 워커를 지원하지 않습니다. 최신 브라우저에서 열어 주세요.');return;}
-    try {worker=new Worker(new URL('assets/exp1-worker.js?v=20261218a',document.baseURI));} catch(_){fail('계산을 시작하지 못했습니다. 웹사이트 주소에서 다시 열어 주세요.',true);return;}
+    try {worker=new Worker(new URL('assets/exp1-worker.js?v=20261226r',document.baseURI));} catch(_){fail('계산을 시작하지 못했습니다. 웹사이트 주소에서 다시 열어 주세요.',true);return;}
     bindControls();
     patterns.configure({
       choose:(id,date)=>{patternScroll=true;choose(id,date);},
@@ -781,6 +867,7 @@
       current=null;
       setCalculating(false);
       syncListLabel();syncMetricControls();renderSummary(data.methods);patterns.whole(data.patterns);
+      renderOX(data.ox);
       overview.render(data.overview,summary);
       $('threshold-mode').value=appliedConfig.thresholdMode;
       updateCriterionInput();
