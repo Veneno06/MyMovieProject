@@ -155,3 +155,18 @@
 .exp1 .rv-meter {min-width:75px;font-weight:600}
 .exp1 .rv-meter div {background:#e7edf5;margin-top:4px;border-radius:5px;overflow:hidden}
 .exp1 .rv-meter i {display:block;height:6px}
+
+/* 배우 단위 재출연 O/X */
+.exp1 #actor-ox,.exp1 .ox-person {padding:16px;border:1px solid var(--bd);border-radius:8px}
+.exp1 #actor-ox h2 {margin:0 0 14px}
+.exp1 #actor-ox h3 {margin-top:20px}
+.exp1 .ox-cards {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.exp1 .ox-cards div {display:grid;gap:4px;padding:12px;background:#f3f6fa;color:#495a70;font-size:.82rem;border-radius:6px}
+.exp1 .ox-cards strong {color:#192e4b;font-size:1.35rem;font-variant-numeric:tabular-nums}
+.exp1 .ox-cards div:first-child strong {color:var(--blue)}
+.exp1 .ox-share {background:#cbd5e1;height:9px;border-radius:6px;overflow:hidden;margin:12px 0}
+.exp1 .ox-share i {display:block;height:100%;background:var(--blue)}
+.exp1 .ox-person details .scroller {max-height:340px}
+.exp1 .ox-person details td:last-child {white-space:normal;min-width:240px}
+.exp1 #actor-ox .search-tools {margin:12px 0}
+@media(max-width:720px){.exp1 .ox-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.exp1 .ox-cards div{padding:9px}}
