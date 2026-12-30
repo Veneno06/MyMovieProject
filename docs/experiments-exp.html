@@ -9,14 +9,17 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       if (typeof STRINGS === 'undefined') return;
+      STRINGS.ko.embeddingPage = '임베딩 적용';
+      STRINGS.en.embeddingPage = 'Embedding Analysis';
       STRINGS.ko.actorReunion = '배우 재출연 비교';
       STRINGS.en.actorReunion = 'Actor Reunion Comparison';
     });
   </script>
   <style>
-    .experiment-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: max-content; max-width: 100%; gap: 8px; }
+    .experiment-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: max-content; max-width: 100%; gap: 8px; }
     .experiment-list .btn { text-align: center; display: grid; align-items: center; background: #2563eb; color: #fff; border: none; font-weight: bold; }
     .experiment-list .btn:hover { background: #1d4ed8; }
+    @media (max-width:520px) { .experiment-list .btn { padding-inline:5px; font-size:13px; overflow-wrap:anywhere } }
   </style>
 </head>
 <body>
@@ -35,6 +38,7 @@
     <div class="experiment-list">
       <a href="experiments-exp1.html" class="btn" data-i18n-key="starPowerTimeSeries">스타 파워 시계열</a>
       <a href="experiments-exp2.html" class="btn" data-i18n-key="actorReunion">배우 재출연 비교</a>
+      <a href="experiments-exp3.html" target="_blank" rel="noopener noreferrer" class="btn" data-i18n-key="embeddingPage">임베딩 적용</a>
     </div>
   </main>
 </div>
