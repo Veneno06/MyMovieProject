@@ -1,6 +1,6 @@
 {
-  "generatedAt": 1798666110,
-  "count": 51923,
+  "generatedAt": 1798728636,
+  "count": 51925,
   "people": [
     {
       "personKey": "name::빅터 플레밍::감독",
@@ -114536,6 +114536,14 @@
       "peopleNm": "오시이 마모루",
       "repRoleNm": "감독",
       "films": [
+        {
+          "movieCd": "20258714",
+          "movieNm": "천사의 알",
+          "openDt": "2026-12-30",
+          "part": "",
+          "audiAcc": null,
+          "actorCount": 2
+        },
         {
           "movieCd": "20164098",
           "movieNm": "무국적소녀",
@@ -1379919,6 +1379927,38 @@
           "part": "",
           "audiAcc": 17436,
           "actorCount": 7
+        }
+      ]
+    },
+    {
+      "personKey": "name::효도 마코::배우",
+      "peopleCd": "",
+      "peopleNm": "효도 마코",
+      "repRoleNm": "배우",
+      "films": [
+        {
+          "movieCd": "20258714",
+          "movieNm": "천사의 알",
+          "openDt": "2026-12-30",
+          "part": "",
+          "audiAcc": null,
+          "actorCount": 2
+        }
+      ]
+    },
+    {
+      "personKey": "name::네즈 진파치::배우",
+      "peopleCd": "",
+      "peopleNm": "네즈 진파치",
+      "repRoleNm": "배우",
+      "films": [
+        {
+          "movieCd": "20258714",
+          "movieNm": "천사의 알",
+          "openDt": "2026-12-30",
+          "part": "",
+          "audiAcc": null,
+          "actorCount": 2
         }
       ]
     },
