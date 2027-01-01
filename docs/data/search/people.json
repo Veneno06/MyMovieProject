@@ -1,6 +1,6 @@
 {
-  "generatedAt": 1798797584,
-  "count": 51925,
+  "generatedAt": 1798816619,
+  "count": 51928,
   "people": [
     {
       "personKey": "name::빅터 플레밍::감독",
@@ -797753,6 +797753,14 @@
       "repRoleNm": "배우",
       "films": [
         {
+          "movieCd": "20250824",
+          "movieNm": "고딩형사",
+          "openDt": "2027-01-13",
+          "part": "",
+          "audiAcc": null,
+          "actorCount": 4
+        },
+        {
           "movieCd": "20256161",
           "movieNm": "타짜: 벨제붑의 노래",
           "openDt": "2026-09-23",
@@ -806568,6 +806576,14 @@
       "peopleNm": "김혜윤",
       "repRoleNm": "배우",
       "films": [
+        {
+          "movieCd": "20250824",
+          "movieNm": "고딩형사",
+          "openDt": "2027-01-13",
+          "part": "",
+          "audiAcc": null,
+          "actorCount": 4
+        },
         {
           "movieCd": "20254121",
           "movieNm": "살목지",
@@ -1372983,6 +1372999,54 @@
           "part": "",
           "audiAcc": 4983821,
           "actorCount": 30
+        }
+      ]
+    },
+    {
+      "personKey": "name::양준호::감독",
+      "peopleCd": "",
+      "peopleNm": "양준호",
+      "repRoleNm": "감독",
+      "films": [
+        {
+          "movieCd": "20250824",
+          "movieNm": "고딩형사",
+          "openDt": "2027-01-13",
+          "part": "",
+          "audiAcc": null,
+          "actorCount": 4
+        }
+      ]
+    },
+    {
+      "personKey": "name::이서환::배우",
+      "peopleCd": "",
+      "peopleNm": "이서환",
+      "repRoleNm": "배우",
+      "films": [
+        {
+          "movieCd": "20250824",
+          "movieNm": "고딩형사",
+          "openDt": "2027-01-13",
+          "part": "",
+          "audiAcc": null,
+          "actorCount": 4
+        }
+      ]
+    },
+    {
+      "personKey": "name::유수빈::배우",
+      "peopleCd": "",
+      "peopleNm": "유수빈",
+      "repRoleNm": "배우",
+      "films": [
+        {
+          "movieCd": "20250824",
+          "movieNm": "고딩형사",
+          "openDt": "2027-01-13",
+          "part": "",
+          "audiAcc": null,
+          "actorCount": 4
         }
       ]
     },
